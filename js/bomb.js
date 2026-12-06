@@ -5,7 +5,7 @@ import { TILE_SIZE, PLAYER_DEFAULTS } from './config.js';
 let NEXT_BOMB_ID = 1;
 
 export class Bomb {
-  constructor(gx, gy, fireRange, isRemote = false) {
+  constructor(gx, gy, fireRange, isRemote = false, opts = {}) {
     this.id = NEXT_BOMB_ID++;
     this.gx = gx;
     this.gy = gy;
@@ -13,7 +13,10 @@ export class Bomb {
     this.y = gy * TILE_SIZE + TILE_SIZE / 2;
     this.fireRange = fireRange;
     this.isRemote = isRemote;
-    this.timer = PLAYER_DEFAULTS.BOMB_FUSE;
+    this.timer = opts.fuse || PLAYER_DEFAULTS.BOMB_FUSE;
+    this.flameMul = opts.flameMul || 1;   // Uzun Alev gücü
+    this.pierce = Boolean(opts.pierce);   // Delici Patlama gücü
+    this.mine = Boolean(opts.mine);       // Mayın Bomba gücü (düşman menzile girince patlar)
     this.animTimer = 0;
     this.exploded = false;
     this.chained = false;
@@ -45,6 +48,17 @@ export class Bomb {
     if (!bombSheet) return;
     const row = this.isRemote ? 1 : 0;
     let col = 0;
+    if (this.mine && !this.chained) {
+      // Mayın: menzil uyarı halkası
+      const p = (this.animTimer * 1.6) % 1;
+      ctx.save();
+      ctx.strokeStyle = `rgba(255, 70, 90, ${0.75 * (1 - p)})`;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, TILE_SIZE * (0.35 + p * 0.45), 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
     if (this.chained || (!this.isRemote && this.timer < 0.7)) {
       // Rapid red-hot critical pulse!
       col = 4 + (Math.floor(this.animTimer * 14) % 2);
@@ -81,10 +95,10 @@ export class BombManager {
     return this.bombs.find((b) => !b.exploded && b.gx === gx && b.gy === gy) || null;
   }
 
-  placeBomb(gx, gy, fireRange, maxBombs, isRemote) {
+  placeBomb(gx, gy, fireRange, maxBombs, isRemote, opts = {}) {
     if (this.bombs.length >= maxBombs) return null;
     if (this.hasBombAt(gx, gy)) return null;
-    const bomb = new Bomb(gx, gy, fireRange, isRemote);
+    const bomb = new Bomb(gx, gy, fireRange, isRemote, opts);
     this.bombs.push(bomb);
     return bomb;
   }
@@ -104,21 +118,27 @@ export class BombManager {
     const danger = new Set();
     for (const b of this.bombs) {
       if (b.exploded) continue;
-      danger.add(`${b.gx},${b.gy}`);
-      const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
-      for (const [dx, dy] of dirs) {
-        for (let r = 1; r <= b.fireRange; r++) {
-          const tx = b.gx + dx * r;
-          const ty = b.gy + dy * r;
-          if (tx < 0 || ty < 0 || tx >= level.width || ty >= level.height) break;
-          const cell = level.grid[ty][tx];
-          if (cell === '#') break;
-          danger.add(`${tx},${ty}`);
-          if (cell === 'S') break;
-        }
-      }
+      for (const key of this.blastTilesOf(b, level)) danger.add(key);
     }
     return danger;
+  }
+
+  /** Bir bombanın patlama haçının kaplayacağı karolar ("gx,gy") */
+  blastTilesOf(b, level) {
+    const tiles = [`${b.gx},${b.gy}`];
+    const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    for (const [dx, dy] of dirs) {
+      for (let r = 1; r <= b.fireRange; r++) {
+        const tx = b.gx + dx * r;
+        const ty = b.gy + dy * r;
+        if (tx < 0 || ty < 0 || tx >= level.width || ty >= level.height) break;
+        const cell = level.grid[ty][tx];
+        if (cell === '#') break;
+        tiles.push(`${tx},${ty}`);
+        if (cell === 'S' && !b.pierce) break;
+      }
+    }
+    return tiles;
   }
 
   update(dt, onExplode, onFuseTick) {

@@ -1,6 +1,8 @@
 // Complete Handcrafted Nautical UI Controller — manages all screens, HUD, 50-level select, settings, localization, and sprite previews.
 
-import { GAME_STATES, ENEMY_SPECS, POWERUP_SPECS } from './config.js';
+import { GAME_STATES, ENEMY_SPECS, POWERUP_SPECS, BOOST_SPECS } from './config.js';
+import { ads } from './ads.js';
+import { boostIconURL, boostButtonIconURL } from './boosts.js';
 
 const EXPR_INDEX = { normal: 0, grin: 1, spinach: 2, surprised: 3, dizzy: 4, victory: 5 };
 
@@ -44,6 +46,7 @@ export class UIController {
       bonusComplete: document.getElementById('overlay-bonus-complete'),
       gameOver: document.getElementById('overlay-gameover'),
       victory: document.getElementById('overlay-victory'),
+      boost: document.getElementById('overlay-boost'),
       resetConfirm: document.getElementById('modal-reset-confirm'),
     };
   }
@@ -54,14 +57,23 @@ export class UIController {
     this._applyTouchVisualSettings();
     this.applyTranslations();
     this._populateHowToPlayVisuals();
+    const boostImg = boostButtonIconURL();
+    const tImg = document.getElementById('touch-boost-img');
+    if (tImg) tImg.src = boostImg;
+    const hBtn = document.getElementById('hud-btn-boost');
+    if (hBtn) hBtn.style.backgroundImage = `url('${boostImg}')`;
   }
 
+  /** Klasik yükleme: kapak soldan sağa renklenir */
   setLoadingProgress(ratio) {
-    const fill = document.getElementById('loading-bar-fill');
-    const pct = document.getElementById('loading-pct');
-    const p = Math.round(ratio * 100);
-    if (fill) fill.style.width = `${p}%`;
-    if (pct) pct.textContent = `${p}%`;
+    const p = Math.max(0, Math.min(100, ratio * 100));
+    const color = document.getElementById('cover-color');
+    const edge = document.getElementById('cover-edge');
+    if (color) color.style.clipPath = `inset(0 ${100 - p}% 0 0)`;
+    if (edge) {
+      edge.style.left = `${p}%`;
+      edge.style.opacity = p >= 100 ? '0' : '1';
+    }
   }
 
   _showScreen(name) {
@@ -94,7 +106,7 @@ export class UIController {
     this._showScreen('game');
     if (game.level && game.level.data && game.level.data.background) {
       this.screens.game.style.backgroundImage =
-        `linear-gradient(180deg, rgba(9,23,43,0.42), rgba(9,23,43,0.68)), url('./assets/backgrounds/${game.level.data.background}.png')`;
+        `linear-gradient(180deg, rgba(9,23,43,0.42), rgba(9,23,43,0.68)), url('./assets/backgrounds/${game.level.data.background}.webp')`;
       this.screens.game.style.backgroundSize = 'cover';
       this.screens.game.style.backgroundPosition = 'center';
     }
@@ -114,6 +126,9 @@ export class UIController {
       ov.classList.add('active');
     } else if (state === GAME_STATES.PAUSED) {
       this.overlays.pause.classList.add('active');
+    } else if (state === GAME_STATES.BOOST_MENU) {
+      this._renderBoostMenu(game);
+      this.overlays.boost.classList.add('active');
     } else if (state === GAME_STATES.LEVEL_CLEAR) {
       this._renderLevelClearOverlay(game);
       this.overlays.clear.classList.add('active');
@@ -172,9 +187,9 @@ export class UIController {
 
     document.getElementById('hud-lives').textContent = String(p.lives);
     document.getElementById('hud-enemies').textContent = String(game.enemies.filter((e) => e.alive).length);
-    document.getElementById('hud-bombs').textContent = String(p.maxBombs);
-    document.getElementById('hud-fire').textContent = String(p.fireRange);
-    document.getElementById('hud-speed').textContent = String(p.speedLevel + 1);
+    document.getElementById('hud-bombs').textContent = String(p.effMaxBombs);
+    document.getElementById('hud-fire').textContent = String(p.effFire);
+    document.getElementById('hud-speed').textContent = String(p.effSpeedLevel + 1);
 
     // Active powerup pills
     const pills = document.getElementById('hud-active-powerups');
@@ -201,6 +216,19 @@ export class UIController {
         }
         pills.appendChild(badge);
       }
+      // Reklam güçlendirmeleri (ikon + kalan süre / bölüm boyu)
+      for (const b of p.boosts.list()) {
+        const badge = document.createElement('span');
+        badge.className = 'hud-pu-badge boost';
+        const img = document.createElement('img');
+        img.src = boostIconURL(b.id);
+        img.alt = '';
+        badge.appendChild(img);
+        const txt = document.createElement('span');
+        txt.textContent = b.stage ? '∞' : `${Math.ceil(b.timer)}s`;
+        badge.appendChild(txt);
+        pills.appendChild(badge);
+      }
     }
 
     // Reactive cartoon Popeye portrait expression in HUD!
@@ -213,7 +241,7 @@ export class UIController {
     // Enable/highlight remote touch button only when Remote Detonator is active
     const remoteBtn = document.getElementById('touch-btn-remote');
     if (remoteBtn) {
-      remoteBtn.classList.toggle('remote-active', Boolean(p.remote));
+      remoteBtn.classList.toggle('remote-active', Boolean(p.effRemote));
     }
 
     // Sync mute button icon state
@@ -243,6 +271,10 @@ export class UIController {
     document.getElementById('clear-enemies').textContent = String(s.enemiesDefeated);
     this._renderStarsInto(document.getElementById('clear-stars'), s.stars);
 
+    const dbl = document.getElementById('btn-clear-double');
+    dbl.style.display = s.doubled ? 'none' : '';
+    dbl.disabled = false;
+
     const nextBtn = document.getElementById('btn-clear-next');
     nextBtn.textContent = s.triggersBonusWorld
       ? this.i18n.t('playBonus')
@@ -262,12 +294,90 @@ export class UIController {
       `${this.i18n.t('stage')} ${this.save.data.highestLevelReached}`;
     const contBtn = document.getElementById('btn-go-continue');
     contBtn.style.display = this.save.hasCheckpoint() ? '' : 'none';
+    const adBtn = document.getElementById('btn-go-ad-continue');
+    adBtn.style.display = game.level && !game.level.isBonus ? '' : 'none';
+    adBtn.disabled = false;
   }
 
   _renderCampaignVictoryOverlay(game) {
     document.getElementById('vic-total-score').textContent = game.campaignScore.toLocaleString();
     document.getElementById('vic-total-stars').textContent = `${this.save.getTotalStars()} / 150`;
     document.getElementById('vic-stages-cleared').textContent = `${this.save.data.completedLevels.length} / 50`;
+  }
+
+  // ==================== REKLAMLA GÜÇLENDİRME MENÜSÜ ====================
+
+  _renderBoostMenu(game) {
+    const grid = document.getElementById('boost-grid');
+    const toast = document.getElementById('boost-toast');
+    if (toast) toast.textContent = '';
+    grid.innerHTML = '';
+    const p = game.player;
+    for (const spec of Object.values(BOOST_SPECS)) {
+      const info = this.i18n.t(`boosts.${spec.id}`);
+      const card = document.createElement('div');
+      card.className = 'boost-card';
+      card.style.setProperty('--bc', spec.color);
+      const act = p.boosts.list().find((b) => b.id === spec.id);
+      const actLabel = act ? `<span class="boost-active">${this.i18n.t('boostActive')} ${act.stage ? '∞' : `${Math.ceil(act.timer)}s`}</span>` : '';
+
+      const fmt = (v) => (v === 'stage' ? this.i18n.t('boostWholeStage') : `${v} ${this.i18n.t('sec')}`);
+      let longTxt;
+      let shortTxt;
+      if (spec.instant) {
+        const unit = spec.id === 'add_time' ? this.i18n.t('sec') : this.i18n.t('lifeUnit');
+        longTxt = `+${spec.instant.long} ${unit}`;
+        shortTxt = `+${spec.instant.short} ${unit}`;
+      } else {
+        longTxt = fmt(spec.long);
+        shortTxt = fmt(spec.short);
+      }
+
+      card.innerHTML = `
+        <img class="boost-ico" src="${boostIconURL(spec.id)}" alt="">
+        <div class="boost-info">
+          <strong>${info.name}</strong>${actLabel}
+          <p>${info.desc}</p>
+        </div>
+        <div class="boost-btns">
+          <button class="boost-btn long" data-id="${spec.id}" data-mode="long"><span>🎬</span>${longTxt}</button>
+          <button class="boost-btn short" data-id="${spec.id}" data-mode="short"><span>⏱</span>${shortTxt}</button>
+        </div>`;
+      grid.appendChild(card);
+    }
+    grid.querySelectorAll('.boost-btn').forEach((btn) => {
+      btn.addEventListener('click', () => this._buyBoost(btn.dataset.id, btn.dataset.mode));
+    });
+  }
+
+  async _buyBoost(id, mode) {
+    if (ads.busy) return;
+    this.audio.unlock();
+    this.audio.playSfx('button_click');
+    const grid = document.getElementById('boost-grid');
+    grid.classList.add('busy');
+    const ok = mode === 'long' ? await ads.showRewarded() : await ads.showRewardedInterstitial();
+    grid.classList.remove('busy');
+    const toast = document.getElementById('boost-toast');
+    if (ok) {
+      this.game.grantBoost(id, mode);
+      // Ödülü hemen görsün diye oyuna dön
+      this.game.closeBoostMenu();
+    } else if (toast) {
+      toast.textContent = this.i18n.t('adFailed');
+    }
+  }
+
+  /** Bölüm sonu geçişlerinde (bekleme süresi dolduysa) geçiş reklamı, sonra devam */
+  async _withInterstitial(fn) {
+    if (this._transitioning || ads.busy) return;
+    this._transitioning = true;
+    try {
+      await ads.maybeInterstitial();
+      fn();
+    } finally {
+      this._transitioning = false;
+    }
   }
 
   // ==================== LEVEL SELECT (ALL 10 WORLDS, 50 LEVELS + 10 BONUSES) ====================
@@ -597,6 +707,35 @@ export class UIController {
 
     // HUD Quick Buttons
     document.getElementById('hud-btn-pause').addEventListener('click', () => { this.audio.unlock(); this.game.togglePause(); });
+    document.getElementById('hud-btn-boost').addEventListener('click', () => { this.audio.unlock(); this.game.openBoostMenu(); });
+    document.getElementById('btn-boost-close').addEventListener('click', () => { clickSfx(); this.game.closeBoostMenu(); });
+
+    // Bölüm sonu: ödülü 2 katla (ödüllü reklam)
+    document.getElementById('btn-clear-double').addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
+      if (ads.busy) return;
+      clickSfx();
+      btn.disabled = true;
+      const ok = await ads.showRewarded();
+      if (ok) {
+        this.game.doubleStageReward();
+        this._renderLevelClearOverlay(this.game);
+        this.syncHud(this.game);
+      } else {
+        btn.disabled = false;
+      }
+    });
+
+    // Oyun bitti: reklam izle, +1 canla aynı bölümden devam
+    document.getElementById('btn-go-ad-continue').addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
+      if (ads.busy) return;
+      clickSfx();
+      btn.disabled = true;
+      const ok = await ads.showRewarded();
+      if (ok) this.game.continueAfterAd();
+      else btn.disabled = false;
+    });
     document.getElementById('hud-btn-mute').addEventListener('click', () => {
       this.audio.unlock();
       const muted = this.audio.toggleMute();
@@ -615,20 +754,22 @@ export class UIController {
     document.getElementById('btn-clear-next').addEventListener('click', () => {
       clickSfx();
       const s = this.game.lastClearSummary;
-      if (s?.triggersBonusWorld) {
-        this.game.startBonusStage(s.triggersBonusWorld);
-      } else {
-        this.game.startCampaignLevel(Math.min(50, this.game.levelIndex + 1), false);
-      }
+      this._withInterstitial(() => {
+        if (s?.triggersBonusWorld) {
+          this.game.startBonusStage(s.triggersBonusWorld);
+        } else {
+          this.game.startCampaignLevel(Math.min(50, this.game.levelIndex + 1), false);
+        }
+      });
     });
-    document.getElementById('btn-clear-replay').addEventListener('click', () => { clickSfx(); this.game.restartCurrentStage(); });
+    document.getElementById('btn-clear-replay').addEventListener('click', () => { clickSfx(); this._withInterstitial(() => this.game.restartCurrentStage()); });
     document.getElementById('btn-clear-menu').addEventListener('click', () => { clickSfx(); this.game.returnToMainMenu(); });
 
     // Bonus Complete Overlay
     document.getElementById('btn-bonus-next').addEventListener('click', () => {
       clickSfx();
       const nextId = this.game.lastBonusSummary?.nextLevelId || Math.min(50, this.game.levelIndex + 1);
-      this.game.startCampaignLevel(nextId, false);
+      this._withInterstitial(() => this.game.startCampaignLevel(nextId, false));
     });
     document.getElementById('btn-bonus-menu').addEventListener('click', () => { clickSfx(); this.game.returnToMainMenu(); });
 

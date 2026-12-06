@@ -36,6 +36,7 @@ export class InputManager {
       pause: [custom.pause || 'Escape', 'KeyP'],
       fullscreen: [custom.fullscreen || 'KeyF'],
       mute: [custom.mute || 'KeyM'],
+      boost: ['KeyB'],
     };
 
     // Prioritize exact custom bindings first so remaps never clash with secondary defaults
@@ -78,6 +79,7 @@ export class InputManager {
         else if (action === 'pause' && this.callbacks.onPause) this.callbacks.onPause();
         else if (action === 'fullscreen' && this.callbacks.onFullscreen) this.callbacks.onFullscreen();
         else if (action === 'mute' && this.callbacks.onMute) this.callbacks.onMute();
+        else if (action === 'boost' && this.callbacks.onBoost) this.callbacks.onBoost();
       }
     }, { passive: false });
 
@@ -136,6 +138,8 @@ export class InputManager {
           this.vibrate(18);
         } else if (action === 'pause' && this.callbacks.onPause) {
           this.callbacks.onPause();
+        } else if (action === 'boost' && this.callbacks.onBoost) {
+          this.callbacks.onBoost();
         }
       }, { passive: false });
 

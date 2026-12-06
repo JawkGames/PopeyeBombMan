@@ -3,12 +3,13 @@
 import { TILE_SIZE, PLAYER_DEFAULTS } from './config.js';
 
 export class Explosion {
-  constructor(originGx, originGy, cells, isChain = false) {
+  constructor(originGx, originGy, cells, isChain = false, durationMul = 1) {
     this.originGx = originGx;
     this.originGy = originGy;
     this.cells = cells; // [{ gx, gy, spriteCol }]
     this.isChain = isChain;
-    this.duration = PLAYER_DEFAULTS.EXPLOSION_DURATION;
+    this.duration = PLAYER_DEFAULTS.EXPLOSION_DURATION * durationMul;
+    this.durationMul = durationMul;
     this.elapsed = 0;
     this.killCount = 0;
     this.penaltyTriggered = false;
@@ -97,7 +98,10 @@ export class ExplosionManager {
           // Classic rule: destroying a soft obstacle STOPS that direction of the blast!
           const reveal = level.destroySoftBlock(tx, ty);
           if (hooks.onBlockDestroyed) hooks.onBlockDestroyed(tx, ty, reveal);
-          break;
+          if (!bomb.pierce) break;
+          // Delici Patlama: sandığı kırıp yoluna devam eder
+          cells.push({ gx: tx, gy: ty, spriteCol: d.midCol });
+          continue;
         }
 
         // Trigger chain reaction if another bomb occupies this tile!
@@ -123,7 +127,7 @@ export class ExplosionManager {
           r === bomb.fireRange ||
           nextX < 0 || nextY < 0 || nextX >= level.width || nextY >= level.height ||
           level.grid[nextY][nextX] === '#' ||
-          level.grid[nextY][nextX] === 'S';
+          (level.grid[nextY][nextX] === 'S' && !bomb.pierce);
 
         cells.push({
           gx: tx,
@@ -133,7 +137,7 @@ export class ExplosionManager {
       }
     }
 
-    const exp = new Explosion(bomb.gx, bomb.gy, cells, bomb.chained);
+    const exp = new Explosion(bomb.gx, bomb.gy, cells, bomb.chained, bomb.flameMul || 1);
     this.explosions.push(exp);
     return exp;
   }

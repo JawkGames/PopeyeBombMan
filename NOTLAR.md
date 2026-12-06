@@ -1,0 +1,13 @@
+# Popeye BombMan — proje notları
+
+- Motor: Phaser yok; saf JavaScript + Canvas 2D (ES modülleri, derleme adımı yok).
+- Sürüm: `js/config.js` → `META.surum` (her değişiklikte artır).
+- Reklam (AdMob, Android): kimlikler `js/config.js` → `AD_CONFIG`; modül `js/ads.js`
+  (uygulamada @capacitor-community/admob, tarayıcıda "TEST" perdesiyle simülasyon).
+  - Geçiş: bölüm sonu Sonraki / Tekrar / Bonus sonrası (en az 60 sn arayla, ödüllü reklamdan sonra 45 sn sessiz).
+  - Ödüllü (uzun): güç bölüm boyunca, bölüm puanını 2 katla, oyun bittiğinde +1 canla devam.
+  - Ödüllü geçiş (kısa): güç belli süre.
+- Güçlendirmeler: tek tablo `BOOST_SPECS` (config.js); mantık `js/boosts.js` (ikonlar kodla çizilir).
+  Menü: HUD'daki şimşek, dokunmatik şimşek butonu veya klavyede B.
+- Yükleme ekranı: `assets/backgrounds/cover.webp` siyah-beyazdan soldan sağa renklenir, dolunca direkt ana menü.
+- Uygulama/tarayıcı tespiti: `js/platform.js` (uygulamada tam ekran butonları gizli).

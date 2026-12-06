@@ -1,5 +1,8 @@
 // Core gameplay constants, enemy archetypes, power-ups, and default settings for Popeye BombMan.
 
+// Oyun sürümü (her değişiklikte artırılır; Android sürüm adı da buradan okunur)
+export const META = { surum: '1.1.0' };
+
 export const TILE_SIZE = 48;
 export const VIEW_COLS = 15;
 export const VIEW_ROWS = 13;
@@ -20,6 +23,7 @@ export const GAME_STATES = {
   BONUS_COMPLETE: 'BONUS_COMPLETE',
   GAME_OVER: 'GAME_OVER',
   CAMPAIGN_VICTORY: 'CAMPAIGN_VICTORY',
+  BOOST_MENU: 'BOOST_MENU',
 };
 
 export const PLAYER_DEFAULTS = {
@@ -153,7 +157,7 @@ export const DEFAULT_SETTINGS = {
   musicVolume: 0.65,
   sfxVolume: 0.8,
   muted: false,
-  language: 'en',
+  language: (typeof navigator !== 'undefined' && (navigator.language || '').toLowerCase().startsWith('tr')) ? 'tr' : 'en',
   touchSize: 1.0,
   touchOpacity: 0.82,
   leftHanded: false,
@@ -172,4 +176,40 @@ export const DEFAULT_SETTINGS = {
     fullscreen: 'KeyF',
     mute: 'KeyM',
   },
+};
+
+// ==================== REKLAM (AdMob — Popeye BombMan, Android) ====================
+export const AD_CONFIG = {
+  isTestMode: false, // GERÇEK reklam kimlikleri
+  appId: 'ca-app-pub-7983529419004158~4489761848',
+  interstitialId: 'ca-app-pub-7983529419004158/3681957538',         // bombgecis
+  rewardedId: 'ca-app-pub-7983529419004158/1960460561',             // bombodullu (uzun ödüllü)
+  rewardedInterstitialId: 'ca-app-pub-7983529419004158/1431198719', // bombodullugecis (kısa ödüllü geçiş)
+  interstitialCooldown: 60, // iki geçiş reklamı arası en az saniye
+  afterRewardQuiet: 45,     // ödüllü reklamdan sonra bu kadar saniye geçiş reklamı yok
+};
+
+/**
+ * Reklamla açılan güçlendirmeler (tek veri tablosu — yeni güç eklemek için sadece buraya satır ekle).
+ *  long:  uzun ödüllü reklam karşılığı  -> 'stage' = bölüm boyunca, sayı = saniye
+ *  short: kısa ödüllü geçiş reklamı karşılığı (saniye)
+ *  mods:  oyuncuya etkisi (game/player/bomb bu alanları okur)
+ *  instant: anında verilen ödül (süre yok)
+ */
+export const BOOST_SPECS = {
+  double_bomb: { id: 'double_bomb', color: '#FF6B4A', long: 'stage', short: 45, mods: { bombs: 2 } },
+  mega_fire:   { id: 'mega_fire',   color: '#FFA51F', long: 'stage', short: 45, mods: { fire: 2 } },
+  mine_bomb:   { id: 'mine_bomb',   color: '#E2385A', long: 'stage', short: 45, mods: { mine: true } },
+  remote:      { id: 'remote',      color: '#4FC3FF', long: 'stage', short: 60, mods: { remote: true } },
+  quick_fuse:  { id: 'quick_fuse',  color: '#FFE14D', long: 'stage', short: 60, mods: { fuse: 1.1 } },
+  long_flame:  { id: 'long_flame',  color: '#FF7A2E', long: 'stage', short: 45, mods: { flameMul: 2.6 } },
+  pierce:      { id: 'pierce',      color: '#B58CFF', long: 'stage', short: 45, mods: { pierce: true } },
+  speed:       { id: 'speed',       color: '#46E39A', long: 'stage', short: 60, mods: { speed: 2 } },
+  wall_pass:   { id: 'wall_pass',   color: '#C9A06B', long: 'stage', short: 40, mods: { wallPass: true, bombPass: true } },
+  flame_vest:  { id: 'flame_vest',  color: '#FF4E4E', long: 'stage', short: 45, mods: { flamePass: true } },
+  shield:      { id: 'shield',      color: '#6BFF95', long: 45, short: 15, mods: { shield: true } },
+  freeze:      { id: 'freeze',      color: '#9BE8FF', long: 20, short: 8, mods: { freeze: true } },
+  score_x2:    { id: 'score_x2',    color: '#FFD84D', long: 'stage', short: 60, mods: { scoreMul: 2 } },
+  extra_life:  { id: 'extra_life',  color: '#FF5C8A', instant: { long: 2, short: 1 } },
+  add_time:    { id: 'add_time',    color: '#7FD3FF', instant: { long: 120, short: 60 } },
 };

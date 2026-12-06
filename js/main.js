@@ -7,8 +7,11 @@ import { AudioManager } from './audio.js';
 import { InputManager } from './input.js';
 import { UIController } from './ui.js';
 import { Game } from './game.js';
+import { ads } from './ads.js';
+import { platform } from './platform.js';
 
 async function bootstrap() {
+  platform.applyBodyClass();
   const save = new SaveManager();
   const settings = save.getSettings();
   const i18n = new Localization(settings.language);
@@ -21,6 +24,11 @@ async function bootstrap() {
   const input = new InputManager(settings, {
     onUserGesture: () => audio.unlock(),
     onPause: () => game && game.togglePause(),
+    onBoost: () => {
+      if (!game) return;
+      if (game.state === 'BOOST_MENU') game.closeBoostMenu();
+      else game.openBoostMenu();
+    },
     onFullscreen: () => ui && ui.toggleFullscreen(),
     onMute: () => {
       audio.unlock();
@@ -47,11 +55,13 @@ async function bootstrap() {
   // Preload all visual assets, campaign JSON, 18 WAV SFX, and 15 chiptune music scores
   try {
     const [, ] = await Promise.all([
-      assets.loadAll((ratio) => ui.setLoadingProgress(ratio * 0.85)),
+      assets.loadAll((ratio) => ui.setLoadingProgress(ratio * 0.95)),
       audio.preload(),
     ]);
     ui.setLoadingProgress(1);
+    await new Promise((r) => setTimeout(r, 220)); // kapak tamamen renklensin, sonra direkt ana menü
     ui.attachGame(game);
+    ads.init(audio);
 
     const campaign = assets.getJson('campaign');
     game.init(campaign);

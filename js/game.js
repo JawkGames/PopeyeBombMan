@@ -2,7 +2,7 @@
 
 import {
   TILE_SIZE, CANVAS_W, CANVAS_H, FIXED_DT,
-  GAME_STATES, ENEMY_SPECS, POWERUP_SPECS,
+  GAME_STATES, ENEMY_SPECS, POWERUP_SPECS, BOOST_SPECS,
 } from './config.js';
 import { Level } from './level.js';
 import { Player } from './player.js';
@@ -146,6 +146,7 @@ export class Game {
     if (resetLifeUpgrades) {
       this.player.applyDeathUpgradeLoss();
     }
+    this.player.boosts.onStageStart(`L${lvData.id}`);
     this.player.spawnAt(lvData.playerSpawn.x, lvData.playerSpawn.y, true);
 
     this.enemies = lvData.enemies.map((e) => new Enemy(e.type, e.x, e.y, true));
@@ -179,6 +180,7 @@ export class Game {
     // Ensure Popeye has lively multi-bomb firepower during Bonus Stage fun!
     this.player.maxBombs = Math.max(2, this.player.maxBombs);
     this.player.fireRange = Math.max(2, this.player.fireRange);
+    this.player.boosts.onStageStart(`B${worldId}`);
     this.player.spawnAt(bData.playerSpawn.x, bData.playerSpawn.y, false);
 
     this.enemies = bData.enemies.map((e) => new Enemy(e.type, e.x, e.y, false));
@@ -212,10 +214,65 @@ export class Game {
       this.input.clearAll();
       this.audio.playSfx('button_click');
       this.setState(GAME_STATES.PAUSED);
-    } else if (this.state === GAME_STATES.PAUSED) {
+    } else if (this.state === GAME_STATES.PAUSED || this.state === GAME_STATES.BOOST_MENU) {
       this.audio.playSfx('button_click');
       this.setState(this.stateBeforePause);
     }
+  }
+
+  // ==================== REKLAMLA GÜÇLENDİRME ====================
+
+  openBoostMenu() {
+    if (this.state !== GAME_STATES.PLAYING && this.state !== GAME_STATES.BONUS_PLAYING) return;
+    this.stateBeforePause = this.state;
+    this.input.clearAll();
+    this.audio.playSfx('button_click');
+    this.setState(GAME_STATES.BOOST_MENU);
+  }
+
+  closeBoostMenu() {
+    if (this.state === GAME_STATES.BOOST_MENU) this.setState(this.stateBeforePause);
+  }
+
+  _stageKey() {
+    return this.level && this.level.isBonus ? `B${this.level.world}` : `L${this.levelIndex}`;
+  }
+
+  /** Reklam izlendikten sonra ödülü uygular. mode: 'long' | 'short' */
+  grantBoost(id, mode) {
+    const spec = BOOST_SPECS[id];
+    if (!spec) return;
+    const settings = this.save.getSettings();
+    if (spec.instant) {
+      const amount = spec.instant[mode];
+      if (id === 'extra_life') {
+        this.player.lives = Math.min(9, this.player.lives + amount);
+        this.audio.playSfx('extra_life');
+        this.particles.spawnFloatingText(this.player.x, this.player.y - 30, `+${amount} ${this.i18n.t('lives').toUpperCase()}`, '#FF85C2', 1.25);
+      } else if (id === 'add_time') {
+        this.timeRemaining += amount;
+        if (this.timeRemaining > 30) {
+          this.hurryTriggered = false;
+          this.audio.setTempoMultiplier(1.0);
+        }
+        this.audio.playSfx('powerup', 1.1);
+        this.particles.spawnFloatingText(this.player.x, this.player.y - 30, `+${amount}s`, '#7FD3FF', 1.25);
+      }
+    } else {
+      this.player.boosts.grant(id, mode, this._stageKey());
+      this.audio.playSfx('spinach', 1.15, 0.8);
+      this.particles.spawnFloatingText(this.player.x, this.player.y - 30, this.i18n.t(`boosts.${id}.name`), spec.color, 1.2);
+    }
+    this.player.playAction('powerup', 0.42);
+    this.particles.spawnSparkles(this.player.x, this.player.y, 14, 5, settings.reducedMotion);
+    if (!this.level.isBonus) this.save.saveCheckpoint(this.player.exportCheckpointData(this.levelIndex, this.campaignScore));
+    this.ui.syncHud(this);
+  }
+
+  /** Oyun bitti ekranında reklamla +1 canla aynı bölümden devam */
+  continueAfterAd() {
+    this.player.lives = 1;
+    this.startCampaignLevel(this.levelIndex, true);
   }
 
   returnToMainMenu() {
@@ -306,11 +363,25 @@ export class Game {
     if (this.input.consumeBomb()) {
       this._tryPlaceBomb();
     }
-    if (this.input.consumeRemote() && this.player.remote) {
+    if (this.input.consumeRemote() && this.player.effRemote) {
       const det = this.bombs.detonateOldestRemote();
       if (det) {
         this.player.playAction('remote_detonate', 0.25);
         this.audio.playSfx('button_click', 1.25);
+      }
+    }
+
+    // 3a. Mayın Bomba: menzile düşman girerse hemen patlar
+    for (const b of this.bombs.bombs) {
+      if (!b.mine || b.exploded || b.chained) continue;
+      const tiles = new Set(this.bombs.blastTilesOf(b, this.level));
+      for (const en of this.enemies) {
+        if (!en.alive) continue;
+        const eg = worldToGrid(en.x, en.y);
+        if (tiles.has(`${eg.gx},${eg.gy}`)) {
+          b.triggerChain(0.05);
+          break;
+        }
       }
     }
 
@@ -329,15 +400,18 @@ export class Game {
 
     // 6. Enemies AI & blast damage
     const dangerSet = this.bombs.getDangerTileSet(this.level);
+    const frozen = this.player.boosts.flag('freeze');
     for (let i = this.enemies.length - 1; i >= 0; i--) {
       const en = this.enemies[i];
-      en.update(dt, this.level, this.bombs.bombs, this.player, dangerSet, settings.accessibilityMode);
+      if (!frozen || en.state !== 'walk') {
+        en.update(dt, this.level, this.bombs.bombs, this.player, dangerSet, settings.accessibilityMode);
+      }
 
       if (en.alive && en.state === 'walk') {
         const hitExp = this.explosions.isPointInLethalBlast(en.x, en.y);
         if (hitExp) {
           this._defeatEnemy(en, hitExp, isBonus);
-        } else if (this.player.alive && entitiesOverlap(this.player, en, TILE_SIZE * 0.54)) {
+        } else if (!frozen && this.player.alive && entitiesOverlap(this.player, en, TILE_SIZE * 0.54)) {
           if (this.player.spinachTimer > 0 && !isBonus) {
             // Spinach power knocks enemies out on contact? Keep classic Bomberman fairness: invulnerable to contact!
             // Popeye passes safely right through enemies while gleaming with Spinach invincibility!
@@ -434,11 +508,18 @@ export class Game {
     const { gx, gy } = this.player.getGridPos();
     // Cannot place bomb inside a solid wall or soft crate (even if Wall Pass active!)
     if (this.level.grid[gy][gx] !== '.') return;
+    const bst = this.player.boosts;
     const bomb = this.bombs.placeBomb(
       gx, gy,
-      this.player.fireRange,
-      this.player.maxBombs,
-      this.player.remote
+      this.player.effFire,
+      this.player.effMaxBombs,
+      this.player.effRemote,
+      {
+        fuse: bst.best('fuse', Math.min),
+        flameMul: bst.best('flameMul') || 1,
+        pierce: bst.flag('pierce'),
+        mine: bst.flag('mine'),
+      }
     );
     if (bomb) {
       this.player.passingBombs.add(bomb.id);
@@ -703,11 +784,53 @@ export class Game {
   }
 
   addScore(pts) {
+    const mul = (this.player && this.player.boosts.best('scoreMul')) || 1;
+    pts = Math.round(pts * mul);
     this.stageScore += pts;
     this.campaignScore += pts;
   }
 
+  /** Bölüm sonu "ödülü 2 katla" reklam ödülü */
+  doubleStageReward() {
+    const s = this.lastClearSummary;
+    if (!s || s.doubled) return;
+    const extra = s.stageScore;
+    s.doubled = true;
+    s.stageScore += extra;
+    this.campaignScore += extra;
+    this.save.recordLevelComplete(s.levelId, s.stageScore, s.stars, this.campaignScore);
+    const nextLvl = Math.min(50, s.levelId + 1);
+    this.save.saveCheckpoint(this.player.exportCheckpointData(nextLvl, this.campaignScore));
+    this.audio.playSfx('powerup', 1.2);
+  }
+
   // ==================== RENDERING ====================
+
+  _drawIce(ctx, en) {
+    const s = TILE_SIZE * 0.5;
+    ctx.save();
+    const g = ctx.createLinearGradient(en.x - s, en.y - s, en.x + s, en.y + s);
+    g.addColorStop(0, 'rgba(225,250,255,0.55)');
+    g.addColorStop(1, 'rgba(120,205,255,0.35)');
+    ctx.fillStyle = g;
+    ctx.strokeStyle = 'rgba(235,252,255,0.95)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(en.x - s * 0.8, en.y - s);
+    ctx.lineTo(en.x + s * 0.7, en.y - s * 0.95);
+    ctx.lineTo(en.x + s, en.y + s * 0.6);
+    ctx.lineTo(en.x + s * 0.2, en.y + s);
+    ctx.lineTo(en.x - s, en.y + s * 0.75);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.8)';
+    ctx.beginPath();
+    ctx.moveTo(en.x - s * 0.5, en.y - s * 0.6);
+    ctx.lineTo(en.x - s * 0.1, en.y - s * 0.75);
+    ctx.stroke();
+    ctx.restore();
+  }
 
   render() {
     const ctx = this.ctx;
@@ -743,8 +866,15 @@ export class Game {
 
     // 5. Depth-sorted characters (Enemies + Popeye sorted by Y coordinate for natural 2.5D overlap!)
     const drawables = [];
+    const frozenNow = this.player.boosts.flag('freeze');
     for (const en of this.enemies) {
-      drawables.push({ y: en.y, draw: () => en.draw(ctx, this.assets) });
+      drawables.push({
+        y: en.y,
+        draw: () => {
+          en.draw(ctx, this.assets);
+          if (frozenNow && en.alive && en.state === 'walk') this._drawIce(ctx, en);
+        },
+      });
     }
     const isBonus = this.level.isBonus;
     drawables.push({

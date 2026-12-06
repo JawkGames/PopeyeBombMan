@@ -17,15 +17,13 @@
 
     <!-- ==================== 1. LOADING SCREEN ==================== -->
     <section id="screen-loading" class="screen active">
-      <div class="loading-box wood-panel">
-        <img src="./assets/icons/popeye_emblem.png" alt="Popeye Emblem" class="loading-emblem">
-        <img src="./assets/logos/popeye_bombman_logo.png" alt="Popeye BombMan" class="loading-logo">
-        <p id="loading-status" class="loading-status" data-i18n="loading">Loading Nautical Arsenal...</p>
-        <div class="loading-bar-track">
-          <div id="loading-bar-fill" class="loading-bar-fill"></div>
-        </div>
-        <span id="loading-pct" class="loading-pct">0%</span>
+      <!-- Klasik yükleme: kapak siyah-beyaz başlar, yüklendikçe soldan sağa renklenir -->
+      <div class="cover-stack">
+        <div class="cover-img cover-gray"></div>
+        <div id="cover-color" class="cover-img cover-color"></div>
+        <div id="cover-edge" class="cover-edge"></div>
       </div>
+      <p id="loading-status" class="loading-status" data-i18n="loading">Loading...</p>
     </section>
 
     <!-- ==================== 2. MAIN MENU SCREEN ==================== -->
@@ -276,6 +274,7 @@
         <div class="hud-actions">
           <button id="hud-btn-mute" class="hud-icon-btn ico-sound" title="Sound" aria-label="Toggle Sound"></button>
           <button id="hud-btn-fullscreen" class="hud-icon-btn ico-fs" title="Fullscreen" aria-label="Fullscreen"></button>
+          <button id="hud-btn-boost" class="hud-icon-btn hud-boost-btn" title="Boosts" aria-label="Boosts"></button>
           <button id="hud-btn-pause" class="hud-icon-btn ico-pause" title="Pause" aria-label="Pause"></button>
         </div>
       </header>
@@ -310,7 +309,7 @@
           <!-- Level Complete Overlay -->
           <div id="overlay-clear" class="game-overlay">
             <div class="modal-box wide wood-panel">
-              <img src="./assets/backgrounds/victory_illustration.png" alt="Popeye Victory" class="modal-art">
+              <img src="./assets/backgrounds/victory_illustration.webp" alt="Popeye Victory" class="modal-art">
               <h2 data-i18n="stageComplete">STAGE COMPLETE!</h2>
               <p id="clear-stage-label" class="modal-sub">World 1 — Stage 1</p>
               <div id="clear-stars" class="stars-row"></div>
@@ -319,6 +318,7 @@
                 <div><span data-i18n="timeBonus">Time Bonus</span><strong id="clear-time-bonus">+0</strong></div>
                 <div><span data-i18n="enemiesDefeated">Enemies Defeated</span><strong id="clear-enemies">0</strong></div>
               </div>
+              <button id="btn-clear-double" class="btn-ad-reward"><span class="ad-tag">🎬</span><span data-i18n="doubleReward">Double the stage score</span></button>
               <div class="modal-buttons row">
                 <button id="btn-clear-next" class="btn-nautical primary" data-i18n="nextLevel">Next Stage</button>
                 <button id="btn-clear-replay" class="btn-nautical" data-i18n="replay">Replay</button>
@@ -330,7 +330,7 @@
           <!-- Bonus Complete Overlay -->
           <div id="overlay-bonus-complete" class="game-overlay">
             <div class="modal-box wide wood-panel">
-              <img src="./assets/backgrounds/victory_illustration.png" alt="Bonus Complete" class="modal-art">
+              <img src="./assets/backgrounds/victory_illustration.webp" alt="Bonus Complete" class="modal-art">
               <h2 data-i18n="bonusComplete">BONUS COMPLETE!</h2>
               <div class="summary-grid">
                 <div><span data-i18n="scoreEarned">Bonus Score</span><strong id="bonus-score">+0</strong></div>
@@ -346,13 +346,14 @@
           <!-- Game Over Overlay -->
           <div id="overlay-gameover" class="game-overlay">
             <div class="modal-box wide wood-panel">
-              <img src="./assets/backgrounds/gameover_illustration.png" alt="Game Over" class="modal-art">
+              <img src="./assets/backgrounds/gameover_illustration.webp" alt="Game Over" class="modal-art">
               <h2 class="text-danger" data-i18n="gameOver">GAME OVER</h2>
               <div class="summary-grid">
                 <div><span data-i18n="finalScore">Final Score</span><strong id="go-final-score">0</strong></div>
                 <div><span data-i18n="highScore">High Score</span><strong id="go-high-score">0</strong></div>
                 <div><span data-i18n="highestLevel">Highest Stage</span><strong id="go-highest-level">Stage 1</strong></div>
               </div>
+              <button id="btn-go-ad-continue" class="btn-ad-reward"><span class="ad-tag">🎬</span><span data-i18n="adContinue">Watch an ad: +1 life, continue here</span></button>
               <div class="modal-buttons row">
                 <button id="btn-go-retry" class="btn-nautical primary" data-i18n="retry">Retry Stage</button>
                 <button id="btn-go-continue" class="btn-brass" data-i18n="continueCheckpoint">Continue Voyage</button>
@@ -364,7 +365,7 @@
           <!-- Final Campaign Victory Overlay (Level 50!) -->
           <div id="overlay-victory" class="game-overlay">
             <div class="modal-box wide wood-panel victory-box">
-              <img src="./assets/backgrounds/campaign_complete.png" alt="Campaign Complete Celebration" class="modal-art tall">
+              <img src="./assets/backgrounds/campaign_complete.webp" alt="Campaign Complete Celebration" class="modal-art tall">
               <h2 class="text-gold" data-i18n="campaignVictory">CAMPAIGN COMPLETE!</h2>
               <p class="modal-sub" data-i18n="victorySubtitle">You conquered all 50 stages across the Seven Seas!</p>
               <div class="summary-grid">
@@ -381,6 +382,22 @@
           </div>
         </div>
       </div>
+
+    <!-- Reklamla Güçlendirme Menüsü -->
+    <div id="overlay-boost" class="game-overlay boost-overlay">
+      <div class="modal-box boost-box wood-panel">
+        <div class="boost-head">
+          <h2 data-i18n="boostTitle">POWER-UPS</h2>
+          <button id="btn-boost-close" class="btn-brass sm" data-i18n="boostClose">Back to Game</button>
+        </div>
+        <p class="boost-legend">
+          <span class="bl-long" data-i18n="boostLegendLong">🎬 Long ad: whole stage</span>
+          <span class="bl-short" data-i18n="boostLegendShort">⏱ Short ad: limited time</span>
+        </p>
+        <div id="boost-grid" class="boost-grid"></div>
+        <p id="boost-toast" class="boost-toast"></p>
+      </div>
+    </div>
 
       <!-- Mobile Glass-Dome Multi-Touch Controls (Non-obstructing dock below/beside arena!) -->
       <div id="touch-controls" class="touch-controls" aria-label="Touch Controls">
@@ -402,6 +419,9 @@
         <div class="touch-actions">
           <button class="touch-btn sm" data-touch-action="pause" aria-label="Pause">
             <img src="./assets/ui/touch_pause.png" alt="Pause" draggable="false">
+          </button>
+          <button id="touch-btn-boost" class="touch-btn sm boost" data-touch-action="boost" aria-label="Boosts">
+            <img id="touch-boost-img" alt="Boost" draggable="false">
           </button>
           <button id="touch-btn-remote" class="touch-btn md" data-touch-action="remote" aria-label="Remote Detonate">
             <img src="./assets/ui/touch_remote.png" alt="Remote" draggable="false">

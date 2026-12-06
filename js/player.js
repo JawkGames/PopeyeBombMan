@@ -2,9 +2,11 @@
 
 import { TILE_SIZE, PLAYER_DEFAULTS } from './config.js';
 import { moveWithCornerAssist, worldToGrid } from './collision.js';
+import { BoostManager } from './boosts.js';
 
 export class Player {
   constructor(spawnGx = 1, spawnGy = 1) {
+    this.boosts = new BoostManager();
     this.resetFull(spawnGx, spawnGy, false);
   }
 
@@ -19,6 +21,7 @@ export class Player {
     this.bombPass = false;
     this.remote = false;
     this.flamePass = false;
+    this.boosts.clear();
     this.spawnAt(spawnGx, spawnGy, true);
   }
 
@@ -31,6 +34,7 @@ export class Player {
     this.bombPass = Boolean(cp.bombPass);
     this.remote = Boolean(cp.remote);
     this.flamePass = Boolean(cp.flamePass);
+    this.boosts.clear();
     this.spawnAt(spawnGx, spawnGy, true);
   }
 
@@ -83,17 +87,27 @@ export class Player {
     this.spinachTimer = 0;
   }
 
+  // ===== Güçlendirmelerle birlikte geçerli değerler (kalıcı yükseltme + reklam gücü) =====
+  get effMaxBombs() { return Math.min(10, this.maxBombs + this.boosts.sum('bombs')); }
+  get effFire() { return Math.min(10, this.fireRange + this.boosts.sum('fire')); }
+  get effSpeedLevel() { return Math.min(5, this.speedLevel + this.boosts.sum('speed')); }
+  get effRemote() { return this.remote || this.boosts.flag('remote'); }
+  get effWallPass() { return this.wallPass || this.boosts.flag('wallPass'); }
+  get effBombPass() { return this.bombPass || this.boosts.flag('bombPass'); }
+  get effFlamePass() { return this.flamePass || this.boosts.flag('flamePass'); }
+  get hasShield() { return this.boosts.flag('shield'); }
+
   getSpeedPixelsPerSec() {
-    const tilesPerSec = PLAYER_DEFAULTS.BASE_SPEED + this.speedLevel * PLAYER_DEFAULTS.SPEED_STEP + (this.spinachTimer > 0 ? 0.55 : 0);
+    const tilesPerSec = PLAYER_DEFAULTS.BASE_SPEED + this.effSpeedLevel * PLAYER_DEFAULTS.SPEED_STEP + (this.spinachTimer > 0 ? 0.55 : 0);
     return tilesPerSec * TILE_SIZE;
   }
 
   isInvulnerable(isBonusStage = false) {
-    return isBonusStage || this.spinachTimer > 0 || this.invincibleTimer > 0;
+    return isBonusStage || this.spinachTimer > 0 || this.invincibleTimer > 0 || this.hasShield;
   }
 
   isProtectedFromExplosions(isBonusStage = false) {
-    return this.isInvulnerable(isBonusStage) || this.flamePass;
+    return this.isInvulnerable(isBonusStage) || this.effFlamePass;
   }
 
   getGridPos() {
@@ -154,6 +168,7 @@ export class Player {
     this.animTimer += dt;
     if (this.invincibleTimer > 0) this.invincibleTimer = Math.max(0, this.invincibleTimer - dt);
     if (this.spinachTimer > 0) this.spinachTimer = Math.max(0, this.spinachTimer - dt);
+    if (this.alive) this.boosts.tick(dt);
 
     if (this.actionAnim) {
       this.actionTimer += dt;
@@ -173,8 +188,8 @@ export class Player {
       this.facing = dir;
       const dist = this.getSpeedPixelsPerSec() * dt;
       const moved = moveWithCornerAssist(this, dir, dist, level, bombs, {
-        wallPass: this.wallPass,
-        bombPass: this.bombPass,
+        wallPass: this.effWallPass,
+        bombPass: this.effBombPass,
         passingBombs: this.passingBombs,
         accessibilityMode,
       });
@@ -259,6 +274,22 @@ export class Player {
       ctx.beginPath();
       ctx.arc(this.x, this.y, pulse, 0, Math.PI * 2);
       ctx.fill();
+    }
+
+    // Reklam kalkanı: mavi-yeşil koruyucu baloncuk
+    if (this.hasShield && !isBonusStage) {
+      const r = 27 + Math.sin(this.animTimer * 8) * 2;
+      const g2 = ctx.createRadialGradient(this.x - 6, this.y - 10, 4, this.x, this.y - 3, r);
+      g2.addColorStop(0, 'rgba(255,255,255,0.10)');
+      g2.addColorStop(0.75, 'rgba(107,255,149,0.18)');
+      g2.addColorStop(1, 'rgba(107,255,149,0.55)');
+      ctx.fillStyle = g2;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y - 3, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(210,255,225,0.85)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
     }
 
     const frameName = this._selectFrameName(atlas, isBonusStage);
