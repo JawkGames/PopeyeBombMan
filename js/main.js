@@ -53,6 +53,16 @@ async function bootstrap() {
   window.addEventListener('pointerdown', unlockOnce, { passive: true });
   window.addEventListener('keydown', unlockOnce, { passive: true });
 
+  // Oyun arka plana alınınca (sekme değişti / telefonda uygulamadan çıkıldı) ses kesilsin ve oyun dursun
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      audio.setBackground(true);
+      if (game && (game.state === 'PLAYING' || game.state === 'BONUS_PLAYING')) game.togglePause();
+    } else {
+      audio.setBackground(false);
+    }
+  });
+
   // Preload all visual assets, campaign JSON, 18 WAV SFX, and 15 chiptune music scores
   try {
     audio.preload(); // sesler/müzik arka planda iner, açılışı bekletmez

@@ -461,7 +461,8 @@ export class Game {
       }
 
       if (en.alive && en.state === 'walk') {
-        const hitExp = this.explosions.isPointInLethalBlast(en.x, en.y);
+        // Düşman ateşe değdiği an ölür (gövdesinin bir kısmı yanan kareye girse yeter)
+        const hitExp = this.explosions.isBoxInLethalBlast(en.x, en.y, TILE_SIZE * 0.3);
         if (hitExp) {
           this._defeatEnemy(en, hitExp, isBonus);
         } else if (!frozen && this.player.alive && entitiesOverlap(this.player, en, TILE_SIZE * 0.54)) {

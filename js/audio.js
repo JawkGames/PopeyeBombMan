@@ -86,7 +86,18 @@ export class AudioManager {
     return this.ctx;
   }
 
+  /** Arka plana geçince ses motorunu tamamen durdur, dönünce devam ettir */
+  setBackground(hidden) {
+    this._hidden = hidden;
+    if (!this.ctx) return;
+    try {
+      if (hidden) this.ctx.suspend();
+      else this.ctx.resume();
+    } catch (_) {}
+  }
+
   unlock() {
+    if (this._hidden) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
     if (ctx.state === 'suspended') {

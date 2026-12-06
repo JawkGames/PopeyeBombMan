@@ -20,8 +20,8 @@ export class Explosion {
   }
 
   get lethal() {
-    // Deadly during burst, peak, and billow phases (first 82% of duration)
-    return this.elapsed < this.duration * 0.82;
+    // Ateş ekranda göründüğü sürece öldürür (sadece patlama anı değil)
+    return this.elapsed < this.duration;
   }
 
   update(dt) {
@@ -145,6 +145,21 @@ export class ExplosionManager {
   isTileLethal(gx, gy) {
     for (const exp of this.explosions) {
       if (exp.lethal && exp.containsTile(gx, gy)) return exp;
+    }
+    return null;
+  }
+
+  /** Bir varlığın kutusu (yarı genişlik "half") herhangi bir yanan kareye değiyor mu */
+  isBoxInLethalBlast(px, py, half) {
+    const minGx = Math.floor((px - half) / TILE_SIZE);
+    const maxGx = Math.floor((px + half) / TILE_SIZE);
+    const minGy = Math.floor((py - half) / TILE_SIZE);
+    const maxGy = Math.floor((py + half) / TILE_SIZE);
+    for (let gy = minGy; gy <= maxGy; gy++) {
+      for (let gx = minGx; gx <= maxGx; gx++) {
+        const exp = this.isTileLethal(gx, gy);
+        if (exp) return exp;
+      }
     }
     return null;
   }
