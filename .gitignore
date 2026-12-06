@@ -3,3 +3,9 @@ __pycache__/
 .DS_Store
 Thumbs.db
 node_modules/
+android/
+dist/
+capacitor.config.json
+cikti/
+*.jks
+*.keystore

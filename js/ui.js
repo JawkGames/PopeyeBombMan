@@ -641,7 +641,10 @@ export class UIController {
     const doc = document;
     const root = doc.documentElement;
     if (!doc.fullscreenElement) {
-      root.requestFullscreen?.().catch(() => {});
+      // Yatay oyun: tam ekrana geçince yatay kilitlenir
+      root.requestFullscreen?.()
+        .then(() => screen.orientation?.lock?.('landscape').catch(() => {}))
+        .catch(() => {});
     } else {
       doc.exitFullscreen?.().catch(() => {});
     }

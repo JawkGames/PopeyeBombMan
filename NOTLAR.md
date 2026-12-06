@@ -11,3 +11,6 @@
   Menü: HUD'daki şimşek, dokunmatik şimşek butonu veya klavyede B.
 - Yükleme ekranı: `assets/backgrounds/cover.webp` siyah-beyazdan soldan sağa renklenir, dolunca direkt ana menü.
 - Uygulama/tarayıcı tespiti: `js/platform.js` (uygulamada tam ekran butonları gizli).
+- Android: Capacitor 8 + AdMob, paket `com.jawk.popeyebombman`, yatay (sensorLandscape), tam ekran.
+  `mobil` dalına gönderince GitHub Actions derler (`.github/workflows/derle.yml`, `scripts/hazirla.js`);
+  APK + AAB "son" sürüm sayfasına yüklenir. İkonlar `android-res/` (şeffaf zeminli Popeye amblemi).
