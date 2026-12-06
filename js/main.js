@@ -9,6 +9,7 @@ import { UIController } from './ui.js';
 import { Game } from './game.js';
 import { ads } from './ads.js';
 import { platform } from './platform.js';
+import { MenuScene } from './menuScene.js';
 
 async function bootstrap() {
   platform.applyBodyClass();
@@ -66,6 +67,12 @@ async function bootstrap() {
     audio.preload(); // sesler/müzik arka planda iner, açılışı bekletmez
     await assets.loadAll((ratio) => ui.setLoadingProgress(ratio * 0.95));
     ui.setLoadingProgress(1);
+    try { // canlı menü sahnesi (çizilemezse menü düz arka planla açılır)
+      ui.setMenuScene(new MenuScene(document.getElementById('app-root'), {
+        sahne: assets.getImage('menuSahne'), karakter: assets.getImage('menuKarakter'),
+        sahneJson: assets.getJson('menuSahne'), karakterJson: assets.getJson('menuKarakter'),
+      }));
+    } catch (e) { console.warn('[PopeyeBombMan] Menü sahnesi:', e); }
     await new Promise((r) => setTimeout(r, 220)); // kapak tamamen renklensin, sonra direkt ana menü
     ui.attachGame(game);
     ads.init(audio);

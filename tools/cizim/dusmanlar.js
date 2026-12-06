@@ -61,7 +61,7 @@
       const { yurur, vuruldu, bekler, yan, arka, kirp } = hal(o), k = o.kare;
       const cy = 5 + (yurur ? [0, -1.7, 0, -1.7][k] : bekler ? [0, -0.6, 0, 0][k] : -1);
       const adim = (i) => (yurur ? ((k + i) % 2 === 0 ? 1 : -1) : 0);
-      const snap = yurur ? [0.15, 0.9, 0.15, 0.55][k] : vuruldu ? 1 : [0.2, 0.2, 0.7, 0.2][k];
+      const snap = o.snap ?? (yurur ? [0.15, 0.9, 0.15, 0.55][k] : vuruldu ? 1 : [0.2, 0.2, 0.7, 0.2][k]); // o.snap: sahnede kıskaç açıklığı
       olcek(ctx, 0.86);
       const bacak = (a, b, c, uzak) => serit(ctx, [a, b, c], 3.2, uzak ? P.koyu : P.bacak, { kontur: 1.4, isik: uzak ? null : ak(0.45), golge: uzak ? null : saydam(P.koyu, 0.8) });
       const kiskac = (s, acik) => { // (0,0) bilek, +x'e bakar

@@ -12,7 +12,7 @@ SABIT = {
     "particles_sheet": "assets/explosions/particles_sheet.webp", "powerups_sheet": "assets/powerups/powerups_sheet.webp",
     "popeye_sheet": "assets/characters/popeye_sheet.webp", "popeye_expressions": "assets/characters/popeye_expressions.webp",
     "hud_icons": "assets/ui/hud_icons.webp", "boost_icons": "tools/kaynak/boost_icons.webp", "sound_states": "assets/ui/sound_states.webp",
-    "menu_bg": "assets/backgrounds/menu_bg.webp", "cover": "assets/backgrounds/cover.webp", "logo": "assets/logos/popeye_bombman_logo.webp",
+"cover": "assets/backgrounds/cover.webp", "logo": "assets/logos/popeye_bombman_logo.webp",
     "victory_illustration": "assets/backgrounds/victory_illustration.webp", "gameover_illustration": "assets/backgrounds/gameover_illustration.webp",
     "campaign_complete": "assets/backgrounds/campaign_complete.webp",
 }
@@ -21,6 +21,7 @@ def hedef(cid):
     if cid.startswith("tile_"): return f"assets/tiles/{cid[5:]}.webp"
     if cid.startswith("enemy_"): return f"assets/enemies/{cid[6:]}_sheet.webp"
     if cid.startswith("touch_"): return f"assets/ui/{cid}.webp"
+    if cid.startswith("menu_"): return f"assets/backgrounds/{cid}.webp"
     return SABIT[cid]
 
 def main():
@@ -58,6 +59,9 @@ def main():
         if atlas and not a.yazma:
             with open(os.path.join(REPO, "assets/characters/popeye_sheet.json"), "w") as f: json.dump(atlas, f, indent=1)
             print("assets/characters/popeye_sheet.json")
+        for aid, veri in (pg.evaluate("window.__ATLASLAR__ || {}") if not a.yazma else {}).items():
+            with open(os.path.join(REPO, f"assets/backgrounds/{aid}.json"), "w") as f: json.dump(veri, f, separators=(",", ":"))
+            print(f"assets/backgrounds/{aid}.json")
         b.close()
 
 if __name__ == "__main__":

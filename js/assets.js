@@ -72,10 +72,14 @@ const CORE_IMAGES = {
   explosions: './assets/explosions/explosion_sheet.webp',
   particles: './assets/explosions/particles_sheet.webp',
   powerups: './assets/powerups/powerups_sheet.webp',
+  menuSahne: './assets/backgrounds/menu_sahne.webp',       // canlı menü sahnesi parçaları
+  menuKarakter: './assets/backgrounds/menu_karakter.webp',
 };
 const CORE_JSON = {
   campaign: './levels/index.json',
   popeyeAtlas: './assets/characters/popeye_sheet.json',
+  menuSahne: './assets/backgrounds/menu_sahne.json',
+  menuKarakter: './assets/backgrounds/menu_karakter.json',
 };
 
 const tilesetPath = (key) => `./assets/tiles/${key}.webp`;

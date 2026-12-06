@@ -17,6 +17,8 @@ function formatKeyCode(code) {
     .replace('Escape', 'ESC');
 }
 
+const MENU_SCENE_SCREENS = new Set(['menu', 'levelSelect', 'howToPlay', 'settings', 'highScores', 'credits']);
+
 export class UIController {
   constructor({ assets, audio, save, i18n, input }) {
     this.assets = assets;
@@ -108,6 +110,15 @@ export class UIController {
       if (!el) continue;
       el.classList.toggle('active', key === name);
     }
+    this._currentScreen = name;
+    if (this.menuScene) this.menuScene.setActive(MENU_SCENE_SCREENS.has(name));
+  }
+
+  /** Canlı menü sahnesi: menü ekranlarının arkasında oynar */
+  setMenuScene(scene) {
+    this.menuScene = scene;
+    document.body.classList.add('has-menu-scene');
+    scene.setActive(MENU_SCENE_SCREENS.has(this._currentScreen));
   }
 
   _hideAllOverlays() {

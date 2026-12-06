@@ -277,3 +277,30 @@ CZ.goz = (ctx, x, y, r, bak = [0, 0], o = {}) => {
     ctx.strokeStyle = CZ.INK; ctx.lineWidth = 2; ctx.stroke(g);
   }
 };
+
+/** Sprite atlası: parcalar = [{ ad, x, y, w, h, ciz(ctx) }] — (x,y,w,h) mantıksal kutu, ciz o koordinatlarda çizer.
+   Raf yöntemiyle en fazla `gen` px genişliğe dizer; window.__ATLASLAR__[id] = { olcek, parcalar: { ad: { x, y, w, h, ox, oy, lw, lh } } } */
+CZ.atlas = (id, olcek, parcalar, gen = 2048) => {
+  const bosluk = 2, yer = [];
+  let x = 0, y = 0, raf = 0;
+  [...parcalar].sort((a, b) => b.h - a.h).forEach((p) => {
+    const pw = Math.ceil(p.w * olcek), ph = Math.ceil(p.h * olcek);
+    if (x + pw > gen) { x = 0; y += raf + bosluk; raf = 0; }
+    yer.push({ p, px: x, py: y, pw, ph }); x += pw + bosluk; raf = Math.max(raf, ph);
+  });
+  const c = document.createElement('canvas');
+  c.id = id; c.width = gen; c.height = y + raf;
+  document.body.appendChild(c); CZ.sayfalar.push(id);
+  const ctx = c.getContext('2d'), eskiS = CZ.S, eskiC = CZ.CERCEVE, kayit = {};
+  CZ.S = olcek; CZ.CERCEVE = 900;
+  yer.forEach(({ p, px, py, pw, ph }) => {
+    ctx.save(); ctx.beginPath(); ctx.rect(px, py, pw, ph); ctx.clip();
+    ctx.translate(px, py); ctx.scale(olcek, olcek); ctx.translate(-p.x, -p.y);
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    p.ciz(ctx); ctx.restore();
+    kayit[p.ad] = { x: px, y: py, w: pw, h: ph, ox: p.x, oy: p.y, lw: p.w, lh: p.h };
+  });
+  CZ.S = eskiS; CZ.CERCEVE = eskiC;
+  (window.__ATLASLAR__ = window.__ATLASLAR__ || {})[id] = { olcek, parcalar: kayit };
+  return c;
+};
