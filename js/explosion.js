@@ -1,6 +1,6 @@
 // Cross-shaped Bomberman explosions, soft-block destruction, chain reactions, and classic risk-reward penalties.
 
-import { TILE_SIZE, PLAYER_DEFAULTS } from './config.js';
+import { TILE_SIZE, PLAYER_DEFAULTS, SHEET_COLS, cellOf } from './config.js';
 
 export class Explosion {
   constructor(originGx, originGy, cells, isChain = false, durationMul = 1) {
@@ -89,7 +89,8 @@ export class Explosion {
       else if (p < 0.8) row = 2;
       else row = 3;
       const s = T * 1.45 * (0.8 + grow * 0.2);
-      ctx.drawImage(explosionSheet, 0, row * 64, 64, 64, cx - s / 2, cy - s / 2, s, s);
+      const C = cellOf(explosionSheet, SHEET_COLS.explosions);
+      ctx.drawImage(explosionSheet, 0, row * C, C, C, cx - s / 2, cy - s / 2, s, s);
     }
     ctx.restore();
   }

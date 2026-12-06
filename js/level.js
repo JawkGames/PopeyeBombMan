@@ -1,6 +1,6 @@
 // Level instance: manages live grid tiles, breaking crate animations, concealed exit & power-ups, and themed world rendering.
 
-import { TILE_SIZE, POWERUP_SPECS } from './config.js';
+import { TILE_SIZE, POWERUP_SPECS, SHEET_COLS, cellOf } from './config.js';
 
 export class Level {
   constructor(levelData) {
@@ -167,6 +167,8 @@ export class Level {
     const tilesImg = assets.getImage(tilesetKey) || assets.getImage('tile_world_1');
     const powerupsImg = assets.getImage('powerups');
     if (!tilesImg) return;
+    const C = cellOf(tilesImg, SHEET_COLS.tiles);
+    const PC = powerupsImg ? cellOf(powerupsImg, SHEET_COLS.powerups) : 64;
 
     const startCol = Math.max(0, Math.floor(cameraX / TILE_SIZE) - 1);
     const endCol = Math.min(this.width - 1, Math.ceil((cameraX + viewWidth) / TILE_SIZE) + 1);
@@ -177,9 +179,27 @@ export class Level {
         const floorCol = (gx + gy) % 2;
         ctx.drawImage(
           tilesImg,
-          floorCol * 64, 0, 64, 64,
+          floorCol * C, 0, C, C,
           gx * TILE_SIZE, gy * TILE_SIZE, TILE_SIZE, TILE_SIZE
         );
+        // Seyrek zemin süsleri (kabuk, çatlak...) — konuma göre sabit, her karede aynı
+        const h = ((gx * 73856093) ^ (gy * 19349663)) >>> 0;
+        if (h % 11 === 0 && this.grid[gy][gx] !== '#') {
+          ctx.drawImage(tilesImg, (6 + ((h >> 4) & 1)) * C, C, C, C, gx * TILE_SIZE, gy * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+        }
+      }
+    }
+
+    // 1b. Blokların zemine düşen gölgesi (derinlik hissi)
+    for (let gy = 1; gy < this.height; gy++) {
+      for (let gx = startCol; gx <= endCol; gx++) {
+        const cell = this.grid[gy][gx];
+        if (cell === '#' || cell === 'S') continue;
+        const above = this.grid[gy - 1][gx];
+        if (above !== '#' && above !== 'S') continue;
+        const x = gx * TILE_SIZE, y = gy * TILE_SIZE;
+        ctx.fillStyle = 'rgba(12,20,40,0.26)'; ctx.fillRect(x, y, TILE_SIZE, 5);
+        ctx.fillStyle = 'rgba(12,20,40,0.13)'; ctx.fillRect(x, y + 5, TILE_SIZE, 5);
       }
     }
 
@@ -198,7 +218,7 @@ export class Level {
         ctx.fill();
         ctx.restore();
       }
-      ctx.drawImage(tilesImg, col * 64, 64, 64, 64, ex, ey, TILE_SIZE, TILE_SIZE);
+      ctx.drawImage(tilesImg, col * C, C, C, C, ex, ey, TILE_SIZE, TILE_SIZE);
     }
 
     // 3. Exposed Power-Ups (animated gleaming medallions!)
@@ -211,7 +231,7 @@ export class Level {
         const pad = 2;
         ctx.drawImage(
           powerupsImg,
-          spec.col * 64, puRow * 64, 64, 64,
+          spec.col * PC, puRow * PC, PC, PC,
           p.gx * TILE_SIZE + pad, p.gy * TILE_SIZE + pad,
           TILE_SIZE - pad * 2, TILE_SIZE - pad * 2
         );
@@ -227,7 +247,7 @@ export class Level {
           const col = isBorder ? 2 : 3;
           ctx.drawImage(
             tilesImg,
-            col * 64, 0, 64, 64,
+            col * C, 0, C, C,
             gx * TILE_SIZE, gy * TILE_SIZE, TILE_SIZE, TILE_SIZE
           );
           // Subtle perimeter decorations (anchor / lantern / rope) on top & bottom walls!
@@ -237,7 +257,7 @@ export class Level {
             ctx.globalAlpha = 0.85;
             ctx.drawImage(
               tilesImg,
-              decoCol * 64, 64, 64, 64,
+              decoCol * C, C, C, C,
               gx * TILE_SIZE + 8, gy * TILE_SIZE + 8, TILE_SIZE - 16, TILE_SIZE - 16
             );
             ctx.restore();
@@ -245,7 +265,7 @@ export class Level {
         } else if (cell === 'S') {
           ctx.drawImage(
             tilesImg,
-            4 * 64, 0, 64, 64,
+            4 * C, 0, C, C,
             gx * TILE_SIZE, gy * TILE_SIZE, TILE_SIZE, TILE_SIZE
           );
         }
@@ -258,7 +278,7 @@ export class Level {
       const col = pct < 0.34 ? 5 : pct < 0.68 ? 6 : 7;
       ctx.drawImage(
         tilesImg,
-        col * 64, 0, 64, 64,
+        col * C, 0, C, C,
         br.gx * TILE_SIZE, br.gy * TILE_SIZE, TILE_SIZE, TILE_SIZE
       );
     }

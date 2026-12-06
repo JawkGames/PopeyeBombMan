@@ -1,7 +1,7 @@
 // Core Popeye BombMan Game State Machine & Fixed-Timestep (60Hz) Simulation Loop.
 
 import {
-  TILE_SIZE, CANVAS_W, CANVAS_H, FIXED_DT,
+  TILE_SIZE, CANVAS_W, CANVAS_H, FIXED_DT, MAX_RENDER_SCALE,
   GAME_STATES, ENEMY_SPECS, POWERUP_SPECS, BOOST_SPECS, PLAYER_DEFAULTS,
 } from './config.js';
 import { Level } from './level.js';
@@ -956,7 +956,13 @@ export class Game {
     const scale = Math.min(sw / viewW, sh / CANVAS_H);
     this.frameEl.style.width = `${Math.floor(viewW * scale)}px`;
     this.frameEl.style.height = `${Math.floor(CANVAS_H * scale)}px`;
-    if (this.canvas.width !== viewW) this.canvas.width = viewW;
+    // Tuval, ekranın gerçek piksel yoğunluğunda çizilir (görseller büyütülünce bulanmasın)
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    const rs = Math.max(1, Math.min(MAX_RENDER_SCALE, Math.round(scale * dpr * 8) / 8));
+    const cw = Math.round(viewW * rs), ch = Math.round(CANVAS_H * rs);
+    if (this.canvas.width !== cw) this.canvas.width = cw;
+    if (this.canvas.height !== ch) this.canvas.height = ch;
+    this.renderScale = rs;
     this.viewW = viewW;
 
     // Tuşların kapladığı kenar payı (oyun birimi cinsinden)
@@ -968,11 +974,15 @@ export class Game {
   render() {
     const ctx = this.ctx;
     if (!this.level) {
-      ctx.clearRect(0, 0, this.canvas.width, CANVAS_H);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
       return;
     }
     this._syncView();
     const VW = this.viewW;
+    const rs = this.renderScale || 1;
+    ctx.setTransform(rs, 0, 0, rs, 0, 0); // oyun birimi → tuval pikseli
+    ctx.imageSmoothingEnabled = true;
 
     // 1. Arena dışı: sade koyu zemin (arkada dikkat dağıtan süs yok)
     ctx.fillStyle = '#0A1830';

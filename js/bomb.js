@@ -1,6 +1,6 @@
 // Bomb placement, animated countdown fuse, remote detonation, and chain-reaction scheduling.
 
-import { TILE_SIZE, PLAYER_DEFAULTS } from './config.js';
+import { TILE_SIZE, PLAYER_DEFAULTS, SHEET_COLS, cellOf } from './config.js';
 
 let NEXT_BOMB_ID = 1;
 
@@ -66,9 +66,10 @@ export class Bomb {
       col = Math.floor(this.animTimer * 6.5) % 4;
     }
     const drawSize = TILE_SIZE * 1.12;
+    const C = cellOf(bombSheet, SHEET_COLS.bombs);
     ctx.drawImage(
       bombSheet,
-      col * 64, row * 64, 64, 64,
+      col * C, row * C, C, C,
       this.x - drawSize / 2, this.y - drawSize / 2 - 2, drawSize, drawSize
     );
   }

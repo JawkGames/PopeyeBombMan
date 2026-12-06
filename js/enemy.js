@@ -1,6 +1,6 @@
 // All 8 original nautical cartoon enemy archetypes with meaningfully differentiated grid AI & animations.
 
-import { TILE_SIZE, ENEMY_SPECS } from './config.js';
+import { TILE_SIZE, ENEMY_SPECS, SHEET_COLS, cellOf } from './config.js';
 import { isTileSolidForEntity } from './collision.js';
 
 const DIRS = [
@@ -306,9 +306,10 @@ export class Enemy {
     }
 
     const drawSize = TILE_SIZE * 1.14;
+    const C = cellOf(sheet, SHEET_COLS.enemy);
     ctx.drawImage(
       sheet,
-      col * 64, row * 64, 64, 64,
+      col * C, row * C, C, C,
       this.x - drawSize / 2, this.y - drawSize / 2 - 2, drawSize, drawSize
     );
   }
