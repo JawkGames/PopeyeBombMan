@@ -302,19 +302,12 @@ body.playing .joy-zone { display: block; }
 @media (orientation: landscape) and (max-height: 600px) {
   #screen-menu { padding: 10px max(14px, env(safe-area-inset-right)) 10px max(14px, env(safe-area-inset-left)); }
   .menu-topbar { top: 10px; left: auto; right: max(14px, env(safe-area-inset-right)); }
-  .menu-center {
-    flex-direction: row;
-    align-items: center;
-    gap: 18px;
-    width: min(1100px, 100%);
-    height: 100%;
-    margin-top: 0;
-  }
-  .menu-hero-wrap { flex: 0 0 44%; }
-  .menu-logo { width: 100%; max-height: 62vh; object-fit: contain; }
-  .menu-panel { flex: 1 1 auto; padding: 14px; gap: 10px; }
-  .menu-btn-primary-row, .menu-btn-grid { gap: 8px; }
-  .menu-panel .btn-nautical.lg, .menu-panel .btn-brass.lg { padding: 11px 14px; font-size: 1rem; }
-  .menu-panel .btn-nautical { padding: 9px 10px; font-size: 0.85rem; }
+  #screen-menu { justify-content: flex-start; padding-top: max(8px, env(safe-area-inset-top)); }
+  .menu-btn-primary-row, .menu-btn-grid { gap: 6px; }
+  .menu-center { padding-left: 19vw; padding-right: calc(96px + env(safe-area-inset-right)); }
+  .menu-hero-wrap { width: min(300px, 23vw); }
+  .menu-panel { padding: 8px 10px; gap: 6px; }
+  .menu-panel .btn-nautical.lg, .menu-panel .btn-brass.lg { padding: 6px 10px; font-size: 0.82rem; }
+  .menu-panel .btn-nautical { padding: 6px 4px; font-size: 0.66rem; letter-spacing: 0; line-height: 1.15; }
   .menu-btn-grid { grid-template-columns: repeat(3, 1fr); }
 }
