@@ -27,3 +27,5 @@
 - Patlama ateşi görünür kaldığı sürece öldürür; düşman gövdesi yanan kareye değince ölür (explosion.isBoxInLethalBlast).
 - Patlama görünümü: kodla çizilen tek parça artı (yatay+dikey çubuk boydan boya), ortada yıldız sprite'ı üstte (explosion.js draw).
 - Oyun bitti: kayıt (checkpoint) silinir. Uzun ödüllü reklam = öldüğün yerden aynen devam (game.reviveHere), kısa ödüllü geçiş = 1 canla bölüm başı (continueAfterAd), reklamsız = En Baştan Başla (startNewGame). Bedava "kaldığın yerden devam" yok.
+
+- v1.3.7: Oyun bitti ekranında reklamsız seçenek artık oyunu 1. bölümden değil, ulaşılan dünyanın ilk bölümünden başlatıyor (game.restartWorld, puan sıfır, dünyaya uygun temel güçler).

@@ -172,7 +172,7 @@ const STRINGS = {
     adContinue: 'Watch an ad: +1 life, continue this stage',
     adReviveHere: 'Watch an ad: continue right where you died',
     adRestartStage: 'Short ad: restart this stage',
-    startOver: 'Start From Scratch',
+    startOver: 'Restart This World',
     boosts: {
       double_bomb: { name: 'Double Bomb', desc: 'Place 2 extra bombs at once.' },
       mega_fire: { name: 'Mega Blast', desc: 'Blast range +2 tiles.' },
@@ -360,7 +360,7 @@ const STRINGS = {
     adContinue: 'Reklam izle: +1 can, bu bölümden devam et',
     adReviveHere: 'Reklam izle: öldüğün yerden devam et',
     adRestartStage: 'Kısa reklam: bu bölümün başından başla',
-    startOver: 'En Baştan Başla',
+    startOver: 'Dünyanın Başından Başla',
     boosts: {
       double_bomb: { name: 'Çift Bomba', desc: 'Aynı anda 2 bomba daha koy.' },
       mega_fire: { name: 'Dev Patlama', desc: 'Patlama menzili +2 kare.' },

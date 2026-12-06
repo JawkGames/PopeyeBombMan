@@ -130,14 +130,28 @@ export class Game {
       this.campaignScore = cp.score;
       this.player.restoreFromCheckpoint(cp, 1, 1);
     } else {
-      // Give sensible baseline upgrades when jumping directly into later worlds so stages stay balanced & fun
-      this.player.resetFull(1, 1, acc);
-      if (levelId >= 6) { this.player.maxBombs = 2; this.player.fireRange = 2; }
-      if (levelId >= 16) { this.player.maxBombs = 3; this.player.fireRange = 3; this.player.speedLevel = 1; }
-      if (levelId >= 31) { this.player.maxBombs = 4; this.player.fireRange = 4; this.player.remote = true; }
-      this.campaignScore = 0;
+      this._resetWithBaseline(levelId, acc);
     }
     this.startCampaignLevel(levelId, false);
+  }
+
+  /** Sonraki dünyalara doğrudan girerken dengeli kalsın diye temel güçlerle sıfırlar. */
+  _resetWithBaseline(levelId, acc) {
+    this.player.resetFull(1, 1, acc);
+    if (levelId >= 6) { this.player.maxBombs = 2; this.player.fireRange = 2; }
+    if (levelId >= 16) { this.player.maxBombs = 3; this.player.fireRange = 3; this.player.speedLevel = 1; }
+    if (levelId >= 31) { this.player.maxBombs = 4; this.player.fireRange = 4; this.player.remote = true; }
+    this.campaignScore = 0;
+  }
+
+  /** Reklamsız devam: ulaşılan dünyanın ilk bölümünden, puan sıfır, temel güçlerle. */
+  restartWorld() {
+    const world = (this.level && this.level.world) || 1;
+    const first = (world - 1) * 5 + 1;
+    this._resetWithBaseline(first, this.save.getSettings().accessibilityMode);
+    this.levelIndex = first;
+    this.save.saveCheckpoint(this.player.exportCheckpointData(first, 0));
+    this.startCampaignLevel(first, false);
   }
 
   /** Bölüm/bonusun verisini ve görsellerini hazırlar (önbellekteyse anında). Yeni bir istek eskisini geçersiz kılar. */

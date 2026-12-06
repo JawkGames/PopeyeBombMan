@@ -698,7 +698,7 @@ export class UIController {
     });
 
     // Main Menu
-    document.getElementById('btn-new-game').addEventListener('click', () => { clickSfx(); this.game.startNewGame(); });
+    document.getElementById('btn-new-game').addEventListener('click', () => { clickSfx(); this.game.restartWorld(); });
     document.getElementById('btn-continue').addEventListener('click', () => { clickSfx(); this.game.continueGame(); });
     document.getElementById('btn-level-select').addEventListener('click', () => { clickSfx(); this.openLevelSelect(); });
     document.getElementById('btn-how-to-play').addEventListener('click', () => { clickSfx(); this.openHowToPlay(); });
