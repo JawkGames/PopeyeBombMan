@@ -32,7 +32,7 @@
     for (let i = 0; i < 26; i++) CZ.isilti(ctx, r() * w, y0 + 4 + r() * (y1 - y0) * 0.5, 1 + r() * 1.6, ak(0.85));
   }
   // ---------- MENÜ SAHNESİ PARÇALARI (canlı menü js/menuScene.js bunları atlastan çizer; kapak aynı parçalarla durağan çizilir) ----------
-  const MENU = { ufuk: 205, lamba: [108, 111], gemiler: [[445, 236, 1.05, 'k'], [560, 226, 0.72, 'm'], [286, 222, 0.52, 's']],
+  const MENU = { ufuk: 205, lamba: [108, 111], gemiler: [[445, 236, 1.05, 'k'], [560, 226, 0.72, 'm'], [196, 212, 0.46, 's', true]] /* true: adanın arkasında */,
     bulutlar: [[90, 58, 1.5], [330, 40, 1.15], [585, 132, 1.25], [228, 112, 0.8], [440, 150, 0.6]], gunes: [500, 70] };
   const GEMI_RENK = { k: '#E23B2E', m: '#2F62C0', s: '#F2C14E' };
 
@@ -208,8 +208,10 @@
     [[150, 96, 1], [176, 86, 0.75], [392, 96, 0.9], [300, 142, 0.65]].forEach(([x, y, s]) => marti(ctx, x, y, s));
     uzakAdalar(ctx);
     deniz(ctx, w, MENU.ufuk, 300, [[0, '#4CC6EA'], [0.4, '#1F9AD6'], [1, '#12669E']]);
+    const gemiCiz = ([x, y, s, r]) => { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); gemi(ctx, GEMI_RENK[r]); ctx.restore(); ctx.save(); ctx.globalAlpha = 0.82; ctx.fillStyle = lin(ctx, 0, MENU.ufuk, 0, 300, [[0, '#4CC6EA'], [0.4, '#1F9AD6'], [1, '#12669E']]); ctx.beginPath(); ctx.moveTo(x - 40 * s, y + 1.6 * s); for (let px = x - 40 * s; px <= x + 50 * s; px += 3 * s) ctx.lineTo(px, y + 1.6 * s + Math.sin(px * 0.35 / s) * 0.9 * s); ctx.lineTo(x + 50 * s, y + 34 * s); ctx.lineTo(x - 40 * s, y + 34 * s); ctx.closePath(); ctx.fill(); ctx.restore(); cizgi(ctx, ak(0.7), 1.4 * s, () => { ctx.moveTo(x - 33 * s, y + 2.1 * s); ctx.quadraticCurveTo(x, y + 4.1 * s, x + 38 * s, y + 2.1 * s); }); };
+    MENU.gemiler.filter((g) => g[4]).forEach(gemiCiz);
     adaCiz(ctx);
-    MENU.gemiler.forEach(([x, y, s, r]) => { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); gemi(ctx, GEMI_RENK[r]); ctx.restore(); ctx.save(); ctx.globalAlpha = 0.82; ctx.fillStyle = lin(ctx, 0, MENU.ufuk, 0, 300, [[0, '#4CC6EA'], [0.4, '#1F9AD6'], [1, '#12669E']]); ctx.beginPath(); ctx.moveTo(x - 40 * s, y + 1.6 * s); for (let px = x - 40 * s; px <= x + 50 * s; px += 3 * s) ctx.lineTo(px, y + 1.6 * s + Math.sin(px * 0.35 / s) * 0.9 * s); ctx.lineTo(x + 50 * s, y + 34 * s); ctx.lineTo(x - 40 * s, y + 34 * s); ctx.closePath(); ctx.fill(); ctx.restore(); cizgi(ctx, ak(0.7), 1.4 * s, () => { ctx.moveTo(x - 33 * s, y + 2.1 * s); ctx.quadraticCurveTo(x, y + 4.1 * s, x + 38 * s, y + 2.1 * s); }); });
+    MENU.gemiler.filter((g) => !g[4]).forEach(gemiCiz);
     iskeleKatmani(ctx);
     const kare = (ad) => MENU_KARELER.find((k) => k[0] === ad);
     [['y_sag1', 230, 350], ['p_bas0', 320, 346], ['b0', 372, 350], ['d_sol2', 440, 344]].forEach(([ad, x, y]) => { const [, s, fn] = kare(ad); ctx.save(); ctx.translate(x, y); karakterCiz(ctx, s, fn); ctx.restore(); });

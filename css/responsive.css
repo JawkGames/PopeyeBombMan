@@ -302,11 +302,12 @@ body.playing .joy-zone { display: block; }
 @media (orientation: landscape) and (max-height: 600px) {
   #screen-menu { padding: 10px max(14px, env(safe-area-inset-right)) 10px max(14px, env(safe-area-inset-left)); }
   .menu-topbar { top: 10px; left: auto; right: max(14px, env(safe-area-inset-right)); }
-  #screen-menu { justify-content: flex-start; padding-top: max(8px, env(safe-area-inset-top)); }
+  #screen-menu { justify-content: flex-start; }
   .menu-btn-primary-row, .menu-btn-grid { gap: 6px; }
   .menu-btn-grid { grid-template-columns: repeat(3, 1fr); }
-  .menu-center { gap: 4px; }
-  .menu-hero-wrap { width: min(300px, 30vw, 46vh); }
-  .menu-panel { width: min(460px, 52vw); padding: 7px 9px; gap: 5px; }
+  #screen-menu { padding-top: 11vh; }
+  .menu-center { gap: 1.5vh; }
+  .menu-hero-wrap { width: min(30vw, 50vh); }
+  .menu-panel { width: min(46vw, 120vh); }
   .menu-panel .btn-nautical { white-space: nowrap; }
 }

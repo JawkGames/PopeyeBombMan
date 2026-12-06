@@ -10,7 +10,7 @@ const DENIZ = [[0, '#4CC6EA'], [0.4, '#1F9AD6'], [1, '#12669E']];
 const GUNES = [500, 70];
 const LAMBA = [108, 112];
 const BULUTLAR = [[90, 58, 1.5, 4], [330, 40, 1.15, 3], [585, 132, 1.25, 5.5], [228, 112, 0.8, 2.4], [440, 150, 0.6, 1.8]];
-const GEMILER = [[286, 222, 0.52, 's', 0.4], [560, 226, 0.72, 'm', 1.9], [445, 236, 1.05, 'k', 0]];
+const GEMILER = [[196, 212, 0.46, 's', 0.4, true], [560, 226, 0.72, 'm', 1.9], [445, 236, 1.05, 'k', 0]];
 const MARTILAR = [[150, 96, 1, 11, 0], [176, 86, 0.75, 9, 1.3], [392, 96, 0.9, 12, 2.1], [300, 142, 0.65, 8, 0.6]];
 const POPEYE = [320, 346], BOMBA = [372, 350], FITIL = [397, 290];
 
@@ -160,10 +160,11 @@ export class MenuScene {
     this._deniz(c, t);
     this._adaKopugu(c, t);
     const isikOnde = Math.sin(t * 0.9) >= 0; // ışık bize dönükken kulenin önünde
+    GEMILER.filter((g) => g[5]).forEach((g) => this._gemi(c, t, g)); // adanın arkasındaki gemi
     if (!isikOnde) this._fenerIsigi(c, t);
     this._parca('s', 'ada', 0, 0);
     if (isikOnde) this._fenerIsigi(c, t);
-    GEMILER.forEach((g) => this._gemi(c, t, g));
+    GEMILER.filter((g) => !g[5]).forEach((g) => this._gemi(c, t, g));
     this._parca('s', 'iskele', 0, 0);
     this._karakterler(c, t);
     this._kivilcimlar(c, t);

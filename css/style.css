@@ -323,19 +323,18 @@ button.disabled {
   border-radius: 8px;
 }
 
-.menu-center { /* logo üstte, panel altında; ikisi ortada, gökyüzündeki boş alanda */
+.menu-center { /* logo üstte, panel altında; ekranın ortasında, boyutlar ekranla ölçeklenir */
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(6px, 1.4vh, 14px);
+  gap: 2vh;
   width: 100%;
-  max-height: 50vh;
   margin-top: 0;
 }
 
 #screen-menu {
   justify-content: flex-start;
-  padding-top: max(10px, 2.5vh);
+  padding-top: 20vh;
 }
 
 .menu-topbar-right {
@@ -346,7 +345,7 @@ button.disabled {
 }
 
 .menu-hero-wrap {
-  width: min(470px, 34vw, 58vh);
+  width: min(31vw, 54vh);
   display: flex;
   justify-content: center;
 }
@@ -359,15 +358,17 @@ button.disabled {
 }
 
 .menu-panel {
-  width: min(500px, 37vw, 66vh);
-  padding: clamp(8px, 1.4vh, 14px);
+  width: min(33vw, 60vh);
+  padding: 1.6vh 1.6vh;
   display: flex;
   flex-direction: column;
-  gap: clamp(5px, 1vh, 9px);
+  gap: 1.3vh;
+  border-radius: 2vh;
 }
 
-.menu-panel .btn-nautical.lg, .menu-panel .btn-brass.lg { padding: clamp(5px, 1.2vh, 10px) 12px; font-size: clamp(0.78rem, 2vh, 1rem); }
-.menu-panel .btn-nautical { padding: clamp(5px, 1vh, 9px) 4px; font-size: clamp(0.62rem, 1.7vh, 0.85rem); letter-spacing: 0; line-height: 1.15; }
+.menu-panel .menu-btn-primary-row, .menu-panel .menu-btn-grid { gap: 1.2vh; }
+.menu-panel .btn-nautical.lg, .menu-panel .btn-brass.lg { padding: 1.5vh 1vh; font-size: max(0.8rem, 2.2vh); border-radius: 1.2vh; }
+.menu-panel .btn-nautical { padding: 1.3vh 0.5vh; font-size: max(0.64rem, 1.75vh); letter-spacing: 0; line-height: 1.15; border-radius: 1.1vh; }
 
 @media (orientation: portrait) {
   .menu-center { max-height: none; }
