@@ -13,4 +13,4 @@
 - Uygulama/tarayıcı tespiti: `js/platform.js` (uygulamada tam ekran butonları gizli).
 - Android: Capacitor 8 + AdMob, paket `com.jawk.popeyebombman`, yatay (sensorLandscape), tam ekran.
   `mobil` dalına gönderince GitHub Actions derler (`.github/workflows/derle.yml`, `scripts/hazirla.js`);
-  APK + AAB "son" sürüm sayfasına yüklenir. İkonlar `android-res/` (şeffaf zeminli Popeye amblemi).
+  APK + AAB "son" sürüm sayfasına yüklenir. İkonlar `android-res/` (bombalı Popeye ikonu, şeffaf köşeli).
