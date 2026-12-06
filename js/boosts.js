@@ -80,31 +80,12 @@ export class BoostManager {
 
 // ==================== KODLA ÇİZİLEN İKONLAR ====================
 
-// ===== İkonlar: assets/ui/boost_icons.webp (tools/cizim üretir) =====
-// Sayfa düzeni: BOOST_SPECS sırasıyla bir satır ikon + son hücrede güçlendirme düğmesi.
-const iconCache = new Map();
-let sheet = null;
+// ===== İkonlar: assets/ui/boost/<sıra>.webp (tools/cizim/uret.py boost_icons sayfasından keser) =====
+// Sıra BOOST_SPECS sırasıdır; son dosya güçlendirme düğmesi. Canvas kullanılmaz (tainted canvas hatası olmaz).
 const ORDER = Object.keys(BOOST_SPECS);
+const cellURL = (index) => `./assets/ui/boost/${index}.webp`;
 
-/** main.js, görseller yüklenince sayfayı verir */
-export function setBoostSheet(img) {
-  sheet = img;
-  iconCache.clear();
-}
-
-function cellURL(index) {
-  if (iconCache.has(index)) return iconCache.get(index);
-  if (!sheet) return '';
-  const cell = sheet.height;
-  const c = document.createElement('canvas');
-  c.width = c.height = cell;
-  c.getContext('2d').drawImage(sheet, index * cell, 0, cell, cell, 0, 0, cell, cell);
-  const url = c.toDataURL('image/png');
-  iconCache.set(index, url);
-  return url;
-}
-
-/** Güçlendirme ikonunun dataURL'i (önbellekli) */
+/** Güçlendirme ikonunun adresi */
 export function boostIconURL(id) {
   const i = ORDER.indexOf(id);
   return cellURL(i < 0 ? ORDER.indexOf('score_x2') : i);

@@ -58,3 +58,4 @@
   - Play mağaza metinleri ayrı .md olarak kullanıcıya verildi (repoda değil).
 - v1.7.1: Büyük görsellerde pipo yok: menü sahnesi, kapak, kazanma ve kampanya sonu resimleri, HUD portreleri (pipo: false). Oyun içi küçük Popeye karesindeki pipo kullanıcının isteğiyle kalıyor. Play içerik derecelendirmesinde tütün = Hayır kalıyor (kullanıcı kararı).
 - v1.7.2: Oyun içi Popeye'ın bekleme karesinde pipodan duman yerine sabun baloncuğu çıkıyor.
+- v1.7.3: 'Tainted canvas' hatası düzeltildi: güçlendirme ikonları artık canvas+toDataURL ile kesilmiyor; uret.py sayfayı assets/ui/boost/<sıra>.webp dosyalarına bölüyor, oyun bunları doğrudan kullanıyor. Tam sayfa tools/kaynak/boost_icons.webp'de.

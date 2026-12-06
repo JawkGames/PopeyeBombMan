@@ -72,7 +72,6 @@ const CORE_IMAGES = {
   explosions: './assets/explosions/explosion_sheet.webp',
   particles: './assets/explosions/particles_sheet.webp',
   powerups: './assets/powerups/powerups_sheet.webp',
-  boostIcons: './assets/ui/boost_icons.webp',
 };
 const CORE_JSON = {
   campaign: './levels/index.json',
