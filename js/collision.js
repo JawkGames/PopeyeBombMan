@@ -103,12 +103,15 @@ export function moveWithCornerAssist(entity, dir, dist, level, bombs, opts = {})
         }
       } else {
         // Also check neighbor lane if player is clearly leaning into an adjacent open row
-        const altGy = offsetY > 0 ? curGy + 1 : curGy - 1;
+        // Joystick/klavye çapraz tutuluyorsa (ör. sol+yukarı) o taraftaki sıraya yönel, payı geniş tut
+        const preferV = opts.prefer === 'up' ? -1 : opts.prefer === 'down' ? 1 : 0;
+        const altGy = preferV ? curGy + preferV : (offsetY > 0 ? curGy + 1 : curGy - 1);
         const altCenterY = altGy * TILE_SIZE + TILE_SIZE / 2;
+        const altReach = TILE_SIZE * (preferV ? 1.05 : 0.7);
         if (
           !isTileSolidForEntity(nextGx, altGy, level, bombs, opts) &&
           !isTileSolidForEntity(curGx, altGy, level, bombs, opts) &&
-          Math.abs(entity.y - altCenterY) <= TILE_SIZE * 0.62
+          Math.abs(entity.y - altCenterY) <= altReach
         ) {
           const slide = Math.sign(altCenterY - entity.y) * Math.min(Math.abs(altCenterY - entity.y), step * 1.15);
           if (!collidesAt(entity.x, entity.y + slide, half, level, bombs, opts)) {
@@ -128,12 +131,14 @@ export function moveWithCornerAssist(entity, dir, dist, level, bombs, opts = {})
           moved = true;
         }
       } else {
-        const altGx = offsetX > 0 ? curGx + 1 : curGx - 1;
+        const preferH = opts.prefer === 'left' ? -1 : opts.prefer === 'right' ? 1 : 0;
+        const altGx = preferH ? curGx + preferH : (offsetX > 0 ? curGx + 1 : curGx - 1);
         const altCenterX = altGx * TILE_SIZE + TILE_SIZE / 2;
+        const altReach = TILE_SIZE * (preferH ? 1.05 : 0.7);
         if (
           !isTileSolidForEntity(altGx, nextGy, level, bombs, opts) &&
           !isTileSolidForEntity(altGx, curGy, level, bombs, opts) &&
-          Math.abs(entity.x - altCenterX) <= TILE_SIZE * 0.62
+          Math.abs(entity.x - altCenterX) <= altReach
         ) {
           const slide = Math.sign(altCenterX - entity.x) * Math.min(Math.abs(altCenterX - entity.x), step * 1.15);
           if (!collidesAt(entity.x + slide, entity.y, half, level, bombs, opts)) {

@@ -21,4 +21,5 @@
   zemin seti ve düşman görselleri bölüme girerken iner, sonraki bölüm oynarken önceden iner (js/assets.js). İnemeyen dosya 4 kez yeniden denenir.
   Ses/müzik arka planda iner (açılışı bekletmez). `levels/campaign.json` sadece kaynak: değişirse `python3 tools/bolumleri_bol.py` çalıştır.
   Sprite/zemin/arayüz görselleri kayıpsız webp.
-- Kontrol: kayan joystick (ekranın sol yarısında nereye basılırsa orada çıkar, baskın eksene göre yürür; sol el ayarında sağ yarı). D-pad kaldırıldı.
+- Kontrol: iki parçalı joystick (ilk basılan yer sabit taban, içteki top parmakla kayar; baskın eksene göre yürür; sol el ayarında sağ yarı). D-pad kaldırıldı.
+- Köşe dönüşü: köşe payı yarım kare (CORNER_ASSIST 0.5); joystick/iki tuş çapraz tutulunca ikinci yön `prefer` olarak collision.js'e gider, ana yön kapalıysa o yöne kayarak köşeyi kendisi döner; animasyon gerçek gidilen yöne bakar.

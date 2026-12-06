@@ -411,7 +411,7 @@ export class Game {
 
     // 2. Player movement & bomb/remote inputs
     const dir = this.input.getDirection();
-    this.player.update(dt, dir, this.level, this.bombs.bombs, settings.accessibilityMode);
+    this.player.update(dt, dir, this.level, this.bombs.bombs, settings.accessibilityMode, this.input.getSecondaryDirection());
 
     if (this.input.consumeBomb()) {
       this._tryPlaceBomb();

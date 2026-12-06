@@ -1,7 +1,7 @@
 // Core gameplay constants, enemy archetypes, power-ups, and default settings for Popeye BombMan.
 
 // Oyun sürümü (her değişiklikte artırılır; Android sürüm adı da buradan okunur)
-export const META = { surum: '1.3.0' };
+export const META = { surum: '1.3.1' };
 
 export const TILE_SIZE = 48;
 export const VIEW_COLS = 15;
@@ -37,7 +37,7 @@ export const PLAYER_DEFAULTS = {
   START_FIRE: 1,
   MAX_FIRE: 8,
   HITBOX_RATIO: 0.72,
-  CORNER_ASSIST: 0.42,
+  CORNER_ASSIST: 0.5,      // köşe payı: sıra/sütun ortasından bu kadar (kare oranı) uzaktayken bile döner
   BOMB_FUSE: 2.5,          // seconds
   EXPLOSION_DURATION: 0.46,// seconds
   CHAIN_DELAY: 0.065,      // seconds

@@ -164,7 +164,7 @@ export class Player {
     }
   }
 
-  update(dt, dir, level, bombs, accessibilityMode = false) {
+  update(dt, dir, level, bombs, accessibilityMode = false, prefer = null) {
     this.animTimer += dt;
     if (this.invincibleTimer > 0) this.invincibleTimer = Math.max(0, this.invincibleTimer - dt);
     if (this.spinachTimer > 0) this.spinachTimer = Math.max(0, this.spinachTimer - dt);
@@ -185,14 +185,29 @@ export class Player {
     // Movement
     this.moving = false;
     if (dir) {
-      this.facing = dir;
+      const px = this.x;
+      const py = this.y;
       const dist = this.getSpeedPixelsPerSec() * dt;
-      const moved = moveWithCornerAssist(this, dir, dist, level, bombs, {
+      const opts = {
         wallPass: this.effWallPass,
         bombPass: this.effBombPass,
         passingBombs: this.passingBombs,
         accessibilityMode,
-      });
+        prefer,
+      };
+      let moved = moveWithCornerAssist(this, dir, dist, level, bombs, opts);
+      // Gidilen yön tamamen kapalıysa ve çapraz tutuluyorsa ikinci yöne kay (köşeyi kendisi döner)
+      if (prefer && Math.hypot(this.x - px, this.y - py) < dist * 0.25) {
+        moved = moveWithCornerAssist(this, prefer, dist, level, bombs, { ...opts, prefer: dir }) || moved;
+      }
+      // Animasyon gerçekten gidilen yöne baksın (köşe kaymasında yukarı/sola gibi)
+      const mx = this.x - px;
+      const my = this.y - py;
+      if (Math.abs(mx) + Math.abs(my) > 0.05) {
+        this.facing = Math.abs(mx) >= Math.abs(my) ? (mx > 0 ? 'right' : 'left') : (my > 0 ? 'down' : 'up');
+      } else {
+        this.facing = dir;
+      }
       this.moving = moved || true; // animate legs smoothly while pressing into obstacles too
     }
 

@@ -10,6 +10,7 @@ export class InputManager {
     this.touchPointers = new Map(); // pointerId -> action name
     this.touchDirCounts = { up: 0, down: 0, left: 0, right: 0 };
     this.joyDir = null; // kayan joystick yönü
+    this.joyDir2 = null; // çapraz tutuşta ikinci yön (köşe dönüşü için)
 
     // Input buffers (seconds remaining)
     this.bombBuffer = 0;
@@ -184,6 +185,7 @@ export class InputManager {
     const reset = () => {
       pid = null;
       this.joyDir = null;
+      this.joyDir2 = null;
       zone.classList.remove('active');
       knob.style.transform = 'translate(-50%, -50%)';
       base.style.left = '';
@@ -205,23 +207,27 @@ export class InputManager {
     zone.addEventListener('pointermove', (e) => {
       if (e.pointerId !== pid) return;
       e.preventDefault();
-      let dx = e.clientX - ox;
-      let dy = e.clientY - oy;
+      // Taban ilk basılan yerde sabit; sadece içteki top parmakla kayar (halkanın dışına çıkmaz)
+      const dx = e.clientX - ox;
+      const dy = e.clientY - oy;
       const R = radius();
       const dist = Math.hypot(dx, dy);
-      if (dist > R) {
-        // taban parmağı takip etsin
-        ox += (dx / dist) * (dist - R);
-        oy += (dy / dist) * (dist - R);
-        place(ox, oy);
-        dx = e.clientX - ox;
-        dy = e.clientY - oy;
-      }
-      knob.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+      const k = dist > R ? R / dist : 1;
+      knob.style.transform = `translate(calc(-50% + ${dx * k}px), calc(-50% + ${dy * k}px))`;
       const prev = this.joyDir;
-      if (Math.hypot(dx, dy) < dead()) this.joyDir = null;
-      else if (Math.abs(dx) > Math.abs(dy)) this.joyDir = dx > 0 ? 'right' : 'left';
-      else this.joyDir = dy > 0 ? 'down' : 'up';
+      this.joyDir2 = null;
+      if (dist < dead()) {
+        this.joyDir = null;
+      } else {
+        const hx = dx > 0 ? 'right' : 'left';
+        const vy = dy > 0 ? 'down' : 'up';
+        const horiz = Math.abs(dx) > Math.abs(dy);
+        this.joyDir = horiz ? hx : vy;
+        // Küçük eksen ana eksenin %35'inden büyükse çapraz niyet var sayılır
+        const minor = horiz ? Math.abs(dy) : Math.abs(dx);
+        const major = horiz ? Math.abs(dx) : Math.abs(dy);
+        if (minor > major * 0.35) this.joyDir2 = horiz ? vy : hx;
+      }
       if (this.joyDir && this.joyDir !== prev) this.vibrate(6);
     }, { passive: false });
 
@@ -231,6 +237,19 @@ export class InputManager {
     zone.addEventListener('lostpointercapture', end);
     zone.addEventListener('contextmenu', (e) => e.preventDefault());
     this._joyReset = reset;
+  }
+
+  /** Çapraz tutuluyorsa ana yöne dik ikinci yön (joystick veya iki tuş birden) */
+  getSecondaryDirection() {
+    if (this.joyDir) return this.joyDir2;
+    const main = this.getDirection();
+    if (!main) return null;
+    const vert = main === 'up' || main === 'down';
+    for (let i = this.dirStack.length - 2; i >= 0; i--) {
+      const d = this.dirStack[i];
+      if ((d === 'up' || d === 'down') !== vert) return d;
+    }
+    return null;
   }
 
   getDirection() {
