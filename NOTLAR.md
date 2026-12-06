@@ -25,3 +25,4 @@
 - Köşe dönüşü: köşe payı yarım kare (CORNER_ASSIST 0.5); joystick/iki tuş çapraz tutulunca ikinci yön `prefer` olarak collision.js'e gider, ana yön kapalıysa o yöne kayarak köşeyi kendisi döner; animasyon gerçek gidilen yöne bakar.
 - Arka plan: sekme/uygulama arka plana geçince ses motoru durur ve oyun otomatik duraklar (main.js visibilitychange, audio.setBackground).
 - Patlama ateşi görünür kaldığı sürece öldürür; düşman gövdesi yanan kareye değince ölür (explosion.isBoxInLethalBlast).
+- Patlama görünümü: kodla çizilen tek parça artı (yatay+dikey çubuk boydan boya), ortada yıldız sprite'ı üstte (explosion.js draw).

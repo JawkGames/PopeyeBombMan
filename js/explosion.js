@@ -32,22 +32,66 @@ export class Explosion {
     return this.cells.some((c) => c.gx === gx && c.gy === gy);
   }
 
+  /**
+   * Patlama çizimi: tek parça artı (+) — yatay ve dikey çubuklar boydan boya uzanır,
+   * ortada yıldızlı patlama üstte durur (kare kare 5 parça yerine).
+   */
   draw(ctx, explosionSheet) {
-    if (!explosionSheet) return;
-    const progress = this.elapsed / this.duration;
-    let row = 0;
-    if (progress < 0.18) row = 0;
-    else if (progress < 0.56) row = 1;
-    else if (progress < 0.80) row = 2;
-    else row = 3;
+    const T = TILE_SIZE;
+    const p = Math.min(1, this.elapsed / this.duration);
+    // Kalınlık: hızlı açılır, sonda incelir
+    const grow = p < 0.14 ? 0.45 + (p / 0.14) * 0.55 : p > 0.7 ? 1 - ((p - 0.7) / 0.3) * 0.6 : 1;
+    const alpha = p > 0.82 ? 1 - (p - 0.82) / 0.18 : 1;
+    const thick = T * 0.66 * grow;
 
+    let left = this.originGx;
+    let right = this.originGx;
+    let top = this.originGy;
+    let bottom = this.originGy;
     for (const c of this.cells) {
-      ctx.drawImage(
-        explosionSheet,
-        c.spriteCol * 64, row * 64, 64, 64,
-        c.gx * TILE_SIZE, c.gy * TILE_SIZE, TILE_SIZE, TILE_SIZE
-      );
+      if (c.gy === this.originGy) { left = Math.min(left, c.gx); right = Math.max(right, c.gx); }
+      if (c.gx === this.originGx) { top = Math.min(top, c.gy); bottom = Math.max(bottom, c.gy); }
     }
+    const cx = this.originGx * T + T / 2;
+    const cy = this.originGy * T + T / 2;
+    const inset = T * 0.1;
+    const bars = [
+      [left * T + inset, cy, (right + 1) * T - inset, cy],
+      [cx, top * T + inset, cx, (bottom + 1) * T - inset],
+    ];
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.lineCap = 'round';
+    // Katmanlar: koyu kontur > turuncu > sarı > beyaz çekirdek (çubuklar birbirine kaynaşır)
+    const layers = [
+      [thick + 6, '#7A2A08'],
+      [thick, '#FF7A1A'],
+      [thick * 0.66, '#FFC233'],
+      [thick * 0.36, '#FFF4B8'],
+      [thick * 0.14, '#FFFFFF'],
+    ];
+    for (const [w, col] of layers) {
+      ctx.lineWidth = Math.max(1, w);
+      ctx.strokeStyle = col;
+      ctx.beginPath();
+      for (const [x1, y1, x2, y2] of bars) {
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+      }
+      ctx.stroke();
+    }
+    // Ortadaki yıldızlı patlama üstte
+    if (explosionSheet) {
+      let row = 0;
+      if (p < 0.18) row = 0;
+      else if (p < 0.56) row = 1;
+      else if (p < 0.8) row = 2;
+      else row = 3;
+      const s = T * 1.45 * (0.8 + grow * 0.2);
+      ctx.drawImage(explosionSheet, 0, row * 64, 64, 64, cx - s / 2, cy - s / 2, s, s);
+    }
+    ctx.restore();
   }
 }
 
