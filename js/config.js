@@ -1,18 +1,21 @@
 // Core gameplay constants, enemy archetypes, power-ups, and default settings for Popeye BombMan.
 
 // Oyun sürümü (her değişiklikte artırılır; Android sürüm adı da buradan okunur)
-export const META = { surum: '1.6.0' };
+export const META = { surum: '1.6.1' };
 
 export const TILE_SIZE = 48;
-export const VIEW_COLS = 15;
-export const VIEW_ROWS = 13;
-export const CANVAS_W = VIEW_COLS * TILE_SIZE; // 720
-export const CANVAS_H = VIEW_ROWS * TILE_SIZE; // 624
+// Kamera yakınlığı: ekranda dikeyde kaç karo görünür. Tüm bölümlerde aynı (bölüm boyuna göre değişmez).
+// 6.5 = 13 karo yüksekliğindeki bölümün yarısı; 1. bölümde (21x13) geniş ekranda bölümün ~1/4'ü görünür.
+// Yakınlığı değiştirmek için yalnızca bu sayıyı değiştir (küçük = daha yakın).
+export const VIEW_ROWS = 6.5;
+export const VIEW_COLS = 8; // dar (dikey) ekranda en az görünen genişlik
+export const CANVAS_W = VIEW_COLS * TILE_SIZE;
+export const CANVAS_H = VIEW_ROWS * TILE_SIZE;
 
 // Sprite sayfalarının sütun sayıları. Hücre boyu görselden hesaplanır (64 ya da 128 px sayfalar birlikte çalışır).
 export const SHEET_COLS = { tiles: 8, enemy: 8, bombs: 8, powerups: 10, explosions: 1, particles: 8 };
 export const cellOf = (img, cols) => img.width / cols;
-export const MAX_RENDER_SCALE = 2; // ekran yoğunluğuna göre tuvalin en fazla kaç kat keskin çizileceği
+export const MAX_RENDER_SCALE = 3; // ekran yoğunluğuna göre tuvalin en fazla kaç kat keskin çizileceği
 export const FIXED_DT = 1 / 60;
 
 export const GAME_STATES = {

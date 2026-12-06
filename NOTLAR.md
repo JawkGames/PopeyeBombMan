@@ -47,3 +47,4 @@
   - Ses düğmesi 3 durumlu: 1. basış müziği kapatır, 2. basış efektleri de kapatır, 3. basış hepsini açar (`audio.cycleSoundMode`, `audio.soundMode`; ayarlar: `muted`, `musicOff`; `ui.cycleSound`; görsel `assets/ui/sound_states.webp`, 3 kare). Klavye M tuşu da aynı döngü.
   - Mağaza ekran görüntüleri yeni görünümle yeniden alındı (1920x1080, 7 adet).
   - Not: `uret.py` tam üretim ~2 dk sürer; `CZ.icIsik` çerçevesi (`CZ.CERCEVE`) büyüdükçe yavaşlar, sahnelerde tuval kadar büyütülür.
+- v1.6.1: Kamera yakınlaştırıldı. Görünen yükseklik `config.js VIEW_ROWS = 6.5` karo; tüm bölümlerde aynı. 1. bölüm referans alındı (13 satırın yarısı, geniş ekranda bölümün ~1/4'ü). Kamera artık dikeyde de Popeye'yi takip ediyor (`camera.js _clampY`). Tuval keskinliği üst sınırı `MAX_RENDER_SCALE = 3`.

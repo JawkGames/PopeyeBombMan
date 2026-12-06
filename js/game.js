@@ -229,7 +229,7 @@ export class Game {
     this.timeoutTriggered = false;
     this.countdownBeepTimer = 0;
 
-    this.camera.configure(this.level.width);
+    this.camera.configure(this.level.width, this.level.height);
     this._viewKey = '';
     this._syncView();
     this.camera.update(this.player.x, this.player.y, FIXED_DT, true);
@@ -268,7 +268,7 @@ export class Game {
     this.timeoutTriggered = false;
     this.bonusRespawnTimer = 0.8;
 
-    this.camera.configure(this.level.width);
+    this.camera.configure(this.level.width, this.level.height);
     this._viewKey = '';
     this._syncView();
     this.camera.update(this.player.x, this.player.y, FIXED_DT, true);
@@ -848,7 +848,7 @@ export class Game {
     this.save.saveCheckpoint(this.player.exportCheckpointData(nextLvl, this.campaignScore));
 
     this.audio.setTempoMultiplier(1.0);
-    this.particles.spawnConfetti(this.camera.x, this.viewW, settings.reducedMotion);
+    this.particles.spawnConfetti(this.camera.x, this.viewW, settings.reducedMotion, this.camera.y);
 
     if (this.levelIndex >= 50) {
       this.player.playAction('game_complete', 1.2);
@@ -881,7 +881,7 @@ export class Game {
     this.player.playAction('victory', 1.0);
     this.audio.playSfx('level_complete');
     this.audio.playMusic('victory', true);
-    this.particles.spawnConfetti(this.camera.x, this.viewW, settings.reducedMotion);
+    this.particles.spawnConfetti(this.camera.x, this.viewW, settings.reducedMotion, this.camera.y);
     this.setState(GAME_STATES.BONUS_COMPLETE);
     this.ui.syncHud(this);
   }
@@ -995,7 +995,7 @@ export class Game {
     ctx.translate(-offset.x, -offset.y);
     // Arenanın kenarına yumuşak gölge
     ctx.fillStyle = 'rgba(0,0,0,0.35)';
-    ctx.fillRect(-10, 0, this.level.width * TILE_SIZE + 20, CANVAS_H);
+    ctx.fillRect(-10, -10, this.level.width * TILE_SIZE + 20, this.level.height * TILE_SIZE + 20);
 
     // 2. Arena floor, exit hatch, exposed power-ups, walls, soft blocks & perimeter props
     this.level.draw(ctx, this.assets, offset.x, VW);

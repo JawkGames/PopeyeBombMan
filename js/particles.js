@@ -71,12 +71,12 @@ export class ParticleSystem {
     }
   }
 
-  spawnConfetti(viewX, viewW, reducedMotion = false) {
+  spawnConfetti(viewX, viewW, reducedMotion = false, viewY = 0) {
     if (reducedMotion) return;
     for (let i = 0; i < 24; i++) {
       this.particles.push({
         x: viewX + Math.random() * viewW,
-        y: -15 - Math.random() * 120,
+        y: viewY - 15 - Math.random() * 120,
         vx: (Math.random() - 0.5) * 60,
         vy: 80 + Math.random() * 90,
         gravity: 35,
