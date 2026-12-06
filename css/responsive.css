@@ -295,3 +295,25 @@ body.playing .joy-zone { display: block; }
 }
 .joy-zone.active .joy-knob { transition: none; }
 @media (orientation: landscape) and (max-height: 540px) { .joy-zone { top: 44px; } }
+
+/* ==================== ANA MENÜ — YATAY TELEFON ====================
+   Logo solda, butonlar sağda: üst üste binme ve alttan taşma olmasın. */
+@media (orientation: landscape) and (max-height: 600px) {
+  #screen-menu { padding: 10px max(14px, env(safe-area-inset-right)) 10px max(14px, env(safe-area-inset-left)); }
+  .menu-topbar { top: 10px; left: auto; right: max(14px, env(safe-area-inset-right)); }
+  .menu-center {
+    flex-direction: row;
+    align-items: center;
+    gap: 18px;
+    width: min(1100px, 100%);
+    height: 100%;
+    margin-top: 0;
+  }
+  .menu-hero-wrap { flex: 0 0 44%; }
+  .menu-logo { width: 100%; max-height: 62vh; object-fit: contain; }
+  .menu-panel { flex: 1 1 auto; padding: 14px; gap: 10px; }
+  .menu-btn-primary-row, .menu-btn-grid { gap: 8px; }
+  .menu-panel .btn-nautical.lg, .menu-panel .btn-brass.lg { padding: 11px 14px; font-size: 1rem; }
+  .menu-panel .btn-nautical { padding: 9px 10px; font-size: 0.85rem; }
+  .menu-btn-grid { grid-template-columns: repeat(3, 1fr); }
+}
