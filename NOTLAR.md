@@ -35,3 +35,11 @@
   - Yeni çizilenler: world_1 karoları, jelly_jumper, crabby, bombalar. Kalanlar (10 karo seti, 6 düşman, patlama, güç kutuları, arayüz) kullanıcı örneği onaylayınca yapılacak.
   - Tuval artık ekranın piksel yoğunluğunda çiziliyor (`renderScale`, en fazla `MAX_RENDER_SCALE`=2). Blokların zemine gölgesi ve seyrek zemin süsleri (karo sayfası satır 1, sütun 6-7) eklendi.
   - Popeye'ye dokunulmadı (64 px sayfa).
+- v1.5.0 (görsel yenileme — TAMAMI, hacimli çizim): Tüm oyun içi görseller `tools/cizim/` hattıyla yeniden çizildi; Popeye dahil.
+  - Kalite katmanı: `lib.js` içinde `CZ.kutle` (Path2D kütle = dolgu + yumuşak iç gölge + iç ışık + kontur), `CZ.icIsik`, `CZ.doku`, `CZ.serit`, `CZ.goz`. Yeni çizimlerde düz dolgu yerine hep `kutle` kullanılır.
+  - Dosyalar: `karolar.js` (11 tema; zemin: tas/tahta/kum/buz/metal, duvar: blok/celik/ahsap/kaya/buz, kırılır: sandik/fici/kaya/buz), `dusmanlar.js` (8 düşman, 6 çizici; iron_crab = yengec + zırh paleti, phantom_captain = hayalet + kaptan), `popeye.js` (parametrik iskelet, `KARELER` listesi → 64 kare + atlas JSON + 6 HUD portresi), `efektler.js` (bomba, patlama çekirdeği, parçacık, 10 güç kutusu), `arayuz.js` (16 HUD ikonu, 3 dokunmatik tuş).
+  - Üretim: `python3 tools/cizim/uret.py` (seçenekler: `--sadece karo,dusman,popeye,efekt,arayuz`, `--onizleme KLASOR`, `--yazma`).
+  - Sayfa boyları: karo/düşman/bomba/güç/Popeye 128 px hücre, patlama 1x4 (128), parçacık 8x1 (64), HUD 16x1 (96), tuşlar 256. Oyun hücreyi görselden hesaplar (`SHEET_COLS`, `cellOf`).
+  - Duvar süsleri (çapa/fener/simit/kurukafa) artık bloğun üst yüzüne oturuyor (`level.js`, süs boyu 0.6 karo, merkez y = 0.35 karo).
+  - Güçlendirme ikonları (boosts.js) 2 kat çözünürlükte basılıyor.
+  - Dokunulmayanlar: logo, menü arka planı / kapak, zafer-oyun bitti-kampanya sonu resimleri (kullanıcının verdiği ikondan üretiliyor), eski `tools/gen_*.html` + `render_assets.py` (artık yalnızca logo/panel için).

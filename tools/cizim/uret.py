@@ -1,35 +1,51 @@
 #!/usr/bin/env python3
 """v2 görselleri üretir: tools/cizim/index.html içindeki her canvas'ı assets altına webp olarak yazar.
-Kullanım: python3 tools/cizim/uret.py [onizleme_klasoru]"""
-import base64, io, os, sys
+Kullanım: python3 tools/cizim/uret.py [--sadece karo,dusman,popeye,efekt,arayuz] [--onizleme KLASOR] [--yazma]"""
+import argparse, base64, io, json, os
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
 BURASI = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(BURASI))
+SABIT = {
+    "bomb_sheet": "assets/bombs/bomb_sheet.webp", "explosion_sheet": "assets/explosions/explosion_sheet.webp",
+    "particles_sheet": "assets/explosions/particles_sheet.webp", "powerups_sheet": "assets/powerups/powerups_sheet.webp",
+    "popeye_sheet": "assets/characters/popeye_sheet.webp", "popeye_expressions": "assets/characters/popeye_expressions.webp",
+    "hud_icons": "assets/ui/hud_icons.webp",
+}
 
 def hedef(cid):
     if cid.startswith("tile_"): return f"assets/tiles/{cid[5:]}.webp"
     if cid.startswith("enemy_"): return f"assets/enemies/{cid[6:]}_sheet.webp"
-    return {"bomb_sheet": "assets/bombs/bomb_sheet.webp"}[cid]
+    if cid.startswith("touch_"): return f"assets/ui/{cid}.webp"
+    return SABIT[cid]
 
 def main():
-    onizleme = sys.argv[1] if len(sys.argv) > 1 else None
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--sadece"); ap.add_argument("--onizleme"); ap.add_argument("--yazma", action="store_true")
+    a = ap.parse_args()
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page()
-        pg.goto(f"file://{BURASI}/index.html")
+        pg.on("pageerror", lambda e: print("SAYFA HATASI:", e))
+        pg.goto(f"file://{BURASI}/index.html" + (f"?sadece={a.sadece}" if a.sadece else ""))
         pg.wait_for_function("window.__HAZIR__ === true")
+        for h in pg.evaluate("window.__HATA__"): print("HATA:", h[:600])
         for cid in pg.evaluate("CZ.sayfalar"):
             url = pg.evaluate("(id) => document.getElementById(id).toDataURL('image/png')", cid)
             im = Image.open(io.BytesIO(base64.b64decode(url.split(",", 1)[1])))
-            yol = os.path.join(REPO, hedef(cid))
-            im.save(yol, "WEBP", quality=92, method=6, exact=False)
-            print(f"{hedef(cid)}  {im.size}  {os.path.getsize(yol):,} B")
-            if onizleme:
-                os.makedirs(onizleme, exist_ok=True)
+            if not a.yazma:
+                yol = os.path.join(REPO, hedef(cid))
+                im.save(yol, "WEBP", quality=92, method=6)
+                print(f"{hedef(cid)}  {im.size}  {os.path.getsize(yol):,} B")
+            if a.onizleme:
+                os.makedirs(a.onizleme, exist_ok=True)
                 zemin = Image.new("RGBA", im.size, (58, 70, 96, 255)); zemin.alpha_composite(im)
-                zemin.convert("RGB").save(os.path.join(onizleme, cid + ".png"))
+                zemin.convert("RGB").save(os.path.join(a.onizleme, cid + ".png"))
+        atlas = pg.evaluate("window.__POPEYE_ATLAS__ || null")
+        if atlas and not a.yazma:
+            with open(os.path.join(REPO, "assets/characters/popeye_sheet.json"), "w") as f: json.dump(atlas, f, indent=1)
+            print("assets/characters/popeye_sheet.json")
         b.close()
 
 if __name__ == "__main__":

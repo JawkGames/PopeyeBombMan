@@ -1,4 +1,5 @@
 // Arcade visual particles, cartoon debris, spinach auras, confetti, and floating score popups.
+import { SHEET_COLS, cellOf } from './config.js';
 
 export class ParticleSystem {
   constructor() {
@@ -126,6 +127,7 @@ export class ParticleSystem {
 
   draw(ctx, particlesImg) {
     if (particlesImg) {
+      const PC = cellOf(particlesImg, SHEET_COLS.particles);
       for (const p of this.particles) {
         const alpha = Math.max(0, Math.min(1, p.life / (p.maxLife * 0.45)));
         ctx.save();
@@ -134,7 +136,7 @@ export class ParticleSystem {
         ctx.rotate(p.rot);
         ctx.drawImage(
           particlesImg,
-          p.spriteIdx * 32, 0, 32, 32,
+          p.spriteIdx * PC, 0, PC, PC,
           -p.size / 2, -p.size / 2, p.size, p.size
         );
         ctx.restore();

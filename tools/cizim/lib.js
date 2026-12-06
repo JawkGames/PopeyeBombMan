@@ -8,35 +8,40 @@ CZ.INK = '#14203A';
 CZ.sayfalar = [];
 
 /** Yeni sprite sayfası (canvas) açar */
-CZ.sayfa = (id, cols, rows) => {
+CZ.sayfa = (id, cols, rows, cell = CZ.CELL) => {
   const c = document.createElement('canvas');
   c.id = id;
-  c.width = cols * CZ.CELL;
-  c.height = rows * CZ.CELL;
+  c.width = cols * cell;
+  c.height = rows * cell;
   document.body.appendChild(c);
   CZ.sayfalar.push(id);
-  return c.getContext('2d');
+  const ctx = c.getContext('2d');
+  ctx._cell = cell; // bu sayfanın hücre boyu (px); çizim hep 64 birimde yapılır
+  return ctx;
 };
 
 /** Bir hücreye çizer: (0,0) hücrenin sol üstü, 64 birim. merkez=true ise (0,0) hücre ortası. */
 CZ.hucre = (ctx, col, row, fn, merkez = false) => {
+  const cell = ctx._cell || CZ.CELL, eskiS = CZ.S;
+  CZ.S = cell / CZ.U; // gölge/bulanıklık ölçeği bu sayfanın çözünürlüğüne uysun
   ctx.save();
   ctx.beginPath();
-  ctx.rect(col * CZ.CELL, row * CZ.CELL, CZ.CELL, CZ.CELL);
+  ctx.rect(col * cell, row * cell, cell, cell);
   ctx.clip();
-  ctx.translate(col * CZ.CELL, row * CZ.CELL);
+  ctx.translate(col * cell, row * cell);
   ctx.scale(CZ.S, CZ.S);
   if (merkez) ctx.translate(CZ.U / 2, CZ.U / 2);
   ctx.lineJoin = 'round';
   ctx.lineCap = 'round';
   fn(ctx);
   ctx.restore();
+  CZ.S = eskiS;
 };
 
 /** Ayrı katmana çizip döndürür (beyaz parlama, saydam kopya vb. için). Katman hücre merkezli. */
 CZ.katman = (fn) => {
   const c = document.createElement('canvas');
-  c.width = c.height = CZ.CELL * 2;
+  c.width = c.height = CZ.U * CZ.S * 2;
   const x = c.getContext('2d');
   x.scale(CZ.S, CZ.S);
   x.translate(CZ.U, CZ.U);
@@ -147,4 +152,111 @@ CZ.isilti = (ctx, x, y, r, renk = '#FFFFFF') => {
   ctx.quadraticCurveTo(-r * 0.18, -r * 0.18, 0, -r);
   ctx.fill();
   ctx.restore();
+};
+
+/* ================= v2.1: HACİMLİ ÇİZİM (Path2D) =================
+   Her kütle: dolgu + yumuşak iç gölge (alt-sağ) + yumuşak iç ışık (üst-sol) + mürekkep kontur.
+   Işık yönü dönüşümlerden etkilenmez (hep üst-soldan), böylece dönen parçalarda da tutarlı kalır. */
+const TAU = Math.PI * 2;
+CZ.TAU = TAU;
+CZ.yol = (fn) => { const p = new Path2D(); fn(p); return p; };
+CZ.elips = (x, y, rx, ry, rot = 0) => CZ.yol((p) => p.ellipse(x, y, rx, ry, rot, 0, TAU));
+CZ.daire = (x, y, r) => CZ.elips(x, y, r, r);
+CZ.kutu2 = (x, y, w, h, r = 0) => CZ.yol((p) => p.roundRect(x, y, w, h, r));
+/** Noktalardan yumuşak kapalı eğri (Catmull-Rom → Bezier) */
+CZ.egri = (pts, kapali = true, ger = 0.5) => CZ.yol((p) => {
+  const n = pts.length;
+  const al = (i) => pts[kapali ? (i + n) % n : Math.max(0, Math.min(n - 1, i))];
+  p.moveTo(pts[0][0], pts[0][1]);
+  const son = kapali ? n : n - 1;
+  for (let i = 0; i < son; i++) {
+    const p0 = al(i - 1), p1 = al(i), p2 = al(i + 1), p3 = al(i + 2);
+    p.bezierCurveTo(p1[0] + (p2[0] - p0[0]) * ger / 3, p1[1] + (p2[1] - p0[1]) * ger / 3,
+      p2[0] - (p3[0] - p1[0]) * ger / 3, p2[1] - (p3[1] - p1[1]) * ger / 3, p2[0], p2[1]);
+  }
+  if (kapali) p.closePath();
+});
+
+/** İç gölge/ışık: yolun dışındaki çerçevenin gölgesi içeri düşürülür */
+CZ.icIsik = (ctx, path, renk, blur, dx, dy) => {
+  ctx.save();
+  ctx.clip(path);
+  const cer = new Path2D();
+  cer.rect(-300, -300, 600, 600);
+  cer.addPath(path);
+  ctx.shadowColor = renk;
+  ctx.shadowBlur = blur * CZ.S;
+  ctx.shadowOffsetX = dx * CZ.S;
+  ctx.shadowOffsetY = dy * CZ.S;
+  ctx.fillStyle = '#000';
+  ctx.fill(cer, 'evenodd');
+  ctx.restore();
+};
+
+/** Hacimli kütle. o: { dolgu, kontur=2.4, ink, golge=0.42, isik=0.38, yumusak=4.5, kay=2.6 } */
+CZ.kutle = (ctx, path, o) => {
+  const { dolgu: d, kontur = 2.4, ink = CZ.INK, golge = 0.42, isik = 0.38, yumusak = 4.5, kay = 2.6 } = o;
+  ctx.fillStyle = d;
+  ctx.fill(path);
+  if (golge > 0) CZ.icIsik(ctx, path, `rgba(10,12,40,${golge})`, yumusak, -kay, -kay * 1.15);
+  if (isik > 0) CZ.icIsik(ctx, path, `rgba(255,255,255,${isik})`, yumusak * 0.8, kay * 0.8, kay);
+  if (kontur > 0) { ctx.strokeStyle = ink; ctx.lineWidth = kontur; ctx.stroke(path); }
+};
+/** Yolun içine kırparak çizer */
+CZ.icinde = (ctx, path, fn) => { ctx.save(); ctx.clip(path); fn(); ctx.restore(); };
+/** Yüzey dokusu: yol içinde rastgele açık/koyu benekler */
+CZ.doku = (ctx, path, seed, n = 22, a = 0.14, kutu = [-32, -32, 64, 64]) => {
+  const r = CZ.rng(seed);
+  CZ.icinde(ctx, path, () => {
+    for (let i = 0; i < n; i++) {
+      const x = kutu[0] + r() * kutu[2], y = kutu[1] + r() * kutu[3], s = 0.5 + r() * 1.2;
+      ctx.fillStyle = r() < 0.5 ? `rgba(10,14,40,${a * (0.6 + r() * 0.6)})` : `rgba(255,255,255,${a * (1 + r())})`;
+      ctx.beginPath(); ctx.ellipse(x, y, s * 1.4, s, r() * 3, 0, TAU); ctx.fill();
+    }
+  });
+};
+/** Parlak leke (speküler) */
+CZ.parlak = (ctx, x, y, rx, ry, rot = -0.5, a = 0.7) => {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  ctx.fillStyle = `rgba(255,255,255,${a})`;
+  ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, TAU); ctx.fill();
+  ctx.restore();
+};
+/** Kalın konturlu çizgi (uzuv, sap, halat): önce mürekkep, sonra renk, sonra ışık çizgisi */
+CZ.serit = (ctx, pts, w, renk, o = {}) => {
+  const path = pts instanceof Path2D ? pts : CZ.yol((p) => { p.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) p.lineTo(pts[i][0], pts[i][1]); });
+  ctx.lineCap = o.uc || 'round'; ctx.lineJoin = 'round';
+  ctx.strokeStyle = o.ink || CZ.INK; ctx.lineWidth = w + (o.kontur ?? 2.4) * 2; ctx.stroke(path);
+  ctx.strokeStyle = renk; ctx.lineWidth = w; ctx.stroke(path);
+  if (o.golge) { ctx.save(); ctx.translate(w * 0.2, w * 0.22); ctx.strokeStyle = o.golge; ctx.lineWidth = w * 0.5; ctx.stroke(path); ctx.restore(); ctx.strokeStyle = renk; ctx.lineWidth = w * 0.55; ctx.save(); ctx.translate(-w * 0.1, -w * 0.12); ctx.stroke(path); ctx.restore(); }
+  if (o.isik) { ctx.save(); ctx.translate(-w * 0.22, -w * 0.24); ctx.strokeStyle = o.isik; ctx.lineWidth = Math.max(0.8, w * 0.2); ctx.stroke(path); ctx.restore(); }
+};
+/** Göz (tüm karakterlerde ortak). o: { carpi, kapali, kapak:{aci,renk}, bebek=0.48 } */
+CZ.goz = (ctx, x, y, r, bak = [0, 0], o = {}) => {
+  const g = CZ.daire(x, y, r);
+  CZ.kutle(ctx, g, { dolgu: o.ak || '#FFFFFF', kontur: 2, golge: 0.28, isik: 0, yumusak: 2.4, kay: 1.2 });
+  if (o.carpi) {
+    ctx.strokeStyle = CZ.INK; ctx.lineWidth = 1.9; const k = r * 0.52;
+    ctx.beginPath(); ctx.moveTo(x - k, y - k); ctx.lineTo(x + k, y + k); ctx.moveTo(x + k, y - k); ctx.lineTo(x - k, y + k); ctx.stroke();
+    return;
+  }
+  if (o.kapali) {
+    ctx.strokeStyle = CZ.INK; ctx.lineWidth = 1.9;
+    ctx.beginPath(); ctx.moveTo(x - r * 0.65, y + 0.2); ctx.quadraticCurveTo(x, y + r * 0.6, x + r * 0.65, y + 0.2); ctx.stroke();
+    return;
+  }
+  const px = x + bak[0] * r * 0.38, py = y + bak[1] * r * 0.38 + 0.3, br = r * (o.bebek || 0.48);
+  if (o.iris) { ctx.fillStyle = o.iris; ctx.beginPath(); ctx.arc(px, py, br * 1.35, 0, TAU); ctx.fill(); }
+  ctx.fillStyle = CZ.INK; ctx.beginPath(); ctx.arc(px, py, br, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(px - br * 0.35, py - br * 0.4, br * 0.36, 0, TAU); ctx.fill();
+  if (o.kapak) {
+    CZ.icinde(ctx, g, () => {
+      ctx.translate(x, y); ctx.rotate(o.kapak.aci);
+      ctx.fillStyle = o.kapak.renk; ctx.fillRect(-r * 1.6, -r * 2.2, r * 3.2, r * 1.92 + (o.kapak.in || 0) * r);
+      ctx.strokeStyle = CZ.INK; ctx.lineWidth = 1.7;
+      const yy = -r * 0.28 + (o.kapak.in || 0) * r;
+      ctx.beginPath(); ctx.moveTo(-r * 1.6, yy); ctx.lineTo(r * 1.6, yy); ctx.stroke();
+    });
+    ctx.strokeStyle = CZ.INK; ctx.lineWidth = 2; ctx.stroke(g);
+  }
 };

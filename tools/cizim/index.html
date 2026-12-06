@@ -1,16 +1,25 @@
 <!doctype html>
 <meta charset="utf-8">
 <title>Popeye BombMan — görsel üretici (v2)</title>
-<style>body{background:#3a4660;margin:12px}canvas{display:block;margin:0 0 12px;image-rendering:auto;max-width:100%}</style>
+<style>body{background:#3a4660;margin:12px}canvas{display:block;margin:0 0 12px;max-width:100%}</style>
 <body>
 <script src="lib.js"></script>
 <script src="karolar.js"></script>
-<script src="bombalar.js"></script>
 <script src="dusmanlar.js"></script>
+<script src="popeye.js"></script>
+<script src="efektler.js"></script>
+<script src="arayuz.js"></script>
 <script>
-  // Hazır olan her şey veriden üretilir: yeni dünya/düşman eklemek = TEMALAR / DUSMANLAR'a kayıt eklemek
-  Object.keys(CZ.TEMALAR).forEach(CZ.karoSayfasi);
-  Object.keys(CZ.DUSMANLAR).forEach(CZ.dusmanSayfasi);
-  CZ.bombaSayfasi();
+  // Her şey veriden üretilir: yeni dünya/düşman eklemek = TEMALAR / DUSMANLAR'a kayıt eklemek.
+  // ?sadece=karo,dusman,popeye,efekt,arayuz ile yalnızca bir aile üretilebilir.
+  const sadece = new URLSearchParams(location.search).get('sadece');
+  const ister = (ad) => !sadece || sadece.split(',').includes(ad);
+  window.__HATA__ = [];
+  const dene = (ad, fn) => { if (!ister(ad)) return; try { fn(); } catch (e) { window.__HATA__.push(ad + ': ' + e.stack); } };
+  dene('karo', () => Object.keys(CZ.TEMALAR).forEach(CZ.karoSayfasi));
+  dene('dusman', () => Object.keys(CZ.DUSMANLAR).forEach(CZ.dusmanSayfasi));
+  dene('popeye', () => CZ.popeyeSayfalari());
+  dene('efekt', () => CZ.efektSayfalari());
+  dene('arayuz', () => CZ.arayuzSayfalari());
   window.__HAZIR__ = true;
 </script>

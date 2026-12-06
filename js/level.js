@@ -250,17 +250,15 @@ export class Level {
             col * C, 0, C, C,
             gx * TILE_SIZE, gy * TILE_SIZE, TILE_SIZE, TILE_SIZE
           );
-          // Subtle perimeter decorations (anchor / lantern / rope) on top & bottom walls!
+          // Kenar duvarı süsleri (çapa / fener / simit): bloğun ÜST YÜZÜNE oturur (blok 2.5B: üst %70 üst yüz)
           if (isBorder && (gy === 0 || gy === this.height - 1) && gx > 1 && gx < this.width - 2 && gx % 6 === 2) {
             const decoCol = 3 + ((gx / 6 + gy) | 0) % 3;
-            ctx.save();
-            ctx.globalAlpha = 0.85;
+            const ds = TILE_SIZE * 0.6;
             ctx.drawImage(
               tilesImg,
               decoCol * C, C, C, C,
-              gx * TILE_SIZE + 8, gy * TILE_SIZE + 8, TILE_SIZE - 16, TILE_SIZE - 16
+              gx * TILE_SIZE + (TILE_SIZE - ds) / 2, gy * TILE_SIZE + TILE_SIZE * 0.35 - ds / 2, ds, ds
             );
-            ctx.restore();
           }
         } else if (cell === 'S') {
           ctx.drawImage(

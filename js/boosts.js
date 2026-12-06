@@ -319,14 +319,15 @@ const GLYPHS = {
   add_time(ctx) { clock(ctx, 30, 34, 18); text(ctx, '+', 47, 18, 20, '#6BFF95'); },
 };
 
-/** 64x64 ikonun dataURL'i (önbellekli) */
+/** İkonun dataURL'i (önbellekli; 64 birimde çizilir, 128 px basılır) */
 export function boostIconURL(id) {
   if (iconCache.has(id)) return iconCache.get(id);
   const spec = BOOST_SPECS[id];
   const c = document.createElement('canvas');
-  c.width = 64;
-  c.height = 64;
+  c.width = 128;
+  c.height = 128;
   const ctx = c.getContext('2d');
+  ctx.scale(2, 2); // 64 birimlik çizim, 2 kat keskin
   // rozet zemini
   const g = ctx.createRadialGradient(24, 20, 4, 32, 32, 32);
   g.addColorStop(0, '#FFFFFF');
@@ -350,9 +351,10 @@ export function boostIconURL(id) {
 export function boostButtonIconURL() {
   if (iconCache.has('__btn')) return iconCache.get('__btn');
   const c = document.createElement('canvas');
-  c.width = 96;
-  c.height = 96;
+  c.width = 192;
+  c.height = 192;
   const ctx = c.getContext('2d');
+  ctx.scale(2, 2);
   const g = ctx.createRadialGradient(36, 30, 6, 48, 48, 48);
   g.addColorStop(0, '#FFF6B0');
   g.addColorStop(0.35, '#FFC21F');
