@@ -212,7 +212,10 @@ export class Game {
     this.input.clearAll();
 
     if (resetLifeUpgrades) {
-      this.player.applyDeathUpgradeLoss();
+      // Bölüm baştan: bölüme gelindiğindeki güçler geri gelir, bölüm içinde alınanlar gider
+      const arrival = this.save.getLevelPowers(levelId);
+      if (arrival) this.player.applyPowers(arrival);
+      else this.player.applyDeathUpgradeLoss();
     }
     this.player.boosts.onStageStart(`L${lvData.id}`);
     this.player.spawnAt(lvData.playerSpawn.x, lvData.playerSpawn.y, true);
@@ -804,7 +807,7 @@ export class Game {
   _resolvePlayerDeath() {
     this.player.lives--;
     if (this.player.lives > 0) {
-      // Respawn on current stage keeping Bomb & Fire upgrades per classic NES rules!
+      // Bölüm başından, bölüme gelindiğindeki güçlerle
       this.startCampaignLevel(this.levelIndex, true);
     } else {
       // Game Over! Kayıt silinir; reklamla devam edilirse geri yüklenir

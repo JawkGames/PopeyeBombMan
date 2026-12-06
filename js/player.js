@@ -27,15 +27,21 @@ export class Player {
 
   restoreFromCheckpoint(cp, spawnGx = 1, spawnGy = 1) {
     this.lives = cp.lives;
-    this.maxBombs = cp.maxBombs;
-    this.fireRange = cp.fireRange;
-    this.speedLevel = cp.speedLevel || 0;
-    this.wallPass = Boolean(cp.wallPass);
-    this.bombPass = Boolean(cp.bombPass);
-    this.remote = Boolean(cp.remote);
-    this.flamePass = Boolean(cp.flamePass);
+    this.applyPowers(cp);
     this.boosts.clear();
     this.spawnAt(spawnGx, spawnGy, true);
+  }
+
+  /** Yalnızca kalıcı güçleri uygular (can ve güçlendirmelere dokunmaz) */
+  applyPowers(p) {
+    this.maxBombs = p.maxBombs;
+    this.fireRange = p.fireRange;
+    this.speedLevel = p.speedLevel || 0;
+    this.wallPass = Boolean(p.wallPass);
+    this.bombPass = Boolean(p.bombPass);
+    this.remote = Boolean(p.remote);
+    this.flamePass = Boolean(p.flamePass);
+    this.spinachTimer = 0;
   }
 
   exportCheckpointData(levelId, score) {
