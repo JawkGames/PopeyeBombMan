@@ -159,6 +159,44 @@
     if (k === 0) { CZ.isilti(ctx, -22, 20, 4.4, INK); CZ.isilti(ctx, -22, 20, 3.2, '#FFFFFF'); }
   }
 
+  // ================= REKLAM GÜÇLENDİRMELERİ (boost_icons) =================
+  // Sıra ve renkler oyunun config.js BOOST_SPECS tablosundan gelir (uret.py → window.__BOOSTS__). Son hücre: güçlendirme düğmesi.
+  const yazi = (ctx, t, x, y, boy, renk = '#FFFFFF') => { ctx.font = `${boy}px "Lilita One", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = boy * 0.32; ctx.strokeStyle = INK; ctx.strokeText(t, x, y); ctx.fillStyle = renk; ctx.fillText(t, x, y); };
+  const simsek = (ctx, x, y, s, renk = '#FFE14D') => kutle(ctx, yol((q) => { q.moveTo(x + 3 * s, y - 14 * s); q.lineTo(x - 8 * s, y + 2 * s); q.lineTo(x - 0.5 * s, y + 2 * s); q.lineTo(x - 4 * s, y + 14 * s); q.lineTo(x + 8 * s, y - 3 * s); q.lineTo(x + 0.5 * s, y - 3 * s); q.closePath(); }), { ...mini, dolgu: lin(ctx, 0, y - 14 * s, 0, y + 14 * s, [[0, '#FFFFFF'], [0.3, renk], [1, ton(renk, -0.35)]]) });
+  const saat = (ctx, x, y, r) => { kutle(ctx, daire(x, y, r), { ...mini, dolgu: lin(ctx, x - r, y - r, x + r, y + r, [[0, '#FFF2B8'], [0.5, '#F2C14E'], [1, '#9A6A14']]) }); const ic = daire(x, y, r * 0.74); kutle(ctx, ic, { kontur: 1.4, golge: 0, isik: 0, dolgu: '#FFFDF2' }); cizgi(ctx, INK, Math.max(1.4, r * 0.16), () => { ctx.moveTo(x, y); ctx.lineTo(x, y - r * 0.5); ctx.moveTo(x, y); ctx.lineTo(x + r * 0.4, y + r * 0.2); }); nokta(ctx, '#E23B2E', [[x, y, r * 0.11]]); };
+  const kalkan = (ctx, s, renk) => kutle(ctx, yol((q) => { q.moveTo(0, -15 * s); q.quadraticCurveTo(8 * s, -11 * s, 14 * s, -11 * s); q.quadraticCurveTo(14 * s, 8 * s, 0, 15 * s); q.quadraticCurveTo(-14 * s, 8 * s, -14 * s, -11 * s); q.quadraticCurveTo(-8 * s, -11 * s, 0, -15 * s); q.closePath(); }), { ...mini, golge: 0.45, yumusak: 2.6, kay: 1.6, dolgu: lin(ctx, -14 * s, -15 * s, 14 * s, 15 * s, [[0, ton(renk, 0.45)], [0.5, renk], [1, ton(renk, -0.35)]]) });
+  const GUCLENDIRME = {
+    double_bomb(ctx) { miniBomba(ctx, -6, 5, 9); miniBomba(ctx, 6, -2, 9); },
+    mega_fire(ctx) { alev(ctx, -2, 0, 0.95); yazi(ctx, '+2', 10, 11, 13); },
+    mine_bomb(ctx) { [12, 17].forEach((r) => cizgi(ctx, ak(0.85), 2, () => ctx.arc(0, 3, r, -2.5, -0.65))); kutle(ctx, daire(0, 3, 9.5), { ...mini, golge: 0.45, dolgu: rad(ctx, -3, 0, 0.6, 0, 3, 10, [[0, '#FF9AA8'], [0.45, '#C4203E'], [1, '#5A0A14']]) }); yazi(ctx, '!', 0, 3.5, 12, '#FFE14D'); },
+    remote(ctx) { serit(ctx, [[5, -6], [10, -14]], 1.8, '#C9D4E3', { kontur: 1.1 }); kutle(ctx, daire(10, -14, 2.4), { ...mini, kontur: 1.4, dolgu: '#FF5A4A' }); kutle(ctx, kutu2(-10, -6, 20, 19, 3.5), { ...mini, dolgu: lin(ctx, -10, -6, 10, 13, [[0, '#5A6A86'], [1, '#2A3448']]) }); kutle(ctx, daire(0, 2, 4.8), { ...mini, kontur: 1.6, dolgu: rad(ctx, -1.4, 0.6, 0.4, 0, 2, 5, [[0, '#FFB0A8'], [1, '#C4261E']]) }); kutle(ctx, kutu2(-5, 8.5, 10, 2.8, 1), { kontur: 1.1, golge: 0, isik: 0, dolgu: '#7FD3FF' }); },
+    quick_fuse(ctx) { miniBomba(ctx, -4, 3, 10.5); simsek(ctx, 10, 2, 0.6); },
+    long_flame(ctx) { alev(ctx, -3, -1, 0.9); saat(ctx, 9, 9, 7); },
+    pierce(ctx) { ctx.save(); ctx.translate(-9, -10); ctx.scale(0.3, 0.3); CZ.kirilirCiz(ctx, 'world_1'); ctx.restore(); serit(ctx, [[-16, 0], [12, 0]], 3.4, '#FFE14D', { kontur: 1.6 }); kutle(ctx, yol((q) => { q.moveTo(17, 0); q.lineTo(9, -6); q.lineTo(9, 6); q.closePath(); }), { ...mini, kontur: 1.6, dolgu: '#FFE14D' }); },
+    speed: (ctx) => GUCLER[2].ciz(ctx),
+    wall_pass(ctx) { const d = kutu2(-3, -14, 14, 28, 2); kutle(ctx, d, { ...mini, dolgu: '#E8C9A0' }); icinde(ctx, d, () => cizgi(ctx, saydam('#7A4A1E', 0.9), 1.2, () => { [-7, 0, 7].forEach((y) => { ctx.moveTo(-3, y); ctx.lineTo(11, y); }); })); ctx.save(); ctx.translate(-6, -9); ctx.scale(0.5, 0.5); ctx.globalAlpha = 0.92; CZ.dusmanCiz(ctx, 'sea_ghost', { yon: 'right', kare: 0, durum: 'bekle' }); ctx.restore(); },
+    flame_vest(ctx) { kalkan(ctx, 1, '#3C7BD6'); alev(ctx, 0, 2, 0.55); },
+    shield(ctx) { const b = daire(0, 0, 15); ctx.fillStyle = rad(ctx, -5, -6, 1, 0, 0, 15, [[0, 'rgba(255,255,255,0.8)'], [0.6, 'rgba(120,255,170,0.35)'], [1, 'rgba(40,200,110,0.85)']]); ctx.fill(b); ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.stroke(b); parlak(ctx, -6, -7, 4.5, 2.2, -0.7, 0.9); ctx.save(); ctx.scale(0.62, 0.62); ctx.translate(0, 4); kalkan(ctx, 0.9, '#2FA85A'); ctx.restore(); },
+    freeze(ctx) { for (let i = 0; i < 3; i++) { const a = (i * Math.PI) / 3; const kol = () => { ctx.beginPath(); ctx.moveTo(Math.cos(a) * 14, Math.sin(a) * 14); ctx.lineTo(-Math.cos(a) * 14, -Math.sin(a) * 14); [1, -1].forEach((s) => { const ux = Math.cos(a) * 8 * s, uy = Math.sin(a) * 8 * s; ctx.moveTo(ux, uy); ctx.lineTo(ux + Math.cos(a + 2.4 * s) * 4.5, uy + Math.sin(a + 2.4 * s) * 4.5); ctx.moveTo(ux, uy); ctx.lineTo(ux + Math.cos(a - 2.4 * s) * 4.5, uy + Math.sin(a - 2.4 * s) * 4.5); }); }; ctx.strokeStyle = INK; ctx.lineWidth = 5.6; kol(); ctx.stroke(); ctx.strokeStyle = '#E8FBFF'; ctx.lineWidth = 2.4; kol(); ctx.stroke(); } kutle(ctx, daire(0, 0, 3.4), { ...mini, kontur: 1.4, dolgu: '#9BE8FF' }); },
+    score_x2(ctx) { ctx.lineJoin = 'round'; kutle(ctx, yol((q) => { for (let i = 0; i < 10; i++) { const r = i % 2 ? 7.5 : 16, a = (i * Math.PI) / 5 - Math.PI / 2; q[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r + 1); } q.closePath(); }), { ...mini, dolgu: rad(ctx, -4, -4, 1, 0, 0, 16, [[0, '#FFFBD0'], [0.5, '#FFD93E'], [1, '#E9920E']]) }); yazi(ctx, 'x2', 0, 2.5, 11); },
+    extra_life(ctx) { ctx.save(); ctx.translate(-3, -1); ctx.scale(0.85, 0.85); GUCLER[8].ciz(ctx); ctx.restore(); yazi(ctx, '+1', 10, 11, 12); },
+    add_time(ctx) { saat(ctx, -2, 2, 13); yazi(ctx, '+', 11, -10, 15, '#6BFF95'); },
+  };
+  function guclendirmeIkonu(ctx, id, renk) {
+    const dis = kutu2(-29, -29, 58, 58, 15), ic = kutu2(-24.5, -24.5, 49, 49, 11);
+    kutle(ctx, dis, { dolgu: lin(ctx, -29, -29, 29, 29, [[0, '#FFF2B8'], [0.5, '#F2C14E'], [1, '#B8860B']]), kontur: 2.8, golge: 0.45, isik: 0.5, yumusak: 2.8, kay: 1.8 });
+    kutle(ctx, ic, { dolgu: rad(ctx, -10, -12, 2, 0, 0, 36, [[0, ton(renk, 0.55)], [0.5, ton(renk, -0.05)], [1, ton(renk, -0.5)]]), kontur: 2, golge: 0, isik: 0 });
+    CZ.icIsik(ctx, ic, 'rgba(10,12,40,0.55)', 3.4, 1.6, 2.2);
+    icinde(ctx, ic, () => { ctx.fillStyle = ak(0.18); ctx.beginPath(); ctx.ellipse(0, -24, 34, 15, 0, 0, TAU); ctx.fill(); });
+    ctx.save(); ctx.scale(1.15, 1.15); GUCLENDIRME[id](ctx); ctx.restore();
+  }
+  function guclendirmeDugmesi(ctx) {
+    const d = daire(0, 0, 28);
+    kutle(ctx, d, { dolgu: rad(ctx, -8, -10, 3, 0, 0, 30, [[0, '#FFF6B0'], [0.4, '#FFC21F'], [1, '#B8620C']]), kontur: 3, golge: 0.45, isik: 0.55, yumusak: 4, kay: 2.4 });
+    cizgi(ctx, ak(0.6), 2, () => ctx.arc(0, 0, 23.5, Math.PI * 1.1, Math.PI * 1.65));
+    simsek(ctx, 0, 1, 1.25, '#FFFFFF');
+  }
+
   CZ.bombaCiz = bomba; // sahne çizimleri için
 
   CZ.efektSayfalari = () => {
@@ -173,5 +211,9 @@
     PARCACIK.forEach((fn, i) => CZ.hucre(ctx, i, 0, fn, true));
     ctx = CZ.sayfa('powerups_sheet', GUCLER.length, 4);
     GUCLER.forEach((g, i) => { for (let k = 0; k < 4; k++) CZ.hucre(ctx, i, k, (c) => gucKutusu(c, g, k), true); });
+    const liste = window.__BOOSTS__ || [];
+    ctx = CZ.sayfa('boost_icons', liste.length + 1, 1);
+    liste.forEach(([id, renk], i) => CZ.hucre(ctx, i, 0, (c) => guclendirmeIkonu(c, id, renk), true));
+    CZ.hucre(ctx, liste.length, 0, guclendirmeDugmesi, true);
   };
 })();

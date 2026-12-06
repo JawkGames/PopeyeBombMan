@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """v2 görselleri üretir: tools/cizim/index.html içindeki her canvas'ı assets altına webp olarak yazar.
 Kullanım: python3 tools/cizim/uret.py [--sadece karo,dusman,popeye,efekt,arayuz] [--onizleme KLASOR] [--yazma]"""
-import argparse, base64, io, json, os
+import argparse, base64, io, json, os, subprocess
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
@@ -11,7 +11,7 @@ SABIT = {
     "bomb_sheet": "assets/bombs/bomb_sheet.webp", "explosion_sheet": "assets/explosions/explosion_sheet.webp",
     "particles_sheet": "assets/explosions/particles_sheet.webp", "powerups_sheet": "assets/powerups/powerups_sheet.webp",
     "popeye_sheet": "assets/characters/popeye_sheet.webp", "popeye_expressions": "assets/characters/popeye_expressions.webp",
-    "hud_icons": "assets/ui/hud_icons.webp", "sound_states": "assets/ui/sound_states.webp",
+    "hud_icons": "assets/ui/hud_icons.webp", "boost_icons": "assets/ui/boost_icons.webp", "sound_states": "assets/ui/sound_states.webp",
     "menu_bg": "assets/backgrounds/menu_bg.webp", "cover": "assets/backgrounds/cover.webp", "logo": "assets/logos/popeye_bombman_logo.webp",
     "victory_illustration": "assets/backgrounds/victory_illustration.webp", "gameover_illustration": "assets/backgrounds/gameover_illustration.webp",
     "campaign_complete": "assets/backgrounds/campaign_complete.webp",
@@ -30,6 +30,9 @@ def main():
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page()
+        # güçlendirme sırası ve renkleri oyunun kendi tablosundan (tek kaynak: js/config.js BOOST_SPECS)
+        boosts = subprocess.run(["node", "--input-type=module", "-e", f"import('{REPO}/js/config.js').then(m=>console.log(JSON.stringify(Object.values(m.BOOST_SPECS).map(s=>[s.id,s.color]))))"], capture_output=True, text=True).stdout.strip()
+        pg.add_init_script(f"window.__BOOSTS__ = {boosts};")
         pg.on("pageerror", lambda e: print("SAYFA HATASI:", e))
         pg.goto(f"file://{BURASI}/index.html" + (f"?sadece={a.sadece}" if a.sadece else ""))
         pg.wait_for_function("window.__HAZIR__ === true", timeout=600000)
