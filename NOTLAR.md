@@ -14,3 +14,6 @@
 - Android: Capacitor 8 + AdMob, paket `com.jawk.popeyebombman`, yatay (sensorLandscape), tam ekran.
   `mobil` dalına gönderince GitHub Actions derler (`.github/workflows/derle.yml`, `scripts/hazirla.js`);
   APK + AAB "son" sürüm sayfasına yüklenir. İkonlar `android-res/` (bombalı Popeye ikonu, şeffaf köşeli).
+- Oyun alanı tam ekran: yükseklik hep 13 kare, genişlik ekran oranına göre (game.js `_syncView`); arka plan süsü yok.
+  Yatayda dokunmatik tuşlar oyunun üstünde; kamera kenarlarda tuş payı kadar taşar (camera.js pad).
+- Bölüm sonu / oyun bitti / kampanya sahneleri: `python3 tools/sahne_ciz.py` (ikon rozetini kullanır: tools/kaynak/popeye_rozet.png).

@@ -8,7 +8,7 @@
 }
 
 /* Compact HUD adaptation */
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .hide-sm {
     display: none !important;
   }
@@ -201,4 +201,41 @@
     width: calc(54px * var(--touch-scale));
     height: calc(54px * var(--touch-scale));
   }
+}
+
+/* ==================== TAM EKRAN OYUN ALANI ====================
+   Oyun alanı ekranı doldurur (boyutu game.js _syncView ayarlar); arkada süs yok.
+   Yatay ekranda dokunmatik tuşlar oyunun üstünde yarı saydam durur. */
+#screen-game { background: #0A1830; }
+.playfield-stage { padding: 0 !important; }
+.canvas-frame {
+  aspect-ratio: auto;
+  height: auto;
+  max-width: none;
+  max-height: none !important;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: #0A1830;
+  flex: 0 0 auto;
+}
+.touch-controls { display: flex; } /* PC / tarayıcıda da hep görünür */
+
+@media (orientation: landscape) {
+  .touch-controls {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 6px;
+    top: 48px;
+    background: transparent;
+    border-top: none;
+    pointer-events: none;
+    padding: 0 max(12px, env(safe-area-inset-left)) 0 max(12px, env(safe-area-inset-right));
+    align-items: flex-end;
+    z-index: 20;
+  }
+  .touch-dpad, .touch-actions { pointer-events: auto; }
+  .touch-dpad { margin-bottom: 10px; }
+  .touch-actions { flex-direction: column; gap: 8px; margin-bottom: 6px; }
 }

@@ -104,12 +104,6 @@ export class UIController {
 
     // All gameplay states show the game viewport framed by the current world's background art!
     this._showScreen('game');
-    if (game.level && game.level.data && game.level.data.background) {
-      this.screens.game.style.backgroundImage =
-        `linear-gradient(180deg, rgba(9,23,43,0.42), rgba(9,23,43,0.68)), url('./assets/backgrounds/${game.level.data.background}.webp')`;
-      this.screens.game.style.backgroundSize = 'cover';
-      this.screens.game.style.backgroundPosition = 'center';
-    }
     this.syncHud(game);
 
     if (state === GAME_STATES.STAGE_INTRO || state === GAME_STATES.BONUS_INTRO) {

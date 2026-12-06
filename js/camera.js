@@ -1,29 +1,43 @@
-// Smooth horizontal scrolling camera with strict arena boundaries and optional screen shake.
+// Yatay kaydırmalı kamera. Görüş genişliği ekranın en-boy oranına göre değişir (game.js ayarlar).
+// Dokunmatik tuşlar oyunun üstünde durduğu için kamera, arenanın kenarlarından "pad" kadar taşabilir:
+// böylece Popeye en soldayken/sağdayken tuşların altında kalmaz.
 
-import { CANVAS_W, CANVAS_H, TILE_SIZE } from './config.js';
+import { CANVAS_W, TILE_SIZE } from './config.js';
 
 export class Camera {
   constructor() {
     this.x = 0;
     this.y = 0;
-    this.maxX = 0;
-    this.maxY = 0;
+    this.viewW = CANVAS_W;
+    this.worldW = CANVAS_W;
+    this.padL = 0;
+    this.padR = 0;
     this.shakeTime = 0;
     this.shakeIntensity = 0;
     this.shakeX = 0;
     this.shakeY = 0;
   }
 
-  configure(mapCols, mapRows) {
-    const worldW = mapCols * TILE_SIZE;
-    const worldH = mapRows * TILE_SIZE;
-    this.maxX = Math.max(0, worldW - CANVAS_W);
-    this.maxY = Math.max(0, worldH - CANVAS_H);
+  configure(mapCols) {
+    this.worldW = mapCols * TILE_SIZE;
     this.x = 0;
     this.y = 0;
     this.shakeTime = 0;
     this.shakeX = 0;
     this.shakeY = 0;
+  }
+
+  setView(viewW, padL = 0, padR = 0) {
+    this.viewW = viewW;
+    this.padL = padL;
+    this.padR = padR;
+  }
+
+  _clampX(x) {
+    const lo = -this.padL;
+    const hi = this.worldW - this.viewW + this.padR;
+    if (hi <= lo) return (this.worldW - this.viewW) / 2 + (this.padR - this.padL) / 2; // arena ekrana sığıyor: ortala
+    return Math.max(lo, Math.min(hi, x));
   }
 
   triggerShake(intensity = 5, duration = 0.22, settings = {}) {
@@ -33,21 +47,14 @@ export class Camera {
   }
 
   update(targetX, targetY, dt, snap = false) {
-    const desiredX = Math.max(0, Math.min(this.maxX, targetX - CANVAS_W / 2));
-    const desiredY = Math.max(0, Math.min(this.maxY, targetY - CANVAS_H / 2));
-
+    const desiredX = this._clampX(targetX - this.viewW / 2);
     if (snap) {
       this.x = desiredX;
-      this.y = desiredY;
     } else {
       const smooth = 1 - Math.exp(-10 * dt);
-      this.x += (desiredX - this.x) * smooth;
-      this.y += (desiredY - this.y) * smooth;
+      this.x = this._clampX(this.x + (desiredX - this.x) * smooth);
     }
-
-    // Clamp cleanly to integer boundaries
-    this.x = Math.max(0, Math.min(this.maxX, this.x));
-    this.y = Math.max(0, Math.min(this.maxY, this.y));
+    this.y = 0;
 
     if (this.shakeTime > 0) {
       this.shakeTime = Math.max(0, this.shakeTime - dt);

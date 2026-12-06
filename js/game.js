@@ -19,6 +19,10 @@ export class Game {
     this.ctx = canvas.getContext('2d');
     this.canvas.width = CANVAS_W;
     this.canvas.height = CANVAS_H;
+    this.viewW = CANVAS_W;
+    this._viewKey = '';
+    this.frameEl = canvas.parentElement;          // .canvas-frame
+    this.stageEl = this.frameEl.parentElement;    // .playfield-stage
 
     this.assets = assets;
     this.audio = audio;
@@ -158,7 +162,9 @@ export class Game {
     this.timeoutTriggered = false;
     this.countdownBeepTimer = 0;
 
-    this.camera.configure(this.level.width, this.level.height);
+    this.camera.configure(this.level.width);
+    this._viewKey = '';
+    this._syncView();
     this.camera.update(this.player.x, this.player.y, FIXED_DT, true);
 
     this.audio.setTempoMultiplier(1.0);
@@ -191,7 +197,9 @@ export class Game {
     this.timeoutTriggered = false;
     this.bonusRespawnTimer = 0.8;
 
-    this.camera.configure(this.level.width, this.level.height);
+    this.camera.configure(this.level.width);
+    this._viewKey = '';
+    this._syncView();
     this.camera.update(this.player.x, this.player.y, FIXED_DT, true);
 
     this.audio.setTempoMultiplier(1.0);
@@ -745,7 +753,7 @@ export class Game {
     this.save.saveCheckpoint(this.player.exportCheckpointData(nextLvl, this.campaignScore));
 
     this.audio.setTempoMultiplier(1.0);
-    this.particles.spawnConfetti(this.camera.x, CANVAS_W, settings.reducedMotion);
+    this.particles.spawnConfetti(this.camera.x, this.viewW, settings.reducedMotion);
 
     if (this.levelIndex >= 50) {
       this.player.playAction('game_complete', 1.2);
@@ -778,7 +786,7 @@ export class Game {
     this.player.playAction('victory', 1.0);
     this.audio.playSfx('level_complete');
     this.audio.playMusic('victory', true);
-    this.particles.spawnConfetti(this.camera.x, CANVAS_W, settings.reducedMotion);
+    this.particles.spawnConfetti(this.camera.x, this.viewW, settings.reducedMotion);
     this.setState(GAME_STATES.BONUS_COMPLETE);
     this.ui.syncHud(this);
   }
@@ -832,31 +840,60 @@ export class Game {
     ctx.restore();
   }
 
+  /**
+   * Oyun alanını ekrana uydurur: yükseklik hep 13 kare, genişlik ekranın en-boy oranı kadar.
+   * Geniş telefonda arenanın daha fazlası görünür; dar/dikey ekranda en az 15 kare genişlik korunur.
+   */
+  _syncView() {
+    const sw = this.stageEl.clientWidth;
+    const sh = this.stageEl.clientHeight;
+    if (!sw || !sh || !this.level) return;
+    const overlay = window.matchMedia('(orientation: landscape)').matches; // tuşlar oyunun üstünde mi
+    const touchScale = this.save.getSettings().touchSize || 1;
+    const key = `${sw}x${sh}:${this.level.width}:${overlay}:${touchScale}`;
+    if (key === this._viewKey) return;
+    this._viewKey = key;
+
+    const worldW = this.level.width * TILE_SIZE;
+    const minW = Math.min(worldW, CANVAS_W);
+    const viewW = Math.max(minW, Math.round(CANVAS_H * (sw / sh)));
+    // Ekrana sığdır (dikey ekranda üst-alt boşluk kalır, yatayda tam dolar)
+    const scale = Math.min(sw / viewW, sh / CANVAS_H);
+    this.frameEl.style.width = `${Math.floor(viewW * scale)}px`;
+    this.frameEl.style.height = `${Math.floor(CANVAS_H * scale)}px`;
+    if (this.canvas.width !== viewW) this.canvas.width = viewW;
+    this.viewW = viewW;
+
+    // Tuşların kapladığı kenar payı (oyun birimi cinsinden)
+    const pad = overlay ? Math.round((150 * touchScale) / scale) : 0;
+    this.camera.setView(viewW, pad, pad);
+    if (this.player) this.camera.update(this.player.x, this.player.y, FIXED_DT, true);
+  }
+
   render() {
     const ctx = this.ctx;
-    ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
-
     if (!this.level) {
-      // Draw ocean harbor scene while in menus behind canvas
-      const menuBg = this.assets.getImage('menu_bg');
-      if (menuBg) ctx.drawImage(menuBg, 0, 0, CANVAS_W, CANVAS_H);
+      ctx.clearRect(0, 0, this.canvas.width, CANVAS_H);
       return;
     }
+    this._syncView();
+    const VW = this.viewW;
 
-    // 1. World atmospheric backdrop behind the scrolling arena
-    const bgImg = this.assets.getImage(this.level.data.background || `world_${this.level.world}_bg`);
-    if (bgImg) {
-      ctx.drawImage(bgImg, 0, 0, CANVAS_W, CANVAS_H);
-    }
+    // 1. Arena dışı: sade koyu zemin (arkada dikkat dağıtan süs yok)
+    ctx.fillStyle = '#0A1830';
+    ctx.fillRect(0, 0, VW, CANVAS_H);
 
     const offset = this.camera.getRenderOffset();
     const settings = this.save.getSettings();
 
     ctx.save();
     ctx.translate(-offset.x, -offset.y);
+    // Arenanın kenarına yumuşak gölge
+    ctx.fillStyle = 'rgba(0,0,0,0.35)';
+    ctx.fillRect(-10, 0, this.level.width * TILE_SIZE + 20, CANVAS_H);
 
     // 2. Arena floor, exit hatch, exposed power-ups, walls, soft blocks & perimeter props
-    this.level.draw(ctx, this.assets, offset.x, CANVAS_W);
+    this.level.draw(ctx, this.assets, offset.x, VW);
 
     // 3. Placed bombs
     this.bombs.draw(ctx, this.assets.getImage('bombs'));
@@ -898,7 +935,7 @@ export class Game {
       ctx.save();
       ctx.strokeStyle = `rgba(255, 65, 54, ${pulse + 0.15})`;
       ctx.lineWidth = 14;
-      ctx.strokeRect(7, 7, CANVAS_W - 14, CANVAS_H - 14);
+      ctx.strokeRect(7, 7, VW - 14, CANVAS_H - 14);
       ctx.restore();
     }
   }
