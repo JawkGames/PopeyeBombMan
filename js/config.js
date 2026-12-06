@@ -3,7 +3,7 @@
 import { deviceLanguage } from './lang/index.js';
 
 // Oyun sürümü (her değişiklikte artırılır; Android sürüm adı da buradan okunur)
-export const META = { surum: '1.8.1' };
+export const META = { surum: '1.8.2' };
 
 export const TILE_SIZE = 48;
 // Kamera yakınlığı: ekranda dikeyde kaç karo görünür. Tüm bölümlerde aynı (bölüm boyuna göre değişmez).

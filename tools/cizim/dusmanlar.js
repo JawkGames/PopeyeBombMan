@@ -106,7 +106,8 @@
         goz(ctx, -1.5, cy - 21.5, 4.6, [-0.9, 0.1], gozEk(-0.3)); goz(ctx, -13.5, cy - 20.5, 5.4, [-0.9, 0.1], gozEk(0.34));
         cizgi(ctx, INK, 2, () => { ctx.moveTo(-15, cy + 3.4); ctx.quadraticCurveTo(-10.5, cy - 0.2, -5, cy + 2.6); });
         kutle(ctx, yol((q) => { q.moveTo(-12.2, cy + 1.3); q.lineTo(-11.2, cy + 4.2); q.lineTo(-9.6, cy + 1); q.closePath(); }), { dolgu: '#FFFFFF', kontur: 1.2, golge: 0, isik: 0 });
-        kol([-14, cy + 2], [-21, cy - 3 - snap * 2], Math.PI + 0.25 - snap * 0.2, 0.98, snap);
+        const uz = o.uzat || 0; // sahnede: öndeki kıskacı ileri uzatır
+        kol([-14, cy + 2], [-21 - uz * 10, cy - 3 - snap * 2 - uz * 3], Math.PI + 0.25 - snap * 0.2 - uz * 0.15, 0.98 + uz * 0.14, snap);
         ctx.restore();
         return;
       }

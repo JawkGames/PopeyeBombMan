@@ -30,7 +30,10 @@
     <section id="screen-menu" class="screen">
       <div class="menu-topbar">
         <div></div>
-        <button id="btn-lang-quick" class="btn-brass sm" title="Language">EN</button>
+        <div class="menu-topbar-right">
+          <button id="btn-lang-quick" class="btn-brass sm" title="Language">EN</button>
+          <button id="btn-fullscreen" class="hud-icon-btn ico-fs" title="Fullscreen" aria-label="Fullscreen"></button>
+        </div>
       </div>
 
       <main class="menu-center">
@@ -48,9 +51,6 @@
             <button id="btn-level-select" class="btn-nautical" data-i18n="levelSelect">Level Select</button>
             <button id="btn-how-to-play" class="btn-nautical" data-i18n="howToPlay">How to Play</button>
             <button id="btn-settings" class="btn-nautical" data-i18n="settings">Settings</button>
-            <button id="btn-high-scores" class="btn-nautical" data-i18n="highScores">High Scores</button>
-            <button id="btn-credits" class="btn-nautical" data-i18n="credits">Credits</button>
-            <button id="btn-fullscreen" class="btn-nautical" data-i18n="fullscreen">Fullscreen</button>
           </div>
         </nav>
       </main>
@@ -266,8 +266,8 @@
         </div>
 
         <div class="hud-actions">
-          <button id="hud-btn-mute" class="hud-icon-btn ico-sound" title="Sound" aria-label="Toggle Sound"></button>
           <button id="hud-btn-fullscreen" class="hud-icon-btn ico-fs" title="Fullscreen" aria-label="Fullscreen"></button>
+          <button id="hud-btn-mute" class="hud-icon-btn ico-sound" title="Sound" aria-label="Toggle Sound"></button>
           <button id="hud-btn-boost" class="hud-icon-btn hud-boost-btn" title="Boosts" aria-label="Boosts"></button>
           <button id="hud-btn-pause" class="hud-icon-btn ico-pause" title="Pause" aria-label="Pause"></button>
         </div>

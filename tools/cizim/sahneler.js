@@ -32,7 +32,7 @@
     for (let i = 0; i < 26; i++) CZ.isilti(ctx, r() * w, y0 + 4 + r() * (y1 - y0) * 0.5, 1 + r() * 1.6, ak(0.85));
   }
   // ---------- MENÜ SAHNESİ PARÇALARI (canlı menü js/menuScene.js bunları atlastan çizer; kapak aynı parçalarla durağan çizilir) ----------
-  const MENU = { ufuk: 205, lamba: [108, 111], gemiler: [[390, 236, 1.05, 'k'], [560, 226, 0.72, 'm'], [286, 222, 0.52, 's']],
+  const MENU = { ufuk: 205, lamba: [108, 111], gemiler: [[445, 236, 1.05, 'k'], [560, 226, 0.72, 'm'], [286, 222, 0.52, 's']],
     bulutlar: [[90, 58, 1.5], [330, 40, 1.15], [585, 132, 1.25], [228, 112, 0.8], [440, 150, 0.6]], gunes: [500, 70] };
   const GEMI_RENK = { k: '#E23B2E', m: '#2F62C0', s: '#F2C14E' };
 
@@ -186,7 +186,8 @@
     ['p_yan', 1.7, pop({ yon: 'left', ifade: 'saskin' })],
     ...[0, 1, 2, 3].map((k) => [`y_sag${k}`, 1.15, (c) => CZ.dusmanCiz(c, 'crabby', { yon: 'right', kare: k, durum: 'yuru' })]),
     ...[0, 1, 2, 3].map((k) => [`y_sol${k}`, 1.15, (c) => CZ.dusmanCiz(c, 'crabby', { yon: 'left', kare: k, durum: 'yuru' })]),
-    ...[0, 0.5, 1].map((sn, k) => [`y_on${k}`, 1.15, (c) => CZ.dusmanCiz(c, 'crabby', { yon: 'down', kare: 0, durum: 'bekle', snap: sn })]),
+    ...[[0.35, 0.2], [1, 1], [1, 0]].map(([uz, sn], k) => [`y_kis${k}`, 1.15, (c) => CZ.dusmanCiz(c, 'crabby', { yon: 'right', kare: 0, durum: 'bekle', snap: sn, uzat: uz })]), // Popeye'a kıskaç uzatır
+    ['y_on0', 1.15, (c) => CZ.dusmanCiz(c, 'crabby', { yon: 'down', kare: 0, durum: 'bekle' })],
     ['y_kirp', 1.15, (c) => CZ.dusmanCiz(c, 'crabby', { yon: 'down', kare: 1, durum: 'bekle' })],
     ...[0, 1, 2, 3].map((k) => [`d_sol${k}`, 1.05, (c) => CZ.dusmanCiz(c, 'jelly_jumper', { yon: 'left', kare: k, durum: 'yuru' })]),
     ...[0, 1, 2, 3].map((k) => [`d_sag${k}`, 1.05, (c) => CZ.dusmanCiz(c, 'jelly_jumper', { yon: 'right', kare: k, durum: 'yuru' })]),

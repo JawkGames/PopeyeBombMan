@@ -10,7 +10,7 @@ const DENIZ = [[0, '#4CC6EA'], [0.4, '#1F9AD6'], [1, '#12669E']];
 const GUNES = [500, 70];
 const LAMBA = [108, 112];
 const BULUTLAR = [[90, 58, 1.5, 4], [330, 40, 1.15, 3], [585, 132, 1.25, 5.5], [228, 112, 0.8, 2.4], [440, 150, 0.6, 1.8]];
-const GEMILER = [[286, 222, 0.52, 's', 0.4], [560, 226, 0.72, 'm', 1.9], [390, 236, 1.05, 'k', 0]];
+const GEMILER = [[286, 222, 0.52, 's', 0.4], [560, 226, 0.72, 'm', 1.9], [445, 236, 1.05, 'k', 0]];
 const MARTILAR = [[150, 96, 1, 11, 0], [176, 86, 0.75, 9, 1.3], [392, 96, 0.9, 12, 2.1], [300, 142, 0.65, 8, 0.6]];
 const POPEYE = [320, 346], BOMBA = [372, 350], FITIL = [397, 290];
 
@@ -45,7 +45,7 @@ export class MenuScene {
     this._boyut();
     window.addEventListener('resize', () => this._boyut());
 
-    // Yengeç: sağa yürür → Popeye'ın yanında bize bakıp kıskaç şaklatır → döner → sandık yanında dinlenir
+    // Yengeç: sağa yürür → Popeye'ın yanında ona dönüp kıskacını uzatıp şaklatır → döner → sandık yanında dinlenir
     this.yengec = { x: 178, hal: new Davranis([
       { ad: 'sag', bitti: () => this.yengec.x >= 268 },
       { ad: 'on', sure: 3.2 },
@@ -324,7 +324,10 @@ export class MenuScene {
     // yengeç
     const y = this.yengec, yh = y.hal.adim.ad;
     if (yh === 'sag' || yh === 'sol') liste.push([350, `y_${yh}${Math.floor(t * 9) % 4}`, y.x, 0]);
-    else if (yh === 'on') liste.push([350, `y_on${[0, 1, 2, 1][Math.floor(y.hal.t * 7) % 4]}`, y.x, 0]);
+    else if (yh === 'on') { // Popeye'a dönüp kıskacını uzatır ve şaklatır
+      const ht = y.hal.t, son = y.hal.adim.sure - 0.35;
+      liste.push([350, ht < 0.35 || ht > son ? 'y_kis0' : `y_kis${1 + (Math.floor((ht - 0.35) * 6) % 2)}`, y.x, 0]);
+    }
     else liste.push([350, t % 2.4 < 0.15 ? 'y_kirp' : 'y_on0', y.x, 0]);
     // bomba
     liste.push([350.5, `b${Math.floor(t * 6) % 4}`, BOMBA[0], 0]);

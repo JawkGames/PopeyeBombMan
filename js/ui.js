@@ -762,8 +762,6 @@ export class UIController {
     document.getElementById('btn-level-select').addEventListener('click', () => { clickSfx(); this.openLevelSelect(); });
     document.getElementById('btn-how-to-play').addEventListener('click', () => { clickSfx(); this.openHowToPlay(); });
     document.getElementById('btn-settings').addEventListener('click', () => { clickSfx(); this.openSettings('menu'); });
-    document.getElementById('btn-high-scores').addEventListener('click', () => { clickSfx(); this.openHighScores(); });
-    document.getElementById('btn-credits').addEventListener('click', () => { clickSfx(); this.openCredits(); });
     document.getElementById('btn-fullscreen').addEventListener('click', () => { clickSfx(); this.toggleFullscreen(); });
 
     document.getElementById('btn-lang-quick').addEventListener('click', () => { clickSfx(); this.openLanguagePicker(); });
