@@ -5,6 +5,7 @@ const STRINGS = {
     gameTitle: 'POPEYE BOMBMAN',
     developerCredit: 'Developed by Jawk Games',
     loading: 'Loading...',
+    netError: 'No connection. Tap to try again.',
     readyToSail: 'All Hands Ready!',
     // Main Menu
     newGame: 'New Game',
@@ -114,7 +115,7 @@ const STRINGS = {
     ],
     htpControlsTitle: 'Controls',
     htpDesktop: 'Desktop: Arrow Keys / WASD to Move • Space to Bomb • X / E to Remote Detonate • Esc to Pause • F Fullscreen • M Mute',
-    htpMobile: 'Mobile / Tablet: Use the transparent glass-dome D-Pad to steer continuously while tapping Bomb or Detonate simultaneously (full multi-touch supported).',
+    htpMobile: 'Mobile / Tablet: Touch anywhere on the left half of the screen — a joystick appears under your finger; drag to walk. Tap Bomb or Detonate on the right at the same time.',
     htpPowerupsTitle: 'Nautical Power-Ups',
     htpEnemiesTitle: 'Enemy Roster',
     // Powerup Names & Descriptions
@@ -192,6 +193,7 @@ const STRINGS = {
     gameTitle: 'POPEYE BOMBMAN',
     developerCredit: 'Jawk Games tarafından geliştirildi',
     loading: 'Yükleniyor...',
+    netError: 'Bağlantı yok. Tekrar denemek için dokun.',
     readyToSail: 'Yelkenler Fora!',
     // Main Menu
     newGame: 'Yeni Oyun',
@@ -301,7 +303,7 @@ const STRINGS = {
     ],
     htpControlsTitle: 'Kontroller',
     htpDesktop: 'Masaüstü: Ok Tuşları / WASD Hareket • Boşluk Bomba • X / E Uzaktan Patlat • Esc Duraklat • F Tam Ekran • M Sessiz',
-    htpMobile: 'Mobil / Tablet: Şeffaf cam kubbe yön tuşlarıyla kesintisiz hareket ederken aynı anda Bomba veya Patlat tuşuna basabilirsiniz (çoklu dokunmatik destekli).',
+    htpMobile: 'Mobil / Tablet: Ekranın sol yarısında istediğin yere dokun, parmağının altında joystick çıkar; çektiğin yöne yürürsün. Aynı anda sağdan Bomba veya Patlat tuşuna basabilirsin.',
     htpPowerupsTitle: 'Denizci Güçlendirmeleri',
     htpEnemiesTitle: 'Düşman Kadrosu',
     powerups: {

@@ -9,6 +9,7 @@ export class InputManager {
     this.dirStack = [];        // Maintains most-recent directional priority for crisp 4-way feel
     this.touchPointers = new Map(); // pointerId -> action name
     this.touchDirCounts = { up: 0, down: 0, left: 0, right: 0 };
+    this.joyDir = null; // kayan joystick yönü
 
     // Input buffers (seconds remaining)
     this.bombBuffer = 0;
@@ -161,7 +162,79 @@ export class InputManager {
     if (this.remoteBuffer > 0) this.remoteBuffer = Math.max(0, this.remoteBuffer - dt);
   }
 
+  /**
+   * Kayan joystick (PUBG tarzı): bölgede nereye basılırsa taban orada belirir,
+   * parmak çekildiği yöne (baskın eksen) yürünür. Taban parmak çok uzaklaşırsa onu takip eder.
+   */
+  bindJoystick(zone) {
+    if (!zone) return;
+    const base = zone.querySelector('.joy-base');
+    const knob = zone.querySelector('.joy-knob');
+    let pid = null;
+    let ox = 0;
+    let oy = 0;
+    const radius = () => base.offsetWidth * 0.42;
+    const dead = () => base.offsetWidth * 0.12;
+
+    const place = (x, y) => {
+      const r = zone.getBoundingClientRect();
+      base.style.left = `${x - r.left}px`;
+      base.style.top = `${y - r.top}px`;
+    };
+    const reset = () => {
+      pid = null;
+      this.joyDir = null;
+      zone.classList.remove('active');
+      knob.style.transform = 'translate(-50%, -50%)';
+      base.style.left = '';
+      base.style.top = '';
+    };
+
+    zone.addEventListener('pointerdown', (e) => {
+      if (pid !== null) return;
+      e.preventDefault();
+      if (this.callbacks.onUserGesture) this.callbacks.onUserGesture();
+      pid = e.pointerId;
+      try { zone.setPointerCapture(pid); } catch (_) {}
+      ox = e.clientX;
+      oy = e.clientY;
+      place(ox, oy);
+      zone.classList.add('active');
+    }, { passive: false });
+
+    zone.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== pid) return;
+      e.preventDefault();
+      let dx = e.clientX - ox;
+      let dy = e.clientY - oy;
+      const R = radius();
+      const dist = Math.hypot(dx, dy);
+      if (dist > R) {
+        // taban parmağı takip etsin
+        ox += (dx / dist) * (dist - R);
+        oy += (dy / dist) * (dist - R);
+        place(ox, oy);
+        dx = e.clientX - ox;
+        dy = e.clientY - oy;
+      }
+      knob.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+      const prev = this.joyDir;
+      if (Math.hypot(dx, dy) < dead()) this.joyDir = null;
+      else if (Math.abs(dx) > Math.abs(dy)) this.joyDir = dx > 0 ? 'right' : 'left';
+      else this.joyDir = dy > 0 ? 'down' : 'up';
+      if (this.joyDir && this.joyDir !== prev) this.vibrate(6);
+    }, { passive: false });
+
+    const end = (e) => { if (e.pointerId === pid) reset(); };
+    zone.addEventListener('pointerup', end);
+    zone.addEventListener('pointercancel', end);
+    zone.addEventListener('lostpointercapture', end);
+    zone.addEventListener('contextmenu', (e) => e.preventDefault());
+    this._joyReset = reset;
+  }
+
   getDirection() {
+    if (this.joyDir) return this.joyDir;
     if (this.dirStack.length === 0) return null;
     return this.dirStack[this.dirStack.length - 1];
   }
@@ -190,5 +263,6 @@ export class InputManager {
     this.touchDirCounts = { up: 0, down: 0, left: 0, right: 0 };
     this.bombBuffer = 0;
     this.remoteBuffer = 0;
+    if (this._joyReset) this._joyReset();
   }
 }

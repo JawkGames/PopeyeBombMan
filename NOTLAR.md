@@ -17,3 +17,8 @@
 - Oyun alanı tam ekran: yükseklik hep 13 kare, genişlik ekran oranına göre (game.js `_syncView`); arka plan süsü yok.
   Yatayda dokunmatik tuşlar oyunun üstünde; kamera kenarlarda tuş payı kadar taşar (camera.js pad).
 - Bölüm sonu / oyun bitti / kampanya sahneleri: `python3 tools/sahne_ciz.py` (ikon rozetini kullanır: tools/kaynak/popeye_rozet.png).
+- Yükleme (mobil optimizasyon): açılışta sadece çekirdek sprite'lar + `levels/index.json` iner; bölüm verisi `levels/stages/L<id>.json` / `B<dünya>.json`,
+  zemin seti ve düşman görselleri bölüme girerken iner, sonraki bölüm oynarken önceden iner (js/assets.js). İnemeyen dosya 4 kez yeniden denenir.
+  Ses/müzik arka planda iner (açılışı bekletmez). `levels/campaign.json` sadece kaynak: değişirse `python3 tools/bolumleri_bol.py` çalıştır.
+  Sprite/zemin/arayüz görselleri kayıpsız webp.
+- Kontrol: kayan joystick (ekranın sol yarısında nereye basılırsa orada çıkar, baskın eksene göre yürür; sol el ayarında sağ yarı). D-pad kaldırıldı.

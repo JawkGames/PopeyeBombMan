@@ -44,6 +44,7 @@ async function bootstrap() {
 
   // Bind touch controls & global first-gesture audio unlock
   input.bindTouchControls(document.getElementById('touch-controls'));
+  input.bindJoystick(document.getElementById('joy-zone'));
   const unlockOnce = () => {
     audio.unlock();
     window.removeEventListener('pointerdown', unlockOnce);
@@ -54,10 +55,8 @@ async function bootstrap() {
 
   // Preload all visual assets, campaign JSON, 18 WAV SFX, and 15 chiptune music scores
   try {
-    const [, ] = await Promise.all([
-      assets.loadAll((ratio) => ui.setLoadingProgress(ratio * 0.95)),
-      audio.preload(),
-    ]);
+    audio.preload(); // sesler/müzik arka planda iner, açılışı bekletmez
+    await assets.loadAll((ratio) => ui.setLoadingProgress(ratio * 0.95));
     ui.setLoadingProgress(1);
     await new Promise((r) => setTimeout(r, 220)); // kapak tamamen renklensin, sonra direkt ana menü
     ui.attachGame(game);

@@ -239,3 +239,59 @@
   .touch-dpad { margin-bottom: 10px; }
   .touch-actions { flex-direction: column; gap: 8px; margin-bottom: 6px; }
 }
+
+/* ==================== KAYAN JOYSTICK ==================== */
+.touch-controls { justify-content: flex-end; }
+.touch-controls.left-handed { justify-content: flex-start; flex-direction: row; }
+.joy-zone {
+  --touch-scale: 1;
+  --touch-opacity: 0.82;
+  position: fixed;
+  left: 0;
+  top: 52px;
+  bottom: 0;
+  width: 50%;
+  z-index: 15;
+  touch-action: none;
+  display: none;
+}
+.joy-zone.left-handed { left: auto; right: 0; }
+body.playing .joy-zone { display: block; }
+.joy-base {
+  position: absolute;
+  left: calc(26px + 70px * var(--touch-scale));
+  bottom: calc(18px + 70px * var(--touch-scale));
+  top: auto;
+  width: calc(140px * var(--touch-scale));
+  height: calc(140px * var(--touch-scale));
+  transform: translate(-50%, 50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, rgba(120,190,255,0.16) 62%, rgba(255,255,255,0.28) 100%);
+  border: 3px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35), inset 0 0 18px rgba(255, 255, 255, 0.12);
+  opacity: calc(var(--touch-opacity) * 0.55);
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+.joy-zone.left-handed .joy-base { left: auto; right: calc(26px + 70px * var(--touch-scale)); transform: translate(50%, 50%); }
+/* Basılınca taban parmağın olduğu yere gelir */
+.joy-zone.active .joy-base {
+  bottom: auto;
+  right: auto;
+  transform: translate(-50%, -50%);
+  opacity: var(--touch-opacity);
+}
+.joy-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44%;
+  height: 44%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #DDEBFF 35%, #6FA8E8 100%);
+  border: 3px solid #16243D;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+}
+.joy-zone.active .joy-knob { transition: none; }
+@media (orientation: landscape) and (max-height: 540px) { .joy-zone { top: 44px; } }

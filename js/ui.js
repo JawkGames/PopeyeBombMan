@@ -64,6 +64,32 @@ export class UIController {
     if (hBtn) hBtn.style.backgroundImage = `url('${boostImg}')`;
   }
 
+  /** Bölüm indirilirken küçük "yükleniyor" göstergesi (sadece yavaş bağlantıda görünür) */
+  setStageLoading(on) {
+    let el = document.getElementById('stage-loading');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'stage-loading';
+      el.innerHTML = '<div class="sl-box"><span class="sl-spin"></span><span class="sl-text"></span></div>';
+      document.body.appendChild(el);
+    }
+    el.querySelector('.sl-text').textContent = this.i18n.t('loading');
+    el.classList.remove('error');
+    el.classList.toggle('active', Boolean(on));
+  }
+
+  /** Bölüm inemediyse: tekrar dene */
+  showStageLoadError(retry) {
+    this.setStageLoading(true);
+    const el = document.getElementById('stage-loading');
+    el.classList.add('error');
+    el.querySelector('.sl-text').textContent = this.i18n.t('netError');
+    el.onclick = () => {
+      el.onclick = null;
+      retry();
+    };
+  }
+
   /** Klasik yükleme: kapak soldan sağa renklenir */
   setLoadingProgress(ratio) {
     const p = Math.max(0, Math.min(100, ratio * 100));
@@ -91,6 +117,8 @@ export class UIController {
 
   onStateChange(state, game) {
     this._hideAllOverlays();
+    // Joystick sadece oynanırken aktif (menü/overlay tıklamalarını engellemesin)
+    document.body.classList.toggle('playing', state === GAME_STATES.PLAYING || state === GAME_STATES.BONUS_PLAYING);
 
     if (state === GAME_STATES.LOADING) {
       this._showScreen('loading');
@@ -542,6 +570,12 @@ export class UIController {
     wrap.style.setProperty('--touch-scale', String(s.touchSize));
     wrap.style.setProperty('--touch-opacity', String(s.touchOpacity));
     wrap.classList.toggle('left-handed', Boolean(s.leftHanded));
+    const joy = document.getElementById('joy-zone');
+    if (joy) {
+      joy.classList.toggle('left-handed', Boolean(s.leftHanded));
+      joy.style.setProperty('--touch-scale', String(s.touchSize));
+      joy.style.setProperty('--touch-opacity', String(s.touchOpacity));
+    }
   }
 
   // ==================== HIGH SCORES, HOW TO PLAY & CREDITS ====================
@@ -609,7 +643,7 @@ export class UIController {
         const card = document.createElement('div');
         card.className = 'htp-card';
         card.innerHTML = `
-          <div class="htp-sprite enemy" style="background-image:url('./assets/enemies/${spec.id}_sheet.png');"></div>
+          <div class="htp-sprite enemy" style="background-image:url('./assets/enemies/${spec.id}_sheet.webp');"></div>
           <div>
             <strong>${info.name} <span class="htp-pts">${spec.score} pts</span></strong>
             <p>${info.desc}</p>

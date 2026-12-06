@@ -23,7 +23,8 @@ if (adim === "www") {
   fs.mkdirSync(dist, { recursive: true });
   // Sadece oyunun çalışması için gerekenler (ekran görüntüleri, araçlar, testler pakete girmez)
   for (const p of ["index.html", "css", "js", "assets", "levels"]) {
-    fs.cpSync(path.join(kok, p), path.join(dist, p), { recursive: true });
+    // levels/campaign.json sadece kaynak dosya (oyun index.json + stages/ kullanır)
+    fs.cpSync(path.join(kok, p), path.join(dist, p), { recursive: true, filter: (src) => !src.endsWith("campaign.json") });
   }
   const lib = path.join(dist, "lib");
   fs.mkdirSync(lib, { recursive: true });

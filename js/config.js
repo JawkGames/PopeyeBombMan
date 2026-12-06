@@ -1,7 +1,7 @@
 // Core gameplay constants, enemy archetypes, power-ups, and default settings for Popeye BombMan.
 
 // Oyun sürümü (her değişiklikte artırılır; Android sürüm adı da buradan okunur)
-export const META = { surum: '1.2.0' };
+export const META = { surum: '1.3.0' };
 
 export const TILE_SIZE = 48;
 export const VIEW_COLS = 15;

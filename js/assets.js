@@ -1,96 +1,157 @@
-// Complete asset manifest & preloader — ensures every generated sprite, tile, background, logo, and UI graphic is loaded via relative paths.
+// Varlık yükleyici — mobil için optimize:
+// - Açılışta sadece oyunun her yerde kullandığı çekirdek görseller + küçük bölüm listesi (index.json) iner.
+// - Bölüm verisi, o dünyanın zemin seti ve bölümdeki düşmanların görselleri bölüme girerken iner;
+//   bir sonraki bölüm, oynanan bölüm sırasında arka planda önceden indirilir.
+// - İnemeyen dosya birkaç kez otomatik yeniden denenir (geçici ağ hatasında oyun takılmaz).
+
+import { ENEMY_SPECS } from './config.js';
+
+const RETRIES = 4;
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** Yeniden denemeli fetch (JSON) */
+export async function fetchJson(url) {
+  let lastErr;
+  for (let i = 0; i < RETRIES; i++) {
+    try {
+      const res = await fetch(url);
+      if (res.ok) return await res.json();
+      lastErr = new Error(`${url} (${res.status})`);
+    } catch (e) {
+      lastErr = e;
+    }
+    await wait(400 * (i + 1));
+  }
+  throw lastErr;
+}
+
+/** Yeniden denemeli fetch (ham veri) */
+export async function fetchBuffer(url) {
+  let lastErr;
+  for (let i = 0; i < RETRIES; i++) {
+    try {
+      const res = await fetch(url);
+      if (res.ok) return await res.arrayBuffer();
+      lastErr = new Error(`${url} (${res.status})`);
+    } catch (e) {
+      lastErr = e;
+    }
+    await wait(400 * (i + 1));
+  }
+  throw lastErr;
+}
+
+function loadImageOnce(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error(`Görsel yüklenemedi: ${src}`));
+    img.src = src;
+  });
+}
+
+async function loadImage(src) {
+  let lastErr;
+  for (let i = 0; i < RETRIES; i++) {
+    try {
+      // Yeniden denemede tarayıcı önbelleğindeki hatalı yanıtı atla
+      return await loadImageOnce(i === 0 ? src : `${src}${src.includes('?') ? '&' : '?'}r=${i}`);
+    } catch (e) {
+      lastErr = e;
+      await wait(400 * (i + 1));
+    }
+  }
+  throw lastErr;
+}
+
+// Oyunun canvas'ta çizdiği çekirdek görseller (menü/arayüz görselleri HTML/CSS ile kendi yüklenir)
+const CORE_IMAGES = {
+  popeye: './assets/characters/popeye_sheet.webp',
+  bombs: './assets/bombs/bomb_sheet.webp',
+  explosions: './assets/explosions/explosion_sheet.webp',
+  particles: './assets/explosions/particles_sheet.webp',
+  powerups: './assets/powerups/powerups_sheet.webp',
+};
+const CORE_JSON = {
+  campaign: './levels/index.json',
+  popeyeAtlas: './assets/characters/popeye_sheet.json',
+};
+
+const tilesetPath = (key) => `./assets/tiles/${key}.webp`;
+const enemyPath = (id) => `./assets/enemies/${id}_sheet.webp`;
 
 export class AssetLoader {
   constructor() {
     this.images = {};
     this.json = {};
+    this._imgJobs = new Map();   // key -> Promise
+    this._stageJobs = new Map(); // 'L5' / 'B2' -> Promise<data>
   }
 
+  /** Açılış: sadece çekirdek. */
   async loadAll(onProgress) {
-    const imageManifest = {
-      // Character
-      popeye: './assets/characters/popeye_sheet.png',
-      popeye_expressions: './assets/characters/popeye_expressions.png',
-      // 8 Distinct Enemies
-      enemy_jelly_jumper: './assets/enemies/jelly_jumper_sheet.png',
-      enemy_crabby: './assets/enemies/crabby_sheet.png',
-      enemy_barrel_bandit: './assets/enemies/barrel_bandit_sheet.png',
-      enemy_sea_ghost: './assets/enemies/sea_ghost_sheet.png',
-      enemy_pirate_rat: './assets/enemies/pirate_rat_sheet.png',
-      enemy_octo_sneaker: './assets/enemies/octo_sneaker_sheet.png',
-      enemy_iron_crab: './assets/enemies/iron_crab_sheet.png',
-      enemy_phantom_captain: './assets/enemies/phantom_captain_sheet.png',
-      // Bombs, Explosions, Particles, Powerups
-      bombs: './assets/bombs/bomb_sheet.png',
-      explosions: './assets/explosions/explosion_sheet.png',
-      particles: './assets/explosions/particles_sheet.png',
-      powerups: './assets/powerups/powerups_sheet.png',
-      // World Tilesets (10 Worlds + Bonus)
-      tile_world_1: './assets/tiles/world_1.png',
-      tile_world_2: './assets/tiles/world_2.png',
-      tile_world_3: './assets/tiles/world_3.png',
-      tile_world_4: './assets/tiles/world_4.png',
-      tile_world_5: './assets/tiles/world_5.png',
-      tile_world_6: './assets/tiles/world_6.png',
-      tile_world_7: './assets/tiles/world_7.png',
-      tile_world_8: './assets/tiles/world_8.png',
-      tile_world_9: './assets/tiles/world_9.png',
-      tile_world_10: './assets/tiles/world_10.png',
-      tile_bonus_world: './assets/tiles/bonus_world.png',
-      // Backgrounds & Screen Illustrations
-      menu_bg: './assets/backgrounds/menu_bg.webp',
-      victory_illustration: './assets/backgrounds/victory_illustration.webp',
-      gameover_illustration: './assets/backgrounds/gameover_illustration.webp',
-      campaign_complete: './assets/backgrounds/campaign_complete.webp',
-      // Logos, Icons & UI
-      logo: './assets/logos/popeye_bombman_logo.png',
-      app_icon: './assets/icons/app_icon.png',
-      hud_icons: './assets/ui/hud_icons.png',
-      wood_panel: './assets/ui/wood_panel.png',
-      touch_up: './assets/ui/touch_up.png',
-      touch_down: './assets/ui/touch_down.png',
-      touch_left: './assets/ui/touch_left.png',
-      touch_right: './assets/ui/touch_right.png',
-      touch_bomb: './assets/ui/touch_bomb.png',
-      touch_remote: './assets/ui/touch_remote.png',
-      touch_pause: './assets/ui/touch_pause.png',
-    };
+    const jobs = [
+      ...Object.entries(CORE_IMAGES).map(([k, src]) => () => this._image(k, src)),
+      ...Object.entries(CORE_JSON).map(([k, src]) => () => fetchJson(src).then((d) => { this.json[k] = d; })),
+    ];
+    let done = 0;
+    await Promise.all(jobs.map((job) => job().then(() => {
+      done++;
+      if (onProgress) onProgress(done / jobs.length);
+    })));
+  }
 
-    const jsonManifest = {
-      campaign: './levels/campaign.json',
-      popeyeAtlas: './assets/characters/popeye_sheet.json',
-    };
+  _image(key, src) {
+    if (this.images[key]) return Promise.resolve(this.images[key]);
+    if (!this._imgJobs.has(key)) {
+      const job = loadImage(src).then((img) => {
+        this.images[key] = img;
+        return img;
+      });
+      job.catch(() => this._imgJobs.delete(key)); // başarısızsa sonra tekrar denenebilsin
+      this._imgJobs.set(key, job);
+    }
+    return this._imgJobs.get(key);
+  }
 
-    const total = Object.keys(imageManifest).length + Object.keys(jsonManifest).length;
-    let loaded = 0;
+  /** Bölüm verisi: kind 'L' (kampanya, id) veya 'B' (bonus, dünya no) */
+  stageData(kind, id) {
+    const key = `${kind}${id}`;
+    if (!this._stageJobs.has(key)) {
+      const job = fetchJson(`./levels/stages/${key}.json`);
+      job.catch(() => this._stageJobs.delete(key));
+      this._stageJobs.set(key, job);
+    }
+    return this._stageJobs.get(key);
+  }
 
-    const tick = () => {
-      loaded++;
-      if (onProgress) onProgress(loaded / total, loaded, total);
-    };
+  /** Bir bölümün ihtiyaç duyduğu görsel anahtarları (zemin seti + olası tüm düşmanlar) */
+  stageImageList(data, extraEnemyTypes = []) {
+    const list = [];
+    const tiles = data.tileset || `world_${data.world}`;
+    list.push([`tile_${tiles}`, tilesetPath(tiles)]);
+    const types = new Set(extraEnemyTypes);
+    (data.enemies || []).forEach((e) => types.add(e.type));
+    (data.enemyTypes || []).forEach((t) => types.add(t));
+    for (const t of types) {
+      const spec = ENEMY_SPECS[t];
+      if (spec) list.push([spec.sheet, enemyPath(t)]);
+    }
+    return list;
+  }
 
-    const imgPromises = Object.entries(imageManifest).map(([key, src]) =>
-      new Promise((resolve, reject) => {
-        const img = new Image();
-        img.onload = () => {
-          this.images[key] = img;
-          tick();
-          resolve();
-        };
-        img.onerror = () => reject(new Error(`Failed to load image asset: ${src}`));
-        img.src = src;
-      })
-    );
+  /** Bölümü oynanır hale getirir: veri + görseller */
+  async prepareStage(kind, id, extraEnemyTypesFor) {
+    const data = await this.stageData(kind, id);
+    const extra = extraEnemyTypesFor ? extraEnemyTypesFor(data) : [];
+    await Promise.all(this.stageImageList(data, extra).map(([k, src]) => this._image(k, src)));
+    return data;
+  }
 
-    const jsonPromises = Object.entries(jsonManifest).map(async ([key, src]) => {
-      const resp = await fetch(src);
-      if (!resp.ok) throw new Error(`Failed to fetch JSON asset: ${src} (${resp.status})`);
-      this.json[key] = await resp.json();
-      tick();
-    });
-
-    await Promise.all([...imgPromises, ...jsonPromises]);
-    return { images: this.images, json: this.json };
+  /** Arka planda önceden indir (hata sessiz geçer, bölüme girerken tekrar denenir) */
+  prefetchStage(kind, id, extraEnemyTypesFor) {
+    this.prepareStage(kind, id, extraEnemyTypesFor).catch(() => {});
   }
 
   getImage(key) {

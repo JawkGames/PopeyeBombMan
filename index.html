@@ -39,7 +39,7 @@
       <main class="menu-center">
         <h1 class="sr-only">Popeye BombMan</h1>
         <div class="menu-hero-wrap">
-          <img src="./assets/logos/popeye_bombman_logo.png" alt="Popeye BombMan — Developed by Jawk Games" class="menu-logo">
+          <img src="./assets/logos/popeye_bombman_logo.webp" alt="Popeye BombMan — Developed by Jawk Games" class="menu-logo">
         </div>
 
         <nav class="menu-panel wood-panel" aria-label="Main Menu">
@@ -242,7 +242,7 @@
         </header>
 
         <div class="credits-content">
-          <img src="./assets/logos/popeye_bombman_logo.png" alt="Popeye BombMan Logo" class="credits-logo">
+          <img src="./assets/logos/popeye_bombman_logo.webp" alt="Popeye BombMan Logo" class="credits-logo">
           <div id="credits-paragraphs" class="credits-paragraphs"></div>
         </div>
       </div>
@@ -309,7 +309,7 @@
           <!-- Level Complete Overlay -->
           <div id="overlay-clear" class="game-overlay">
             <div class="modal-box wide wood-panel">
-              <img src="./assets/backgrounds/victory_illustration.webp" alt="Popeye Victory" class="modal-art">
+              <img src="./assets/backgrounds/victory_illustration.webp" alt="Popeye Victory" class="modal-art" loading="lazy">
               <h2 data-i18n="stageComplete">STAGE COMPLETE!</h2>
               <p id="clear-stage-label" class="modal-sub">World 1 — Stage 1</p>
               <div id="clear-stars" class="stars-row"></div>
@@ -330,7 +330,7 @@
           <!-- Bonus Complete Overlay -->
           <div id="overlay-bonus-complete" class="game-overlay">
             <div class="modal-box wide wood-panel">
-              <img src="./assets/backgrounds/victory_illustration.webp" alt="Bonus Complete" class="modal-art">
+              <img src="./assets/backgrounds/victory_illustration.webp" alt="Bonus Complete" class="modal-art" loading="lazy">
               <h2 data-i18n="bonusComplete">BONUS COMPLETE!</h2>
               <div class="summary-grid">
                 <div><span data-i18n="scoreEarned">Bonus Score</span><strong id="bonus-score">+0</strong></div>
@@ -346,7 +346,7 @@
           <!-- Game Over Overlay -->
           <div id="overlay-gameover" class="game-overlay">
             <div class="modal-box wide wood-panel">
-              <img src="./assets/backgrounds/gameover_illustration.webp" alt="Game Over" class="modal-art">
+              <img src="./assets/backgrounds/gameover_illustration.webp" alt="Game Over" class="modal-art" loading="lazy">
               <h2 class="text-danger" data-i18n="gameOver">GAME OVER</h2>
               <div class="summary-grid">
                 <div><span data-i18n="finalScore">Final Score</span><strong id="go-final-score">0</strong></div>
@@ -365,7 +365,7 @@
           <!-- Final Campaign Victory Overlay (Level 50!) -->
           <div id="overlay-victory" class="game-overlay">
             <div class="modal-box wide wood-panel victory-box">
-              <img src="./assets/backgrounds/campaign_complete.webp" alt="Campaign Complete Celebration" class="modal-art tall">
+              <img src="./assets/backgrounds/campaign_complete.webp" alt="Campaign Complete Celebration" class="modal-art tall" loading="lazy">
               <h2 class="text-gold" data-i18n="campaignVictory">CAMPAIGN COMPLETE!</h2>
               <p class="modal-sub" data-i18n="victorySubtitle">You conquered all 50 stages across the Seven Seas!</p>
               <div class="summary-grid">
@@ -399,35 +399,25 @@
       </div>
     </div>
 
+      <!-- Kayan joystick: ekranın sol yarısında nereye basılırsa orada çıkar -->
+      <div id="joy-zone" class="joy-zone" aria-label="Joystick">
+        <div class="joy-base"><div class="joy-knob"></div></div>
+      </div>
+
       <!-- Mobile Glass-Dome Multi-Touch Controls (Non-obstructing dock below/beside arena!) -->
       <div id="touch-controls" class="touch-controls" aria-label="Touch Controls">
-        <div class="touch-dpad">
-          <button class="touch-btn up" data-touch-action="up" aria-label="Move Up">
-            <img src="./assets/ui/touch_up.png" alt="Up" draggable="false">
-          </button>
-          <button class="touch-btn left" data-touch-action="left" aria-label="Move Left">
-            <img src="./assets/ui/touch_left.png" alt="Left" draggable="false">
-          </button>
-          <button class="touch-btn right" data-touch-action="right" aria-label="Move Right">
-            <img src="./assets/ui/touch_right.png" alt="Right" draggable="false">
-          </button>
-          <button class="touch-btn down" data-touch-action="down" aria-label="Move Down">
-            <img src="./assets/ui/touch_down.png" alt="Down" draggable="false">
-          </button>
-        </div>
-
         <div class="touch-actions">
           <button class="touch-btn sm" data-touch-action="pause" aria-label="Pause">
-            <img src="./assets/ui/touch_pause.png" alt="Pause" draggable="false">
+            <img src="./assets/ui/touch_pause.webp" alt="Pause" draggable="false">
           </button>
           <button id="touch-btn-boost" class="touch-btn sm boost" data-touch-action="boost" aria-label="Boosts">
             <img id="touch-boost-img" alt="Boost" draggable="false">
           </button>
           <button id="touch-btn-remote" class="touch-btn md" data-touch-action="remote" aria-label="Remote Detonate">
-            <img src="./assets/ui/touch_remote.png" alt="Remote" draggable="false">
+            <img src="./assets/ui/touch_remote.webp" alt="Remote" draggable="false">
           </button>
           <button class="touch-btn lg" data-touch-action="bomb" aria-label="Place Bomb">
-            <img src="./assets/ui/touch_bomb.png" alt="Bomb" draggable="false">
+            <img src="./assets/ui/touch_bomb.webp" alt="Bomb" draggable="false">
           </button>
         </div>
       </div>

@@ -16,6 +16,8 @@ const MUSIC_FILES = [
   'bonus', 'victory', 'gameover', 'ending',
 ];
 
+import { fetchJson, fetchBuffer } from './assets.js';
+
 function midiToFreq(midi) {
   return 440 * Math.pow(2, (midi - 69) / 12);
 }
@@ -45,23 +47,27 @@ export class AudioManager {
   }
 
   async preload() {
-    const sfxJobs = SOUND_FILES.map(async (name) => {
+    // Arka planda iner (açılışı bekletmez); önce menü müziği, sonra sesler, sonra diğer müzikler
+    const loadMusic = async (name) => {
       try {
-        const res = await fetch(`./assets/sounds/${name}.wav`);
-        if (res.ok) this.rawSounds.set(name, await res.arrayBuffer());
+        this.musicScores.set(name, await fetchJson(`./assets/music/${name}.json`));
+        // Bu parça çalınmak istenmiş ama henüz inmemişse şimdi başlat
+        if (this.currentTrackKey === name && !this._schedulerTimer) this.playMusic(name, true);
       } catch (e) {
-        console.warn(`[Audio] Could not preload SFX ${name}:`, e);
+        console.warn(`[Audio] Müzik inemedi ${name}:`, e);
       }
-    });
-    const musicJobs = MUSIC_FILES.map(async (name) => {
+    };
+    await loadMusic('main_menu');
+    await Promise.all(SOUND_FILES.map(async (name) => {
       try {
-        const res = await fetch(`./assets/music/${name}.json`);
-        if (res.ok) this.musicScores.set(name, await res.json());
+        const ab = await fetchBuffer(`./assets/sounds/${name}.wav`);
+        this.rawSounds.set(name, ab);
+        if (this.ctx) this._decodeAllSounds(); // ses motoru açıksa hemen çöz
       } catch (e) {
-        console.warn(`[Audio] Could not preload music ${name}:`, e);
+        console.warn(`[Audio] Ses inemedi ${name}:`, e);
       }
-    });
-    await Promise.all([...sfxJobs, ...musicJobs]);
+    }));
+    await Promise.all(MUSIC_FILES.filter((n) => n !== 'main_menu').map(loadMusic));
   }
 
   ensureContext() {
@@ -189,7 +195,12 @@ export class AudioManager {
       this.currentTrackKey = trackKey;
       return;
     }
-    if (!this.musicScores.has(trackKey)) return;
+    if (!this.musicScores.has(trackKey)) {
+      // Henüz inmedi: eskisini durdur, inince preload başlatacak
+      this.stopMusic();
+      this.currentTrackKey = trackKey;
+      return;
+    }
 
     this.stopMusic();
     this.currentTrackKey = trackKey;

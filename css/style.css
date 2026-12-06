@@ -536,7 +536,7 @@ button.disabled {
   display: inline-block;
   width: 34px;
   height: 34px;
-  background-image: url('../assets/ui/hud_icons.png');
+  background-image: url('../assets/ui/hud_icons.webp');
   background-size: 544px 34px;
   background-repeat: no-repeat;
 }
@@ -554,7 +554,7 @@ button.disabled {
   display: inline-block;
   width: 22px;
   height: 22px;
-  background: url('../assets/ui/hud_icons.png') -198px 0 / 352px 22px no-repeat;
+  background: url('../assets/ui/hud_icons.webp') -198px 0 / 352px 22px no-repeat;
 }
 
 /* ==================== HOW TO PLAY ==================== */
@@ -636,7 +636,7 @@ button.disabled {
 }
 
 .htp-sprite.pu {
-  background-image: url('../assets/powerups/powerups_sheet.png');
+  background-image: url('../assets/powerups/powerups_sheet.webp');
   background-size: 480px 192px;
 }
 
@@ -827,7 +827,7 @@ button.disabled {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: url('../assets/characters/popeye_expressions.png') 0 0 / 240px 40px no-repeat;
+  background: url('../assets/characters/popeye_expressions.webp') 0 0 / 240px 40px no-repeat;
   flex-shrink: 0;
 }
 
@@ -870,7 +870,7 @@ button.disabled {
   display: inline-block;
   width: 24px;
   height: 24px;
-  background: url('../assets/powerups/powerups_sheet.png') 0 0 / 240px 96px no-repeat;
+  background: url('../assets/powerups/powerups_sheet.webp') 0 0 / 240px 96px no-repeat;
 }
 
 .hud-stats {
@@ -921,7 +921,7 @@ button.disabled {
   width: 24px;
   height: 24px;
   flex-shrink: 0;
-  background-image: url('../assets/ui/hud_icons.png');
+  background-image: url('../assets/ui/hud_icons.webp');
   background-size: 384px 24px;
   background-repeat: no-repeat;
 }
@@ -946,7 +946,7 @@ button.disabled {
   border-radius: 10px;
   border: 3px solid var(--ink);
   background-color: var(--navy-mid);
-  background-image: url('../assets/ui/hud_icons.png');
+  background-image: url('../assets/ui/hud_icons.webp');
   background-size: 448px 28px;
   background-repeat: no-repeat;
   box-shadow: 0 3px 0 var(--ink);
@@ -1430,3 +1430,38 @@ body.native-app #hud-btn-fullscreen { display: none !important; }
   .boost-ico { width: 44px; height: 44px; }
   .boost-info p { font-size: 0.72rem; }
 }
+
+/* Bölüm indirme göstergesi */
+#stage-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 18, 34, 0.45);
+}
+#stage-loading.active { display: flex; }
+#stage-loading .sl-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border-radius: 14px;
+  border: 3px solid var(--ink);
+  background: rgba(16, 30, 54, 0.95);
+  color: #FFF4D0;
+  font-weight: 800;
+  box-shadow: 0 0 0 2px var(--brass);
+}
+#stage-loading.error { cursor: pointer; }
+#stage-loading.error .sl-spin { display: none; }
+.sl-spin {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #FFD84D;
+  animation: slSpin 0.8s linear infinite;
+}
+@keyframes slSpin { to { transform: rotate(360deg); } }

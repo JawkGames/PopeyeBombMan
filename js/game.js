@@ -69,6 +69,9 @@ export class Game {
     this.campaign = campaignData;
     this.setState(GAME_STATES.MENU);
     this.startLoop();
+    // Menüdeyken oyuncunun gireceği bölümü önceden indir
+    const cp = this.save.data.checkpoint;
+    this.assets.prefetchStage('L', cp ? cp.level : 1, (d) => this._extraEnemyTypes(d.world));
   }
 
   startLoop() {
@@ -137,8 +140,46 @@ export class Game {
     this.startCampaignLevel(levelId, false);
   }
 
-  startCampaignLevel(levelId, resetLifeUpgrades = false) {
-    const lvData = this.campaign.levels.find((l) => l.id === levelId) || this.campaign.levels[0];
+  /** Bölüm/bonusun verisini ve görsellerini hazırlar (önbellekteyse anında). Yeni bir istek eskisini geçersiz kılar. */
+  async _loadStage(kind, id) {
+    const token = (this._stageToken = (this._stageToken || 0) + 1);
+    this._stageLoading = true; // yüklenirken simülasyon durur (ölüm/geçiş tekrar tetiklenmesin)
+    const slow = setTimeout(() => this.ui.setStageLoading(true), 150);
+    try {
+      const data = await this.assets.prepareStage(kind, id, (d) => this._extraEnemyTypes(d.world));
+      return token === this._stageToken ? data : null;
+    } catch (err) {
+      console.error('[PopeyeBombMan] Bölüm yüklenemedi:', err);
+      if (token === this._stageToken) this.ui.showStageLoadError(() => (kind === 'L' ? this.startCampaignLevel(id) : this.startBonusStage(id)));
+      return null;
+    } finally {
+      clearTimeout(slow);
+      if (token === this._stageToken) {
+        this._stageLoading = false;
+        this.ui.setStageLoading(false);
+      }
+    }
+  }
+
+  /** Bölümde sonradan çıkabilecek düşmanlar (ceza + süre bitti takviyesi) — görselleri önceden insin */
+  _extraEnemyTypes(world) {
+    return [this._getPenaltyEnemyType(world), world >= 4 ? 'phantom_captain' : 'iron_crab'];
+  }
+
+  /** Oynanan bölüm sırasında bir sonrakini arka planda indir */
+  _prefetchNext() {
+    const extra = (d) => this._extraEnemyTypes(d.world);
+    if (this.level.isBonus) {
+      this.assets.prefetchStage('L', Math.min(50, this.level.world * 5 + 1), extra);
+    } else {
+      if (this.levelIndex % 5 === 0 && this.levelIndex < 50) this.assets.prefetchStage('B', this.level.world, extra);
+      if (this.levelIndex < 50) this.assets.prefetchStage('L', this.levelIndex + 1, extra);
+    }
+  }
+
+  async startCampaignLevel(levelId, resetLifeUpgrades = false) {
+    const lvData = await this._loadStage('L', levelId);
+    if (!lvData) return;
     this.levelIndex = lvData.id;
     this.pendingBonusWorld = null;
     this.level = new Level(lvData);
@@ -173,10 +214,12 @@ export class Game {
     this.save.saveCheckpoint(this.player.exportCheckpointData(this.levelIndex, this.campaignScore));
     this.setState(GAME_STATES.STAGE_INTRO);
     this.ui.syncHud(this);
+    this._prefetchNext();
   }
 
-  startBonusStage(worldId) {
-    const bData = this.campaign.bonusStages.find((b) => b.world === worldId) || this.campaign.bonusStages[0];
+  async startBonusStage(worldId) {
+    const bData = await this._loadStage('B', worldId);
+    if (!bData) return;
     this.level = new Level(bData);
     this.bombs.clear();
     this.explosions.clear();
@@ -206,6 +249,7 @@ export class Game {
     this.audio.playMusic('bonus', true);
     this.setState(GAME_STATES.BONUS_INTRO);
     this.ui.syncHud(this);
+    this._prefetchNext();
   }
 
   restartCurrentStage() {
@@ -293,6 +337,7 @@ export class Game {
   // ==================== FIXED-TIMESTEP SIMULATION ====================
 
   update(dt) {
+    if (this._stageLoading) return;
     this.stateTimer += dt;
     this.input.update(dt);
 
@@ -568,7 +613,7 @@ export class Game {
         const py = ty * TILE_SIZE + TILE_SIZE / 2;
         this.audio.playSfx('enemy_spawn');
         this.particles.spawnFloatingText(px, py - 16, this.i18n.t('exitPenalty'), '#FF644E', 1.05);
-        const penaltyType = this._getPenaltyEnemyType();
+        const penaltyType = this._getPenaltyEnemyType(this.level.world);
         const count = this.level.world >= 6 ? 3 : 2;
         for (let k = 0; k < count; k++) {
           this.enemies.push(new Enemy(penaltyType, tx, ty, false));
@@ -582,7 +627,7 @@ export class Game {
         this.audio.playSfx('enemy_spawn');
         this.particles.spawnSmoke(px, py, 5, settings.reducedMotion);
         this.particles.spawnFloatingText(px, py - 16, this.i18n.t('itemDestroyed'), '#FF9F45', 1.0);
-        const penaltyType = this._getPenaltyEnemyType();
+        const penaltyType = this._getPenaltyEnemyType(this.level.world);
         for (let k = 0; k < 2; k++) {
           this.enemies.push(new Enemy(penaltyType, tx, ty, false));
         }
@@ -596,11 +641,11 @@ export class Game {
     return exp;
   }
 
-  _getPenaltyEnemyType() {
-    if (this.level.world <= 2) return 'crabby';
-    if (this.level.world <= 4) return 'barrel_bandit';
-    if (this.level.world <= 6) return 'pirate_rat';
-    if (this.level.world <= 8) return 'iron_crab';
+  _getPenaltyEnemyType(world) {
+    if (world <= 2) return 'crabby';
+    if (world <= 4) return 'barrel_bandit';
+    if (world <= 6) return 'pirate_rat';
+    if (world <= 8) return 'iron_crab';
     return 'phantom_captain';
   }
 
