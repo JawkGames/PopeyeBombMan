@@ -314,11 +314,7 @@ export class UIController {
     document.getElementById('go-high-score').textContent = this.save.getBestHighScore().toLocaleString();
     document.getElementById('go-highest-level').textContent =
       `${this.i18n.t('stage')} ${this.save.data.highestLevelReached}`;
-    const contBtn = document.getElementById('btn-go-continue');
-    contBtn.style.display = this.save.hasCheckpoint() ? '' : 'none';
-    const adBtn = document.getElementById('btn-go-ad-continue');
-    adBtn.style.display = game.level && !game.level.isBonus ? '' : 'none';
-    adBtn.disabled = false;
+    for (const id of ['btn-go-revive', 'btn-go-ad-continue']) document.getElementById(id).disabled = false;
   }
 
   _renderCampaignVictoryOverlay(game) {
@@ -757,16 +753,6 @@ export class UIController {
       }
     });
 
-    // Oyun bitti: reklam izle, +1 canla aynı bölümden devam
-    document.getElementById('btn-go-ad-continue').addEventListener('click', async (e) => {
-      const btn = e.currentTarget;
-      if (ads.busy) return;
-      clickSfx();
-      btn.disabled = true;
-      const ok = await ads.showRewarded();
-      if (ok) this.game.continueAfterAd();
-      else btn.disabled = false;
-    });
     document.getElementById('hud-btn-mute').addEventListener('click', () => {
       this.audio.unlock();
       const muted = this.audio.toggleMute();
@@ -804,23 +790,21 @@ export class UIController {
     });
     document.getElementById('btn-bonus-menu').addEventListener('click', () => { clickSfx(); this.game.returnToMainMenu(); });
 
-    // Game Over Overlay
-    document.getElementById('btn-go-retry').addEventListener('click', () => {
-      clickSfx();
-      const acc = this.save.getSettings().accessibilityMode;
-      this.game.player.resetFull(1, 1, acc);
-      this.game.startCampaignLevel(this.game.levelIndex, false);
-    });
-    document.getElementById('btn-go-continue').addEventListener('click', () => {
-      clickSfx();
-      const cp = this.save.data.checkpoint;
-      if (cp) {
-        const acc = this.save.getSettings().accessibilityMode;
-        cp.lives = acc ? 5 : 3;
-        this.save.saveCheckpoint(cp);
-      }
-      this.game.continueGame();
-    });
+    // Game Over Overlay: uzun reklam = öldüğün yer, kısa reklam = bölüm başı, reklamsız = en baştan
+    const goAd = (id, show, onOk) => {
+      document.getElementById(id).addEventListener('click', async (e) => {
+        const btn = e.currentTarget;
+        if (ads.busy) return;
+        clickSfx();
+        btn.disabled = true;
+        const ok = await show();
+        if (ok) onOk();
+        else btn.disabled = false;
+      });
+    };
+    goAd('btn-go-revive', () => ads.showRewarded(), () => this.game.reviveHere());
+    goAd('btn-go-ad-continue', () => ads.showRewardedInterstitial(), () => this.game.continueAfterAd());
+    document.getElementById('btn-go-startover').addEventListener('click', () => { clickSfx(); this.game.startNewGame(); });
     document.getElementById('btn-go-menu').addEventListener('click', () => { clickSfx(); this.game.returnToMainMenu(); });
 
     // Final Victory Overlay

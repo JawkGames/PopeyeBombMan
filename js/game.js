@@ -2,7 +2,7 @@
 
 import {
   TILE_SIZE, CANVAS_W, CANVAS_H, FIXED_DT,
-  GAME_STATES, ENEMY_SPECS, POWERUP_SPECS, BOOST_SPECS,
+  GAME_STATES, ENEMY_SPECS, POWERUP_SPECS, BOOST_SPECS, PLAYER_DEFAULTS,
 } from './config.js';
 import { Level } from './level.js';
 import { Player } from './player.js';
@@ -321,8 +321,24 @@ export class Game {
     this.ui.syncHud(this);
   }
 
-  /** Oyun bitti ekranında reklamla +1 canla aynı bölümden devam */
+  /** Uzun ödüllü reklam: öldüğün yerden, o anki bölüm durumuyla devam (düşmanlar, sandıklar, süre aynen) */
+  reviveHere() {
+    if (this.state !== GAME_STATES.GAME_OVER || !this.level) return;
+    if (this._gameOverCp) this.save.saveCheckpoint(this._gameOverCp);
+    const { gx, gy } = this.player.getGridPos();
+    this.player.lives = 1;
+    this.player.spawnAt(gx, gy, true);
+    this.player.invincibleTimer = PLAYER_DEFAULTS.SPAWN_INVINCIBLE * 1.4; // etraf ateşliyse kaçma payı
+    this.input.clearAll();
+    this.audio.setTempoMultiplier(this.hurryTriggered ? 1.22 : 1.0);
+    this.audio.playMusic(this.level.data.music, true);
+    this.setState(this.level.isBonus ? GAME_STATES.BONUS_PLAYING : GAME_STATES.PLAYING);
+    this.ui.syncHud(this);
+  }
+
+  /** Kısa ödüllü reklam: 1 canla bu bölümün başından */
   continueAfterAd() {
+    if (this._gameOverCp) this.save.saveCheckpoint(this._gameOverCp);
     this.player.lives = 1;
     this.startCampaignLevel(this.levelIndex, true);
   }
@@ -766,7 +782,9 @@ export class Game {
       // Respawn on current stage keeping Bomb & Fire upgrades per classic NES rules!
       this.startCampaignLevel(this.levelIndex, true);
     } else {
-      // Game Over!
+      // Game Over! Kayıt silinir; reklamla devam edilirse geri yüklenir
+      this._gameOverCp = this.save.data.checkpoint ? { ...this.save.data.checkpoint } : null;
+      this.save.clearCheckpoint();
       this.save.recordHighScore(this.campaignScore, this.levelIndex);
       this.audio.setTempoMultiplier(1.0);
       this.audio.playMusic('gameover', true);

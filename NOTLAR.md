@@ -26,3 +26,4 @@
 - Arka plan: sekme/uygulama arka plana geçince ses motoru durur ve oyun otomatik duraklar (main.js visibilitychange, audio.setBackground).
 - Patlama ateşi görünür kaldığı sürece öldürür; düşman gövdesi yanan kareye değince ölür (explosion.isBoxInLethalBlast).
 - Patlama görünümü: kodla çizilen tek parça artı (yatay+dikey çubuk boydan boya), ortada yıldız sprite'ı üstte (explosion.js draw).
+- Oyun bitti: kayıt (checkpoint) silinir. Uzun ödüllü reklam = öldüğün yerden aynen devam (game.reviveHere), kısa ödüllü geçiş = 1 canla bölüm başı (continueAfterAd), reklamsız = En Baştan Başla (startNewGame). Bedava "kaldığın yerden devam" yok.
