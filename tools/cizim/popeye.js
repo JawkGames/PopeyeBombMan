@@ -271,6 +271,9 @@
     if (p.yildiz) yildizlar(ctx, [[12, 14, 4.2, 0.3], [53, 12, 3.6, 0.8]]);
   }
 
+  // sahne çizimleri için dışa açılanlar
+  Object.assign(CZ, { popeyeCiz: popeye, popeyeSapka: sapka, kupaCiz: kupa, konserveCiz: konserve, isiltilar, yildizlar });
+
   CZ.popeyeSayfalari = () => {
     const COLS = 10, rows = Math.ceil(KARELER.length / COLS);
     const ctx = CZ.sayfa('popeye_sheet', COLS, rows);

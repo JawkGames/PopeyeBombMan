@@ -1,7 +1,7 @@
 <!doctype html>
 <meta charset="utf-8">
 <title>Popeye BombMan — görsel üretici (v2)</title>
-<style>body{background:#3a4660;margin:12px}canvas{display:block;margin:0 0 12px;max-width:100%}</style>
+<style>@font-face{font-family:"Lilita One";src:url("font/lilita-one-latin-400-normal.woff2") format("woff2")}body{background:#3a4660;margin:12px}canvas{display:block;margin:0 0 12px;max-width:100%}</style>
 <body>
 <script src="lib.js"></script>
 <script src="karolar.js"></script>
@@ -9,17 +9,22 @@
 <script src="popeye.js"></script>
 <script src="efektler.js"></script>
 <script src="arayuz.js"></script>
+<script src="sahneler.js"></script>
 <script>
   // Her şey veriden üretilir: yeni dünya/düşman eklemek = TEMALAR / DUSMANLAR'a kayıt eklemek.
-  // ?sadece=karo,dusman,popeye,efekt,arayuz ile yalnızca bir aile üretilebilir.
+  // ?sadece=karo,dusman,popeye,efekt,arayuz,sahne ile yalnızca bir aile üretilebilir.
   const sadece = new URLSearchParams(location.search).get('sadece');
   const ister = (ad) => !sadece || sadece.split(',').includes(ad);
   window.__HATA__ = [];
+  (async () => {
+  await document.fonts.load('40px "Lilita One"'); // logo ve rozet yazıları
   const dene = (ad, fn) => { if (!ister(ad)) return; try { fn(); } catch (e) { window.__HATA__.push(ad + ': ' + e.stack); } };
   dene('karo', () => Object.keys(CZ.TEMALAR).forEach(CZ.karoSayfasi));
   dene('dusman', () => Object.keys(CZ.DUSMANLAR).forEach(CZ.dusmanSayfasi));
   dene('popeye', () => CZ.popeyeSayfalari());
   dene('efekt', () => CZ.efektSayfalari());
   dene('arayuz', () => CZ.arayuzSayfalari());
+  dene('sahne', () => CZ.sahneSayfalari());
   window.__HAZIR__ = true;
+  })();
 </script>

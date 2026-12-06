@@ -955,8 +955,10 @@ button.disabled {
 
 .hud-icon-btn:hover { transform: translateY(-1px); filter: brightness(1.12); }
 .hud-icon-btn:active { transform: translateY(2px); }
-.hud-icon-btn.ico-sound { background-position: calc(2px - 280px) 2px; }
-.hud-icon-btn.ico-sound.is-muted { background-position: calc(2px - 308px) 2px; }
+/* Ses düğmesi 3 durumlu: açık → müzik kapalı → hepsi kapalı (kendi 3 karelik görseli) */
+.hud-icon-btn.ico-sound { background-image: url('../assets/ui/sound_states.webp'); background-size: 84px 28px; background-position: 2px 2px; }
+.hud-icon-btn.ico-sound.is-music-off { background-position: calc(2px - 28px) 2px; }
+.hud-icon-btn.ico-sound.is-muted { background-position: calc(2px - 56px) 2px; }
 .hud-icon-btn.ico-fs { background-position: calc(2px - 336px) 2px; }
 .hud-icon-btn.ico-pause { background-position: calc(2px - 364px) 2px; }
 

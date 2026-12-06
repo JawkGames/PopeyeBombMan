@@ -43,3 +43,7 @@
   - Duvar süsleri (çapa/fener/simit/kurukafa) artık bloğun üst yüzüne oturuyor (`level.js`, süs boyu 0.6 karo, merkez y = 0.35 karo).
   - Güçlendirme ikonları (boosts.js) 2 kat çözünürlükte basılıyor.
   - Dokunulmayanlar: logo, menü arka planı / kapak, zafer-oyun bitti-kampanya sonu resimleri (kullanıcının verdiği ikondan üretiliyor), eski `tools/gen_*.html` + `render_assets.py` (artık yalnızca logo/panel için).
+- v1.6.0: Logo, menü arka planı, kapak (yükleme ekranı), kazanma / oyun bitti / kampanya sonu resimleri de yeni hatla çizildi: `tools/cizim/sahneler.js` (oyunun kendi çizicileriyle: `CZ.popeyeCiz`, `CZ.dusmanCiz`, `CZ.bombaCiz`, `CZ.kirilirCiz`, `CZ.kupaCiz`; serbest tuval `CZ.tuval`). Logo yazısı Lilita One (OFL, `tools/cizim/font/`, yalnızca üretimde). Eski yapay zekâ menü resmi ve kapak `tools/kaynak/menu_bg_eski.webp`, `cover_eski.webp` olarak saklı (geri almak = bu dosyaları assets/backgrounds'a kopyalamak). `tools/sahne_ciz.py` artık kullanılmıyor.
+  - Ses düğmesi 3 durumlu: 1. basış müziği kapatır, 2. basış efektleri de kapatır, 3. basış hepsini açar (`audio.cycleSoundMode`, `audio.soundMode`; ayarlar: `muted`, `musicOff`; `ui.cycleSound`; görsel `assets/ui/sound_states.webp`, 3 kare). Klavye M tuşu da aynı döngü.
+  - Mağaza ekran görüntüleri yeni görünümle yeniden alındı (1920x1080, 7 adet).
+  - Not: `uret.py` tam üretim ~2 dk sürer; `CZ.icIsik` çerçevesi (`CZ.CERCEVE`) büyüdükçe yavaşlar, sahnelerde tuval kadar büyütülür.

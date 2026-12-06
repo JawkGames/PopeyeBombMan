@@ -31,10 +31,7 @@ async function bootstrap() {
     },
     onFullscreen: () => ui && ui.toggleFullscreen(),
     onMute: () => {
-      audio.unlock();
-      const muted = audio.toggleMute();
-      save.updateSettings({ muted });
-      if (ui && game) ui.syncHud(game);
+      if (ui) ui.cycleSound();
     },
   });
 

@@ -12,7 +12,7 @@
   const yildizYolu = (ro, ri) => yol((q) => { for (let i = 0; i < 10; i++) { const r = i % 2 ? ri : ro, a = (i * Math.PI) / 5 - Math.PI / 2; q[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r + 1.5); } q.closePath(); });
   const bayrak = (ctx, renk, yazi) => {
     kutle(ctx, kutu2(-25, -16, 50, 32, 8), { ...H, dolgu: lin(ctx, 0, -16, 0, 16, [[0, ton(renk, 0.3)], [1, ton(renk, -0.25)]]) });
-    ctx.font = '900 21px "Arial Black", Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '21px "Lilita One", "Arial Black", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.lineWidth = 4; ctx.strokeStyle = saydam(INK, 0.55); ctx.strokeText(yazi, 0, 1.6); ctx.fillStyle = '#FFFFFF'; ctx.fillText(yazi, 0, 1);
   };
   const hoparlor = (ctx) => kutle(ctx, yol((q) => { q.moveTo(-22, -7); q.lineTo(-12, -7); q.lineTo(0, -18); q.lineTo(0, 18); q.lineTo(-12, 7); q.lineTo(-22, 7); q.closePath(); }), { ...H, dolgu: KREM(ctx) });
@@ -96,7 +96,23 @@
     cizgi(ctx, ak(0.55), 1.6, () => ctx.arc(0, 0, 27, Math.PI * 1.1, Math.PI * 1.45));
   }
 
+  /** Ses düğmesinin 3 durumu: hepsi açık, müzik kapalı (üstü çizili nota), hepsi kapalı */
+  const SES = [
+    IKONLAR[10],
+    (ctx) => {
+      ctx.save(); ctx.translate(-5, 0); hoparlor(ctx); ctx.restore();
+      const nota = () => { ctx.beginPath(); ctx.moveTo(15, 9); ctx.lineTo(15, -12); ctx.lineTo(24, -15); ctx.lineTo(24, 5); };
+      ctx.strokeStyle = INK; ctx.lineWidth = 7; nota(); ctx.stroke(); ctx.strokeStyle = '#FFF4D6'; ctx.lineWidth = 3; nota(); ctx.stroke();
+      [[11.5, 10], [20.5, 6]].forEach(([x, y]) => kutle(ctx, elips(x, y, 4.6, 3.6, -0.4), { kontur: 2.2, golge: 0.3, isik: 0.3, yumusak: 1.2, kay: 0.8, dolgu: '#FFF4D6' }));
+      const cizik = () => { ctx.beginPath(); ctx.moveTo(4, -19); ctx.lineTo(28, 17); };
+      ctx.strokeStyle = INK; ctx.lineWidth = 8.5; cizik(); ctx.stroke(); ctx.strokeStyle = '#FF5A4A'; ctx.lineWidth = 4; cizik(); ctx.stroke();
+    },
+    IKONLAR[11],
+  ];
+
   CZ.arayuzSayfalari = () => {
+    const ses = CZ.sayfa('sound_states', SES.length, 1, 96);
+    SES.forEach((fn, i) => CZ.hucre(ses, i, 0, (c) => { c.save(); fn(c); c.restore(); }, true));
     const ctx = CZ.sayfa('hud_icons', IKONLAR.length, 1, 96);
     IKONLAR.forEach((fn, i) => CZ.hucre(ctx, i, 0, (c) => { c.save(); fn(c); c.restore(); }, true));
     Object.entries(TUSLAR).forEach(([id, t]) => { const c = CZ.sayfa(id, 1, 1, 256); CZ.hucre(c, 0, 0, (x) => tus(x, t), true); });

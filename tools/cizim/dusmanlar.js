@@ -390,6 +390,9 @@
     ctx.restore();
   }
 
+  /** Sahne çizimleri için: tek bir düşmanı verilen pozla çizer */
+  CZ.dusmanCiz = (ctx, id, o) => { const t = CZ.DUSMANLAR[id]; ctx.save(); CIZICILER[t.ciz](ctx, o, t.palet); ctx.restore(); };
+
   CZ.dusmanSayfasi = (id) => {
     const t = CZ.DUSMANLAR[id];
     const ciz = (c, o) => { c.save(); CIZICILER[t.ciz](c, o, t.palet); c.restore(); };

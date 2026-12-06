@@ -11,7 +11,10 @@ SABIT = {
     "bomb_sheet": "assets/bombs/bomb_sheet.webp", "explosion_sheet": "assets/explosions/explosion_sheet.webp",
     "particles_sheet": "assets/explosions/particles_sheet.webp", "powerups_sheet": "assets/powerups/powerups_sheet.webp",
     "popeye_sheet": "assets/characters/popeye_sheet.webp", "popeye_expressions": "assets/characters/popeye_expressions.webp",
-    "hud_icons": "assets/ui/hud_icons.webp",
+    "hud_icons": "assets/ui/hud_icons.webp", "sound_states": "assets/ui/sound_states.webp",
+    "menu_bg": "assets/backgrounds/menu_bg.webp", "cover": "assets/backgrounds/cover.webp", "logo": "assets/logos/popeye_bombman_logo.webp",
+    "victory_illustration": "assets/backgrounds/victory_illustration.webp", "gameover_illustration": "assets/backgrounds/gameover_illustration.webp",
+    "campaign_complete": "assets/backgrounds/campaign_complete.webp",
 }
 
 def hedef(cid):
@@ -29,7 +32,7 @@ def main():
         pg = b.new_page()
         pg.on("pageerror", lambda e: print("SAYFA HATASI:", e))
         pg.goto(f"file://{BURASI}/index.html" + (f"?sadece={a.sadece}" if a.sadece else ""))
-        pg.wait_for_function("window.__HAZIR__ === true")
+        pg.wait_for_function("window.__HAZIR__ === true", timeout=600000)
         for h in pg.evaluate("window.__HATA__"): print("HATA:", h[:600])
         for cid in pg.evaluate("CZ.sayfalar"):
             url = pg.evaluate("(id) => document.getElementById(id).toDataURL('image/png')", cid)

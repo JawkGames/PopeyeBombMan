@@ -173,6 +173,9 @@ const STRINGS = {
     adReviveHere: 'Watch an ad: continue right where you died',
     adRestartStage: 'Short ad: restart this stage',
     startOver: 'Restart This World',
+    soundAllOn: 'Sound: on',
+    soundMusicOff: 'Sound: music off',
+    soundAllOff: 'Sound: all off',
     boosts: {
       double_bomb: { name: 'Double Bomb', desc: 'Place 2 extra bombs at once.' },
       mega_fire: { name: 'Mega Blast', desc: 'Blast range +2 tiles.' },
@@ -361,6 +364,9 @@ const STRINGS = {
     adReviveHere: 'Reklam izle: öldüğün yerden devam et',
     adRestartStage: 'Kısa reklam: bu bölümün başından başla',
     startOver: 'Dünyanın Başından Başla',
+    soundAllOn: 'Ses: açık',
+    soundMusicOff: 'Ses: müzik kapalı',
+    soundAllOff: 'Ses: hepsi kapalı',
     boosts: {
       double_bomb: { name: 'Çift Bomba', desc: 'Aynı anda 2 bomba daha koy.' },
       mega_fire: { name: 'Dev Patlama', desc: 'Patlama menzili +2 kare.' },

@@ -69,8 +69,9 @@
     height: 32px;
     background-size: 384px 24px;
   }
-  .hud-icon-btn.ico-sound { background-position: calc(1px - 240px) 1px; }
-  .hud-icon-btn.ico-sound.is-muted { background-position: calc(1px - 264px) 1px; }
+  .hud-icon-btn.ico-sound { background-size: 72px 24px; background-position: 1px 1px; }
+  .hud-icon-btn.ico-sound.is-music-off { background-position: calc(1px - 24px) 1px; }
+  .hud-icon-btn.ico-sound.is-muted { background-position: calc(1px - 48px) 1px; }
   .hud-icon-btn.ico-fs { background-position: calc(1px - 288px) 1px; }
   .hud-icon-btn.ico-pause { background-position: calc(1px - 312px) 1px; }
 }

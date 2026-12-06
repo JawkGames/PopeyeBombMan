@@ -17,8 +17,8 @@
   function kivilcim(ctx, x, y, r, k) {
     ctx.fillStyle = rad(ctx, x, y, 0, x, y, r * 2.4, [[0, 'rgba(255,236,150,0.95)'], [0.45, 'rgba(255,150,40,0.5)'], [1, 'rgba(255,120,20,0)']]);
     ctx.beginPath(); ctx.arc(x, y, r * 2.4, 0, TAU); ctx.fill();
-    CZ.yildiz(ctx, x, y, 6, r * 1.3, r * 0.5, k * 0.5); CZ.dolgu(ctx, '#FF8A1E', 1.5);
-    CZ.yildiz(ctx, x, y, 6, r * 0.78, r * 0.3, k * 0.5 + 0.5); ctx.fillStyle = '#FFFBE0'; ctx.fill();
+    CZ.yildiz(ctx, x, y, 6, r * 1.55, r * 0.66, k * 0.5); CZ.dolgu(ctx, '#FF8A1E', 1.1);
+    CZ.yildiz(ctx, x, y, 6, r * 0.95, r * 0.4, k * 0.5 + 0.5); ctx.fillStyle = '#FFFBE0'; ctx.fill();
     for (let i = 0; i < 4; i++) { const a = k * 1.3 + i * 1.7, d = r * (1.7 + ((i + k) % 3) * 0.45); nokta(ctx, '#FFE27A', [[x + Math.cos(a) * d, y + Math.sin(a) * d - 1, 0.9]]); }
   }
   /** o: { kare, kizgin, uzaktan } — hücre merkezli */
@@ -158,6 +158,8 @@
     if (k === 2) { CZ.isilti(ctx, 21, -22, 5.4, INK); CZ.isilti(ctx, 21, -22, 4.2, '#FFFFFF'); }
     if (k === 0) { CZ.isilti(ctx, -22, 20, 4.4, INK); CZ.isilti(ctx, -22, 20, 3.2, '#FFFFFF'); }
   }
+
+  CZ.bombaCiz = bomba; // sahne çizimleri için
 
   CZ.efektSayfalari = () => {
     let ctx = CZ.sayfa('bomb_sheet', 8, 2);

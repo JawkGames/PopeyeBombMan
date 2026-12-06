@@ -154,10 +154,27 @@ CZ.isilti = (ctx, x, y, r, renk = '#FFFFFF') => {
   ctx.restore();
 };
 
+/** Serbest boyutlu tuval (sahneler, logo). w,h mantıksal birim; olcek = birim başına piksel. */
+CZ.tuval = (id, w, h, olcek, fn) => {
+  const c = document.createElement('canvas');
+  c.id = id; c.width = w * olcek; c.height = h * olcek;
+  document.body.appendChild(c); CZ.sayfalar.push(id);
+  const ctx = c.getContext('2d'), eskiS = CZ.S;
+  const eskiC = CZ.CERCEVE;
+  CZ.S = olcek; CZ.CERCEVE = Math.max(w, h) + 100;
+  ctx.scale(olcek, olcek); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.clip();
+  fn(ctx, w, h);
+  ctx.restore();
+  CZ.S = eskiS; CZ.CERCEVE = eskiC;
+  return c;
+};
+
 /* ================= v2.1: HACİMLİ ÇİZİM (Path2D) =================
    Her kütle: dolgu + yumuşak iç gölge (alt-sağ) + yumuşak iç ışık (üst-sol) + mürekkep kontur.
    Işık yönü dönüşümlerden etkilenmez (hep üst-soldan), böylece dönen parçalarda da tutarlı kalır. */
 const TAU = Math.PI * 2;
+CZ.CERCEVE = 300;
 CZ.TAU = TAU;
 CZ.yol = (fn) => { const p = new Path2D(); fn(p); return p; };
 CZ.elips = (x, y, rx, ry, rot = 0) => CZ.yol((p) => p.ellipse(x, y, rx, ry, rot, 0, TAU));
@@ -182,7 +199,7 @@ CZ.icIsik = (ctx, path, renk, blur, dx, dy) => {
   ctx.save();
   ctx.clip(path);
   const cer = new Path2D();
-  cer.rect(-300, -300, 600, 600);
+  cer.rect(-CZ.CERCEVE, -CZ.CERCEVE, CZ.CERCEVE * 2, CZ.CERCEVE * 2); // büyük çerçeve yavaştır; sahnelerde tuval kadar büyütülür
   cer.addPath(path);
   ctx.shadowColor = renk;
   ctx.shadowBlur = blur * CZ.S;

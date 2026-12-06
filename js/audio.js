@@ -35,7 +35,8 @@ export class AudioManager {
 
     this.musicVolume = settings.musicVolume ?? 0.65;
     this.sfxVolume = settings.sfxVolume ?? 0.8;
-    this.muted = Boolean(settings.muted);
+    this.muted = Boolean(settings.muted);       // tüm sesler kapalı
+    this.musicOff = Boolean(settings.musicOff); // yalnızca müzik kapalı
 
     this.currentTrackKey = null;
     this.pendingTrackKey = null;
@@ -135,7 +136,7 @@ export class AudioManager {
 
   applyVolumes() {
     if (!this.musicGain || !this.sfxGain) return;
-    const m = this.muted ? 0 : this.musicVolume;
+    const m = this.muted || this.musicOff ? 0 : this.musicVolume;
     const s = this.muted ? 0 : this.sfxVolume;
     const now = this.ctx ? this.ctx.currentTime : 0;
     this.musicGain.gain.setValueAtTime(m, now);
@@ -160,6 +161,20 @@ export class AudioManager {
   toggleMute() {
     this.setMuted(!this.muted);
     return this.muted;
+  }
+
+  /** Ses düğmesi durumu — 0: hepsi açık, 1: müzik kapalı, 2: müzik + efektler kapalı */
+  get soundMode() {
+    return this.muted ? 2 : this.musicOff ? 1 : 0;
+  }
+
+  /** Her basışta sıradaki duruma geçer: açık → müziksiz → sessiz → açık */
+  cycleSoundMode() {
+    const next = (this.soundMode + 1) % 3;
+    this.musicOff = next === 1;
+    this.muted = next === 2;
+    this.applyVolumes();
+    return next;
   }
 
   setTempoMultiplier(mult) {

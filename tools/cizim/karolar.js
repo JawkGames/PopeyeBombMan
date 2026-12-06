@@ -666,6 +666,10 @@
     },
   };
 
+  /** Sahne çizimleri için: bir temanın kırılır bloğunu (sandık/fıçı/...) 64 birimlik kutuya çizer */
+  CZ.kirilirCiz = (ctx, temaId) => { const p = CZ.TEMALAR[temaId].kirilir; KIRILIR[p.tur](ctx, p); };
+  CZ.susCiz = (ctx, ad, temaId = 'world_1') => SUS[ad](ctx, CZ.TEMALAR[temaId]);
+
   CZ.karoSayfasi = (id) => {
     const t = CZ.TEMALAR[id];
     const ctx = CZ.sayfa(`tile_${id}`, 8, 2);

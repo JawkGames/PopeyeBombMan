@@ -269,7 +269,12 @@ export class UIController {
     // Sync mute button icon state
     const muteBtn = document.getElementById('hud-btn-mute');
     if (muteBtn) {
-      muteBtn.classList.toggle('is-muted', this.audio.muted);
+      const mode = this.audio.soundMode;
+      muteBtn.classList.toggle('is-music-off', mode === 1);
+      muteBtn.classList.toggle('is-muted', mode === 2);
+      const label = this.i18n.t(['soundAllOn', 'soundMusicOff', 'soundAllOff'][mode]);
+      muteBtn.title = label;
+      muteBtn.setAttribute('aria-label', label);
     }
   }
 
@@ -661,6 +666,15 @@ export class UIController {
     }
   }
 
+  /** Ses düğmesi: 1. basış müziği, 2. basış efektleri de kapatır, 3. basış hepsini açar */
+  cycleSound() {
+    this.audio.unlock();
+    this.audio.cycleSoundMode();
+    this.save.updateSettings({ muted: this.audio.muted, musicOff: this.audio.musicOff });
+    if (this.audio.soundMode !== 2) this.audio.playSfx('button_click');
+    if (this.game) this.syncHud(this.game);
+  }
+
   toggleFullscreen() {
     const doc = document;
     const root = doc.documentElement;
@@ -754,10 +768,7 @@ export class UIController {
     });
 
     document.getElementById('hud-btn-mute').addEventListener('click', () => {
-      this.audio.unlock();
-      const muted = this.audio.toggleMute();
-      this.save.updateSettings({ muted });
-      this.syncHud(this.game);
+      this.cycleSound();
     });
     document.getElementById('hud-btn-fullscreen').addEventListener('click', () => { clickSfx(); this.toggleFullscreen(); });
 
