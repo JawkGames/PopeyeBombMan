@@ -428,6 +428,9 @@ export class Game {
     for (const b of this.bombs.bombs) {
       if (!b.mine || b.exploded || b.chained) continue;
       const tiles = new Set(this.bombs.blastTilesOf(b, this.level));
+      // Popeye menzildeyse (ve korumasızsa) mayın beklesin, onu yakmasın
+      const pg = this.player.getGridPos();
+      if (this.player.alive && !this.player.isProtectedFromExplosions(isBonus) && tiles.has(`${pg.gx},${pg.gy}`)) continue;
       for (const en of this.enemies) {
         if (!en.alive) continue;
         const eg = worldToGrid(en.x, en.y);
