@@ -63,3 +63,4 @@
 - v1.8.1: Ana menüde logo ve buton paneli üst şeride (gökyüzüne) alındı: logo fenerin sağında, panel dil düğmesinin solunda. Gemiler, deniz ve karakterler açıkta kalıyor. Telefonda butonlar küçültüldü.
 - v1.8.2: Menüde logo üstte, panel altında ve ikisi ortada. Yüksek skorlar, yapımcılar ve tam ekran düğmeleri panelden kalktı; tam ekran sağ üstte dil düğmesinin altında küçük ikon oldu (uygulamada gizli). Kırmızı gemi sağa alındı (x 445). Yengeç Popeye'ın yanında ona dönüp kıskacını uzatarak şaklatıyor (dusmanlar.js yengece o.uzat seçeneği). Oyun içinde tam ekran düğmesi ses düğmesinin soluna alındı; uygulamada gizlenince boşluk kalmıyor.
 - v1.8.3: Menü logosu ve paneli büyüdü, ekranın %20'sinden başlıyor; boyutlar vh/vw ile ekranla birlikte ölçekleniyor. Küçük sarı gemi adanın arka sağına alındı (adanın arkasında çizilir).
+- v1.8.4: Menü logosu panelden geniş (40vw), menü biraz yukarıdan başlıyor (14vh).

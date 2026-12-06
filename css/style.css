@@ -334,7 +334,7 @@ button.disabled {
 
 #screen-menu {
   justify-content: flex-start;
-  padding-top: 20vh;
+  padding-top: 14vh;
 }
 
 .menu-topbar-right {
@@ -345,7 +345,7 @@ button.disabled {
 }
 
 .menu-hero-wrap {
-  width: min(31vw, 54vh);
+  width: min(40vw, 72vh); /* panelden geniş */
   display: flex;
   justify-content: center;
 }

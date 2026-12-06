@@ -305,9 +305,9 @@ body.playing .joy-zone { display: block; }
   #screen-menu { justify-content: flex-start; }
   .menu-btn-primary-row, .menu-btn-grid { gap: 6px; }
   .menu-btn-grid { grid-template-columns: repeat(3, 1fr); }
-  #screen-menu { padding-top: 11vh; }
+  #screen-menu { padding-top: 6vh; }
   .menu-center { gap: 1.5vh; }
-  .menu-hero-wrap { width: min(30vw, 50vh); }
+  .menu-hero-wrap { width: min(52vw, 64vh); }
   .menu-panel { width: min(46vw, 120vh); }
   .menu-panel .btn-nautical { white-space: nowrap; }
 }
