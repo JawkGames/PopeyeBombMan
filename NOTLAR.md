@@ -56,3 +56,4 @@
   - Arapça ve Urduca: yazı blokları sağdan sola (`body.rtl`), oyun düzeni aynı.
   - Kontrol: `node scripts/dil-kontrol.mjs` (eksik/fazla anahtar, dizi uzunluğu, bölüm adı).
   - Play mağaza metinleri ayrı .md olarak kullanıcıya verildi (repoda değil).
+- v1.7.1: Büyük görsellerde pipo yok: menü sahnesi, kapak, kazanma ve kampanya sonu resimleri, HUD portreleri (pipo: false). Oyun içi küçük Popeye karesindeki pipo kullanıcının isteğiyle kalıyor. Play içerik derecelendirmesinde tütün = Hayır kalıyor (kullanıcı kararı).

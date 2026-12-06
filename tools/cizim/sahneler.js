@@ -141,7 +141,7 @@
     serit(ctx, egri([[30, 276], [112, 292], [196, 276]], false), 3, '#E6D2A0', { kontur: 1.3, golge: '#B89A5A' }); serit(ctx, egri([[430, 276], [522, 292], [612, 276]], false), 3, '#E6D2A0', { kontur: 1.3, golge: '#B89A5A' });
     koyKutu(ctx, 86, 336, 0.95, (c) => CZ.kirilirCiz(c, 'world_1')); koyKutu(ctx, 136, 348, 0.8, (c) => CZ.kirilirCiz(c, 'world_2')); koyKutu(ctx, 558, 340, 0.92, (c) => CZ.kirilirCiz(c, 'world_3')); koyKutu(ctx, 508, 352, 0.74, (c) => CZ.kirilirCiz(c, 'world_4'));
     koyKutu(ctx, 596, 356, 0.5, (c) => CZ.susCiz(c, 'simit'));
-    koy(ctx, 320, 346, 1.7, (c) => CZ.popeyeCiz(c, { kolR: [15.5, 1], basparmak: 1, ifade: 'goz_kirp', duman: true }));
+    koy(ctx, 320, 346, 1.7, (c) => CZ.popeyeCiz(c, { kolR: [15.5, 1], basparmak: 1, ifade: 'goz_kirp', pipo: false }));
     koy(ctx, 372, 350, 1.25, (c) => CZ.bombaCiz(c, { kare: 2, kizgin: false, uzaktan: false }), { golge: false });
     koy(ctx, 252, 350, 1.15, (c) => CZ.dusmanCiz(c, 'crabby', { yon: 'right', kare: 1, durum: 'yuru' }));
     koy(ctx, 440, 344, 1.05, (c) => CZ.dusmanCiz(c, 'jelly_jumper', { yon: 'left', kare: 2, durum: 'yuru' }));
@@ -155,7 +155,7 @@
     konfeti(ctx, w, h, 90, 3);
     iskele(ctx, w, 162, 44);
     koyKutu(ctx, 300, 184, 1.05, (c) => CZ.kirilirCiz(c, 'world_1'));
-    koy(ctx, 300, 142, 2.25, (c) => CZ.popeyeCiz(c, { bob: -2, kolL: [-15, -8], kolR: [15, -9], ifade: 'gulen' }), { golge: false });
+    koy(ctx, 300, 142, 2.25, (c) => CZ.popeyeCiz(c, { bob: -2, kolL: [-15, -8], kolR: [15, -9], ifade: 'gulen', pipo: false }), { golge: false });
     koy(ctx, 150, 188, 1.9, (c) => CZ.dusmanCiz(c, 'crabby', { yon: 'down', kare: 0, durum: 'vuruldu' }), { rot: 0.25 });
     koy(ctx, 78, 184, 1.5, (c) => CZ.dusmanCiz(c, 'jelly_jumper', { yon: 'down', kare: 0, durum: 'vuruldu' }), { rot: -0.3 });
     CZ.yildizlar(ctx, [[128, 96, 7, 0.3], [170, 84, 5, 0.9], [66, 104, 6, 0.5]]);
@@ -200,7 +200,7 @@
     iskele(ctx, w, 166, 40, '#8A5A3A');
     hazine(ctx, 300, 186, 190);
     koyKutu(ctx, 300, 178, 1.1, (c) => CZ.kirilirCiz(c, 'bonus_world'));
-    koy(ctx, 300, 134, 2.2, (c) => CZ.popeyeCiz(c, { bob: -2, kolL: [-15, -7], kolR: [15.5, -7], ifade: 'gulen', elde: (x, l, rr) => CZ.kupaCiz(x, rr[0] + 0.5, rr[1] - 12) }), { golge: false });
+    koy(ctx, 300, 134, 2.2, (c) => CZ.popeyeCiz(c, { bob: -2, kolL: [-15, -7], kolR: [15.5, -7], ifade: 'gulen', pipo: false, elde: (x, l, rr) => CZ.kupaCiz(x, rr[0] + 0.5, rr[1] - 12) }), { golge: false });
     // yenilen düşmanlar iki yanda dizilmiş
     [['jelly_jumper', 40], ['crabby', 92], ['barrel_bandit', 148], ['sea_ghost', 200]].forEach(([id, x], i) => koy(ctx, x, 192 - (i % 2) * 5, 1.25, (c) => CZ.dusmanCiz(c, id, { yon: 'right', kare: i % 4, durum: 'yuru' })));
     [['pirate_rat', 400], ['octo_sneaker', 452], ['iron_crab', 508], ['phantom_captain', 560]].forEach(([id, x], i) => koy(ctx, x, 187 + (i % 2) * 5, 1.25, (c) => CZ.dusmanCiz(c, id, { yon: 'left', kare: i % 4, durum: 'yuru' })));

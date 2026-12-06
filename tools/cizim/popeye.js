@@ -263,7 +263,7 @@
       const g = yol((q) => { q.moveTo(-13, 14); q.quadraticCurveTo(-12, 3, 0, 3); q.quadraticCurveTo(12, 3, 13, 14); q.closePath(); });
       kutle(ctx, g, { dolgu: lin(ctx, -12, 0, 12, 0, [[0, R.lacA], [0.5, R.lacivert], [1, R.lacK]]), kontur: 2.2, ...hacim });
       kutle(ctx, yol((q) => { q.moveTo(-8, 3.6); q.lineTo(8, 3.6); q.lineTo(0, 9.6); q.closePath(); }), { dolgu: R.kirmizi, kontur: 1.6, golge: 0.3, isik: 0.3, yumusak: 1, kay: 0.6 });
-      ctx.translate(0, -8.5); kafa(ctx, { gorunum: 'on', ifade: p.ifade, pipo: true, sapkaDy: p.ifade === 'aci' ? -2 : 0 });
+      ctx.translate(0, -8.5); kafa(ctx, { gorunum: 'on', ifade: p.ifade, pipo: false, sapkaDy: p.ifade === 'aci' ? -2 : 0 });
     });
     ctx.strokeStyle = INK; ctx.lineWidth = 6.4; ctx.stroke(d);
     ctx.strokeStyle = lin(ctx, 6, 6, 58, 58, [[0, '#FFF2B8'], [0.5, R.altin], [1, '#B8860B']]); ctx.lineWidth = 3.6; ctx.stroke(d);
