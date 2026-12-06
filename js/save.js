@@ -15,6 +15,7 @@ function createFreshSave() {
     bonusBestScores: {},   // { [bonusId]: bestScore }
     totalScore: 0,
     highestLevelReached: 1,
+    levelPowers: {},       // { [levelId]: güç anlık görüntüsü } — bölüme ilk/son gelişte sahip olunan güçler
     checkpoint: null,      // { level, score, lives, maxBombs, fireRange, speedLevel, wallPass, bombPass, remote, flamePass }
     highScores: [],        // [{ score, level, date }]
     settings: structuredClone(DEFAULT_SETTINGS),
@@ -55,6 +56,13 @@ export class SaveManager {
     base.completedLevels = Array.isArray(raw.completedLevels)
       ? [...new Set(raw.completedLevels.map(Number).filter(n => n >= 1 && n <= 50))].sort((a, b) => a - b)
       : [];
+
+    if (raw.levelPowers && typeof raw.levelPowers === 'object') {
+      for (const [k, v] of Object.entries(raw.levelPowers)) {
+        const lid = Number(k);
+        if (lid >= 1 && lid <= 50 && v && typeof v === 'object') base.levelPowers[lid] = { ...v };
+      }
+    }
 
     if (raw.levelStats && typeof raw.levelStats === 'object') {
       for (const [k, v] of Object.entries(raw.levelStats)) {
@@ -167,6 +175,15 @@ export class SaveManager {
     this.data.checkpoint = { ...cp };
     this.data.highestLevelReached = Math.max(this.data.highestLevelReached, cp.level);
     this.save();
+  }
+
+  /** Bölüme gelindiğinde sahip olunan kalıcı güçleri o bölüm için saklar */
+  saveLevelPowers(levelId, powers) {
+    this.data.levelPowers[levelId] = { ...powers };
+  }
+
+  getLevelPowers(levelId) {
+    return this.data.levelPowers[levelId] || null;
   }
 
   clearCheckpoint() {

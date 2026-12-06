@@ -29,3 +29,4 @@
 - Oyun bitti: kayıt (checkpoint) silinir. Uzun ödüllü reklam = öldüğün yerden aynen devam (game.reviveHere), kısa ödüllü geçiş = 1 canla bölüm başı (continueAfterAd), reklamsız = En Baştan Başla (startNewGame). Bedava "kaldığın yerden devam" yok.
 
 - v1.3.7: Oyun bitti ekranında reklamsız seçenek artık oyunu 1. bölümden değil, ulaşılan dünyanın ilk bölümünden başlatıyor (game.restartWorld, puan sıfır, dünyaya uygun temel güçler).
+- v1.3.8: Her bölüme gelişte sahip olunan kalıcı güçler save.levelPowers[bölüm] içine yazılıyor. Bölüm Seçimi'nden o bölüme girince ve 'Dünyanın Başından Başla'da bu güçlerle başlanıyor; hiç gelinmemiş bölümde temel güçler. Ölüp aynı bölüme dönünce (güç kaybı) kayıt üzerine yazılmıyor.

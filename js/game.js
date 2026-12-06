@@ -130,7 +130,7 @@ export class Game {
       this.campaignScore = cp.score;
       this.player.restoreFromCheckpoint(cp, 1, 1);
     } else {
-      this._resetWithBaseline(levelId, acc);
+      this._resetForLevel(levelId, acc);
     }
     this.startCampaignLevel(levelId, false);
   }
@@ -144,11 +144,20 @@ export class Game {
     this.campaignScore = 0;
   }
 
+  /** O bölüme daha önce gelindiyse o andaki güçlerle, gelinmediyse temel güçlerle başlatır (can: başlangıç canı) */
+  _resetForLevel(levelId, acc) {
+    const p = this.save.getLevelPowers(levelId);
+    if (!p) return this._resetWithBaseline(levelId, acc);
+    this.player.resetFull(1, 1, acc);
+    this.player.restoreFromCheckpoint({ ...p, lives: this.player.lives }, 1, 1);
+    this.campaignScore = 0;
+  }
+
   /** Reklamsız devam: ulaşılan dünyanın ilk bölümünden, puan sıfır, temel güçlerle. */
   restartWorld() {
     const world = (this.level && this.level.world) || 1;
     const first = (world - 1) * 5 + 1;
-    this._resetWithBaseline(first, this.save.getSettings().accessibilityMode);
+    this._resetForLevel(first, this.save.getSettings().accessibilityMode);
     this.levelIndex = first;
     this.save.saveCheckpoint(this.player.exportCheckpointData(first, 0));
     this.startCampaignLevel(first, false);
@@ -225,7 +234,9 @@ export class Game {
     this.audio.setTempoMultiplier(1.0);
     this.audio.playMusic(lvData.music, true);
 
-    this.save.saveCheckpoint(this.player.exportCheckpointData(this.levelIndex, this.campaignScore));
+    const cpData = this.player.exportCheckpointData(this.levelIndex, this.campaignScore);
+    if (!resetLifeUpgrades) this.save.saveLevelPowers(this.levelIndex, cpData); // ölümle kaybedilenleri buraya yazma
+    this.save.saveCheckpoint(cpData);
     this.setState(GAME_STATES.STAGE_INTRO);
     this.ui.syncHud(this);
     this._prefetchNext();
