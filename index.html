@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="Popeye BombMan by Jawk Games — A classic 50-level tactical nautical arcade bomb-maze game playable directly in any desktop or mobile browser.">
+  <meta name="theme-color" content="#101E36">
+  <title>Popeye BombMan — Jawk Games</title>
+  <link rel="icon" type="image/x-icon" href="./assets/icons/favicon.ico">
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/icons/favicon.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="./assets/icons/icon-192.png">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+  <div id="app-root">
+
+    <!-- ==================== 1. LOADING SCREEN ==================== -->
+    <section id="screen-loading" class="screen active">
+      <div class="loading-box wood-panel">
+        <img src="./assets/icons/popeye_emblem.png" alt="Popeye Emblem" class="loading-emblem">
+        <img src="./assets/logos/popeye_bombman_logo.png" alt="Popeye BombMan" class="loading-logo">
+        <p id="loading-status" class="loading-status" data-i18n="loading">Loading Nautical Arsenal...</p>
+        <div class="loading-bar-track">
+          <div id="loading-bar-fill" class="loading-bar-fill"></div>
+        </div>
+        <span id="loading-pct" class="loading-pct">0%</span>
+      </div>
+    </section>
+
+    <!-- ==================== 2. MAIN MENU SCREEN ==================== -->
+    <section id="screen-menu" class="screen">
+      <div class="menu-topbar">
+        <div class="menu-badge">
+          <img src="./assets/icons/app_icon.png" alt="Popeye BombMan Icon" class="menu-mini-icon">
+          <span data-i18n="developerCredit">Developed by Jawk Games</span>
+        </div>
+        <button id="btn-lang-quick" class="btn-brass sm" title="Language">EN</button>
+      </div>
+
+      <main class="menu-center">
+        <h1 class="sr-only">Popeye BombMan</h1>
+        <div class="menu-hero-wrap">
+          <img src="./assets/logos/popeye_bombman_logo.png" alt="Popeye BombMan — Developed by Jawk Games" class="menu-logo">
+        </div>
+
+        <nav class="menu-panel wood-panel" aria-label="Main Menu">
+          <div class="menu-btn-primary-row">
+            <button id="btn-new-game" class="btn-nautical primary lg" data-i18n="newGame">New Game</button>
+            <button id="btn-continue" class="btn-brass lg" data-i18n="continueGame">Continue</button>
+          </div>
+          <div class="menu-btn-grid">
+            <button id="btn-level-select" class="btn-nautical" data-i18n="levelSelect">Level Select</button>
+            <button id="btn-how-to-play" class="btn-nautical" data-i18n="howToPlay">How to Play</button>
+            <button id="btn-settings" class="btn-nautical" data-i18n="settings">Settings</button>
+            <button id="btn-high-scores" class="btn-nautical" data-i18n="highScores">High Scores</button>
+            <button id="btn-credits" class="btn-nautical" data-i18n="credits">Credits</button>
+            <button id="btn-fullscreen" class="btn-nautical" data-i18n="fullscreen">Fullscreen</button>
+          </div>
+        </nav>
+      </main>
+    </section>
+
+    <!-- ==================== 3. LEVEL SELECT (10 WORLDS / 50 LEVELS + BONUSES) ==================== -->
+    <section id="screen-level-select" class="screen">
+      <div class="subscreen-shell wood-panel">
+        <header class="subscreen-header">
+          <button id="btn-ls-back" class="btn-brass sm" data-i18n="back">Back</button>
+          <h2 data-i18n="selectStage">Select World &amp; Stage</h2>
+          <div class="header-spacer"></div>
+        </header>
+
+        <div id="world-tabs" class="world-tabs" role="tablist"></div>
+
+        <div class="ls-world-banner">
+          <h3 id="ls-world-title">World 1: Sunny Harbor</h3>
+          <span id="ls-world-progress" class="ls-world-progress">0/5 (0%)</span>
+        </div>
+
+        <div id="level-grid" class="level-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. HOW TO PLAY ==================== -->
+    <section id="screen-how-to-play" class="screen">
+      <div class="subscreen-shell wood-panel scrollable">
+        <header class="subscreen-header">
+          <button id="btn-htp-back" class="btn-brass sm" data-i18n="back">Back</button>
+          <h2 data-i18n="howToPlay">How to Play</h2>
+          <div class="header-spacer"></div>
+        </header>
+
+        <div class="htp-content">
+          <div class="htp-block">
+            <h3 data-i18n="htpRulesTitle">Classic Rules</h3>
+            <ul id="htp-rules-list" class="htp-list"></ul>
+          </div>
+
+          <div class="htp-block">
+            <h3 data-i18n="htpControlsTitle">Controls</h3>
+            <p class="htp-ctrl-line" data-i18n="htpDesktop"></p>
+            <p class="htp-ctrl-line" data-i18n="htpMobile"></p>
+          </div>
+
+          <div class="htp-block">
+            <h3 data-i18n="htpPowerupsTitle">Nautical Power-Ups</h3>
+            <div id="htp-powerups-grid" class="htp-grid"></div>
+          </div>
+
+          <div class="htp-block">
+            <h3 data-i18n="htpEnemiesTitle">Enemy Roster</h3>
+            <div id="htp-enemies-grid" class="htp-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. SETTINGS ==================== -->
+    <section id="screen-settings" class="screen">
+      <div class="subscreen-shell wood-panel scrollable">
+        <header class="subscreen-header">
+          <button id="btn-settings-back" class="btn-brass sm" data-i18n="back">Back</button>
+          <h2 data-i18n="settings">Settings</h2>
+          <div class="header-spacer"></div>
+        </header>
+
+        <div class="settings-sections">
+          <div class="settings-card">
+            <h3 data-i18n="audioSettings">Audio</h3>
+            <label class="set-row">
+              <span data-i18n="musicVolume">Music Volume</span>
+              <div class="range-wrap">
+                <input type="range" id="set-music-vol" min="0" max="100" value="65">
+                <span id="set-music-val">65%</span>
+              </div>
+            </label>
+            <label class="set-row">
+              <span data-i18n="sfxVolume">SFX Volume</span>
+              <div class="range-wrap">
+                <input type="range" id="set-sfx-vol" min="0" max="100" value="80">
+                <span id="set-sfx-val">80%</span>
+              </div>
+            </label>
+          </div>
+
+          <div class="settings-card">
+            <h3 data-i18n="displaySettings">Display &amp; Gameplay</h3>
+            <label class="set-row">
+              <span data-i18n="language">Language</span>
+              <select id="set-lang" class="nautical-select">
+                <option value="en">English</option>
+                <option value="tr">Türkçe</option>
+              </select>
+            </label>
+            <label class="set-row toggle">
+              <span data-i18n="screenShake">Screen Shake</span>
+              <input type="checkbox" id="set-shake" checked>
+            </label>
+            <label class="set-row toggle">
+              <span data-i18n="reducedMotion">Reduced Motion</span>
+              <input type="checkbox" id="set-reduced-motion">
+            </label>
+            <label class="set-row toggle">
+              <span data-i18n="accessibilityMode">Accessibility Mode</span>
+              <input type="checkbox" id="set-accessibility">
+            </label>
+          </div>
+
+          <div class="settings-card">
+            <h3 data-i18n="touchSettings">Mobile Touch Controls</h3>
+            <label class="set-row">
+              <span data-i18n="touchSize">Button Size</span>
+              <div class="range-wrap">
+                <input type="range" id="set-touch-size" min="75" max="135" value="100">
+                <span id="set-touch-size-val">100%</span>
+              </div>
+            </label>
+            <label class="set-row">
+              <span data-i18n="touchOpacity">Button Opacity</span>
+              <div class="range-wrap">
+                <input type="range" id="set-touch-opacity" min="35" max="100" value="82">
+                <span id="set-touch-opacity-val">82%</span>
+              </div>
+            </label>
+            <label class="set-row toggle">
+              <span data-i18n="leftHanded">Left-Handed Layout</span>
+              <input type="checkbox" id="set-left-handed">
+            </label>
+            <label class="set-row toggle">
+              <span data-i18n="vibration">Haptic Vibration</span>
+              <input type="checkbox" id="set-vibration" checked>
+            </label>
+          </div>
+
+          <div class="settings-card">
+            <div class="set-card-head">
+              <h3 data-i18n="keyBindings">Desktop Key Remapping</h3>
+              <button id="btn-reset-keys" class="btn-brass sm" data-i18n="resetKeys">Reset Default Keys</button>
+            </div>
+            <div id="keybind-list" class="keybind-list"></div>
+          </div>
+
+          <div class="settings-card danger">
+            <h3 data-i18n="dangerZone">Save Data</h3>
+            <button id="btn-reset-progress" class="btn-danger" data-i18n="resetProgress">Reset All Progress</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. HIGH SCORES ==================== -->
+    <section id="screen-high-scores" class="screen">
+      <div class="subscreen-shell wood-panel scrollable">
+        <header class="subscreen-header">
+          <button id="btn-hs-back" class="btn-brass sm" data-i18n="back">Back</button>
+          <h2 data-i18n="highScores">High Scores</h2>
+          <div class="header-spacer"></div>
+        </header>
+
+        <div class="hs-wrap">
+          <table class="hs-table">
+            <thead>
+              <tr>
+                <th data-i18n="rank">#</th>
+                <th data-i18n="stageCol">Stage</th>
+                <th data-i18n="scoreCol">Score</th>
+                <th data-i18n="dateCol">Date</th>
+              </tr>
+            </thead>
+            <tbody id="highscores-tbody"></tbody>
+          </table>
+          <p id="highscores-empty" class="hs-empty" data-i18n="noHighScores">No high scores yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. CREDITS ==================== -->
+    <section id="screen-credits" class="screen">
+      <div class="subscreen-shell wood-panel scrollable">
+        <header class="subscreen-header">
+          <button id="btn-credits-back" class="btn-brass sm" data-i18n="back">Back</button>
+          <h2 data-i18n="credits">Credits</h2>
+          <div class="header-spacer"></div>
+        </header>
+
+        <div class="credits-content">
+          <img src="./assets/logos/popeye_bombman_logo.png" alt="Popeye BombMan Logo" class="credits-logo">
+          <div id="credits-paragraphs" class="credits-paragraphs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. GAMEPLAY SCREEN + HUD + TOUCH CONTROLS ==================== -->
+    <section id="screen-game" class="screen">
+      <!-- Top Wooden Nautical HUD -->
+      <header id="game-hud" class="game-hud">
+        <div class="hud-left">
+          <div id="hud-popeye-portrait" class="hud-portrait" aria-hidden="true"></div>
+          <div class="hud-stage-block">
+            <span id="hud-world" class="hud-stage-tag">W1-1 (#1)</span>
+            <div id="hud-active-powerups" class="hud-active-powerups"></div>
+          </div>
+        </div>
+
+        <div class="hud-stats">
+          <div class="hud-stat"><span class="hud-ico ico-trophy"></span><div><small data-i18n="score">Score</small><strong id="hud-score">0</strong></div></div>
+          <div class="hud-stat hide-sm"><span class="hud-ico ico-star"></span><div><small data-i18n="highScore">Best</small><strong id="hud-highscore">0</strong></div></div>
+          <div class="hud-stat"><span class="hud-ico ico-clock"></span><div><small data-i18n="time">Time</small><strong id="hud-time">200</strong></div></div>
+          <div class="hud-stat"><span class="hud-ico ico-life"></span><div><small data-i18n="lives">Lives</small><strong id="hud-lives">3</strong></div></div>
+          <div class="hud-stat"><span class="hud-ico ico-enemy"></span><div><small data-i18n="enemies">Foes</small><strong id="hud-enemies">5</strong></div></div>
+          <div class="hud-stat compact"><span class="hud-ico ico-bomb"></span><strong id="hud-bombs">1</strong></div>
+          <div class="hud-stat compact"><span class="hud-ico ico-fire"></span><strong id="hud-fire">1</strong></div>
+          <div class="hud-stat compact hide-xs"><span class="hud-ico ico-boot"></span><strong id="hud-speed">1</strong></div>
+        </div>
+
+        <div class="hud-actions">
+          <button id="hud-btn-mute" class="hud-icon-btn ico-sound" title="Sound" aria-label="Toggle Sound"></button>
+          <button id="hud-btn-fullscreen" class="hud-icon-btn ico-fs" title="Fullscreen" aria-label="Fullscreen"></button>
+          <button id="hud-btn-pause" class="hud-icon-btn ico-pause" title="Pause" aria-label="Pause"></button>
+        </div>
+      </header>
+
+      <!-- Responsive Playfield Wrapper -->
+      <div class="playfield-stage">
+        <div class="canvas-frame">
+          <canvas id="game-canvas" width="720" height="624"></canvas>
+
+          <!-- Stage Intro Banner Overlay -->
+          <div id="overlay-intro" class="game-overlay">
+            <div class="intro-banner wood-panel">
+              <span id="intro-kicker" class="intro-kicker">WORLD 1 • STAGE 1</span>
+              <h2 id="intro-title">Sunny Harbor — Morning Pier</h2>
+              <p id="intro-sub" data-i18n="getReady">GET READY, SAILOR!</p>
+            </div>
+          </div>
+
+          <!-- Pause Menu Overlay -->
+          <div id="overlay-pause" class="game-overlay">
+            <div class="modal-box wood-panel">
+              <h2 data-i18n="paused">PAUSED</h2>
+              <div class="modal-buttons">
+                <button id="btn-pause-resume" class="btn-nautical primary" data-i18n="resume">Resume</button>
+                <button id="btn-pause-restart" class="btn-nautical" data-i18n="restartLevel">Restart Stage</button>
+                <button id="btn-pause-settings" class="btn-nautical" data-i18n="settings">Settings</button>
+                <button id="btn-pause-menu" class="btn-brass" data-i18n="mainMenu">Main Menu</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Level Complete Overlay -->
+          <div id="overlay-clear" class="game-overlay">
+            <div class="modal-box wide wood-panel">
+              <img src="./assets/backgrounds/victory_illustration.png" alt="Popeye Victory" class="modal-art">
+              <h2 data-i18n="stageComplete">STAGE COMPLETE!</h2>
+              <p id="clear-stage-label" class="modal-sub">World 1 — Stage 1</p>
+              <div id="clear-stars" class="stars-row"></div>
+              <div class="summary-grid">
+                <div><span data-i18n="scoreEarned">Stage Score</span><strong id="clear-score">0</strong></div>
+                <div><span data-i18n="timeBonus">Time Bonus</span><strong id="clear-time-bonus">+0</strong></div>
+                <div><span data-i18n="enemiesDefeated">Enemies Defeated</span><strong id="clear-enemies">0</strong></div>
+              </div>
+              <div class="modal-buttons row">
+                <button id="btn-clear-next" class="btn-nautical primary" data-i18n="nextLevel">Next Stage</button>
+                <button id="btn-clear-replay" class="btn-nautical" data-i18n="replay">Replay</button>
+                <button id="btn-clear-menu" class="btn-brass" data-i18n="mainMenu">Main Menu</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bonus Complete Overlay -->
+          <div id="overlay-bonus-complete" class="game-overlay">
+            <div class="modal-box wide wood-panel">
+              <img src="./assets/backgrounds/victory_illustration.png" alt="Bonus Complete" class="modal-art">
+              <h2 data-i18n="bonusComplete">BONUS COMPLETE!</h2>
+              <div class="summary-grid">
+                <div><span data-i18n="scoreEarned">Bonus Score</span><strong id="bonus-score">+0</strong></div>
+                <div><span data-i18n="enemiesDefeated">Enemies Defeated</span><strong id="bonus-enemies">0</strong></div>
+              </div>
+              <div class="modal-buttons row">
+                <button id="btn-bonus-next" class="btn-nautical primary" data-i18n="nextLevel">Next Stage</button>
+                <button id="btn-bonus-menu" class="btn-brass" data-i18n="mainMenu">Main Menu</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Game Over Overlay -->
+          <div id="overlay-gameover" class="game-overlay">
+            <div class="modal-box wide wood-panel">
+              <img src="./assets/backgrounds/gameover_illustration.png" alt="Game Over" class="modal-art">
+              <h2 class="text-danger" data-i18n="gameOver">GAME OVER</h2>
+              <div class="summary-grid">
+                <div><span data-i18n="finalScore">Final Score</span><strong id="go-final-score">0</strong></div>
+                <div><span data-i18n="highScore">High Score</span><strong id="go-high-score">0</strong></div>
+                <div><span data-i18n="highestLevel">Highest Stage</span><strong id="go-highest-level">Stage 1</strong></div>
+              </div>
+              <div class="modal-buttons row">
+                <button id="btn-go-retry" class="btn-nautical primary" data-i18n="retry">Retry Stage</button>
+                <button id="btn-go-continue" class="btn-brass" data-i18n="continueCheckpoint">Continue Voyage</button>
+                <button id="btn-go-menu" class="btn-nautical" data-i18n="mainMenu">Main Menu</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Final Campaign Victory Overlay (Level 50!) -->
+          <div id="overlay-victory" class="game-overlay">
+            <div class="modal-box wide wood-panel victory-box">
+              <img src="./assets/backgrounds/campaign_complete.png" alt="Campaign Complete Celebration" class="modal-art tall">
+              <h2 class="text-gold" data-i18n="campaignVictory">CAMPAIGN COMPLETE!</h2>
+              <p class="modal-sub" data-i18n="victorySubtitle">You conquered all 50 stages across the Seven Seas!</p>
+              <div class="summary-grid">
+                <div><span data-i18n="totalScore">Total Score</span><strong id="vic-total-score">0</strong></div>
+                <div><span data-i18n="totalStars">Total Stars</span><strong id="vic-total-stars">0 / 150</strong></div>
+                <div><span data-i18n="stagesCleared">Stages Cleared</span><strong id="vic-stages-cleared">50 / 50</strong></div>
+              </div>
+              <p class="vic-credits" data-i18n="developerCredit">Developed by Jawk Games</p>
+              <div class="modal-buttons row">
+                <button id="btn-vic-play-again" class="btn-nautical primary" data-i18n="playAgain">New Voyage</button>
+                <button id="btn-vic-menu" class="btn-brass" data-i18n="mainMenu">Main Menu</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Glass-Dome Multi-Touch Controls (Non-obstructing dock below/beside arena!) -->
+      <div id="touch-controls" class="touch-controls" aria-label="Touch Controls">
+        <div class="touch-dpad">
+          <button class="touch-btn up" data-touch-action="up" aria-label="Move Up">
+            <img src="./assets/ui/touch_up.png" alt="Up" draggable="false">
+          </button>
+          <button class="touch-btn left" data-touch-action="left" aria-label="Move Left">
+            <img src="./assets/ui/touch_left.png" alt="Left" draggable="false">
+          </button>
+          <button class="touch-btn right" data-touch-action="right" aria-label="Move Right">
+            <img src="./assets/ui/touch_right.png" alt="Right" draggable="false">
+          </button>
+          <button class="touch-btn down" data-touch-action="down" aria-label="Move Down">
+            <img src="./assets/ui/touch_down.png" alt="Down" draggable="false">
+          </button>
+        </div>
+
+        <div class="touch-actions">
+          <button class="touch-btn sm" data-touch-action="pause" aria-label="Pause">
+            <img src="./assets/ui/touch_pause.png" alt="Pause" draggable="false">
+          </button>
+          <button id="touch-btn-remote" class="touch-btn md" data-touch-action="remote" aria-label="Remote Detonate">
+            <img src="./assets/ui/touch_remote.png" alt="Remote" draggable="false">
+          </button>
+          <button class="touch-btn lg" data-touch-action="bomb" aria-label="Place Bomb">
+            <img src="./assets/ui/touch_bomb.png" alt="Bomb" draggable="false">
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reset Progress Confirmation Modal -->
+    <div id="modal-reset-confirm" class="game-overlay global-modal">
+      <div class="modal-box wood-panel">
+        <h2 data-i18n="resetConfirmTitle">Reset All Progress?</h2>
+        <p class="modal-body" data-i18n="resetConfirmBody"></p>
+        <div class="modal-buttons row">
+          <button id="btn-reset-confirm" class="btn-danger" data-i18n="confirm">Yes, Reset</button>
+          <button id="btn-reset-cancel" class="btn-nautical" data-i18n="cancel">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

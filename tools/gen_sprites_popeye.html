@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Popeye Sprite Generator</title></head>
+<body style="margin:0;background:transparent;">
+<canvas id="sheet" width="640" height="448"></canvas>
+<canvas id="expr" width="576" height="96"></canvas>
+<script>
+// High-craft 2D Cartoon Popeye (1929 Public-Domain Classic Sailor Design)
+// Consistent #101E36 thick navy outlines, upper-left warm lighting, glossy cartoon shading.
+const INK = '#101E36';
+const SKIN = '#F8BE92';
+const SKIN_HI = '#FFD9BA';
+const SKIN_SH = '#D89062';
+const NAVY = '#1A2D4F';
+const NAVY_HI = '#2B4878';
+const NAVY_SH = '#0E1A30';
+const RED = '#D9342B';
+const RED_HI = '#F6594E';
+const GOLD = '#F7C948';
+const GOLD_SH = '#C78E18';
+const CAP_W = '#F8FAFC';
+const CAP_SH = '#C3D3E6';
+const PIPE_W = '#DFB256';
+const PIPE_SH = '#9F6D22';
+const PANTS = '#205295';
+const PANTS_SH = '#133362';
+const BOOT = '#2B1F1E';
+const GREEN = '#27B858';
+const GREEN_HI = '#7DF29E';
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+}
+
+function drawAnchorTattoo(ctx, x, y, scale=1, rot=0) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(rot);
+  ctx.scale(scale, scale);
+  ctx.strokeStyle = '#183459';
+  ctx.fillStyle = '#183459';
+  ctx.lineWidth = 1.6;
+  ctx.lineCap = 'round';
+  // stem
+  ctx.beginPath();
+  ctx.moveTo(0, -4.5); ctx.lineTo(0, 4.5);
+  ctx.moveTo(-3, -2); ctx.lineTo(3, -2);
+  ctx.stroke();
+  // ring
+  ctx.beginPath();
+  ctx.arc(0, -5.3, 1.3, 0, Math.PI*2);
+  ctx.stroke();
+  // fluke arc
+  ctx.beginPath();
+  ctx.arc(0, 1.6, 3.6, 0.25, Math.PI - 0.25);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawMuscularArm(ctx, sx, sy, ex, ey, dirX=1, showTattoo=true, scale=1) {
+  ctx.save();
+  const dx = ex - sx, dy = ey - sy;
+  const ang = Math.atan2(dy, dx);
+  const len = Math.hypot(dx, dy);
+  ctx.translate(sx, sy);
+  ctx.rotate(ang);
+
+  // Upper navy sleeve
+  ctx.fillStyle = NAVY;
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 2.4;
+  roundRect(ctx, -3, -4.5*scale, len*0.42, 9*scale, 4);
+  ctx.fill(); ctx.stroke();
+
+  // Oversized muscular Popeye forearm!
+  const fx = len*0.32;
+  const fw = len*0.64;
+  const grad = ctx.createLinearGradient(fx, -7*scale, fx, 7*scale);
+  grad.addColorStop(0, SKIN_HI);
+  grad.addColorStop(0.55, SKIN);
+  grad.addColorStop(1, SKIN_SH);
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.ellipse(fx + fw*0.5, 0, fw*0.58, 6.4*scale, 0, 0, Math.PI*2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Anchor tattoo on forearm
+  if (showTattoo) {
+    drawAnchorTattoo(ctx, fx + fw*0.44, 0.4, 0.72*scale, 0);
+  }
+
+  // Big clenched sailor fist
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.arc(len, 0, 5.4*scale, 0, Math.PI*2);
+  ctx.fill(); ctx.stroke();
+  // knuckle line
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.arc(len + 1, 0, 2.6*scale, -0.9, 0.9);
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+function drawSailorCap(ctx, cx, cy, tilt=0, facing='down', popOffset=0) {
+  ctx.save();
+  ctx.translate(cx, cy + popOffset);
+  ctx.rotate(tilt);
+
+  // Cap crown (glossy white puff)
+  const capGrad = ctx.createLinearGradient(-14, -14, 12, 6);
+  capGrad.addColorStop(0, '#FFFFFF');
+  capGrad.addColorStop(0.65, CAP_W);
+  capGrad.addColorStop(1, CAP_SH);
+  ctx.fillStyle = capGrad;
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 2.6;
+
+  ctx.beginPath();
+  ctx.moveTo(-13, 1);
+  ctx.bezierCurveTo(-17, -10, -8, -15, 2, -14);
+  ctx.bezierCurveTo(13, -13, 17, -5, 13, 2);
+  ctx.closePath();
+  ctx.fill(); ctx.stroke();
+
+  // Specular shine on crown
+  ctx.fillStyle = 'rgba(255,255,255,0.85)';
+  ctx.beginPath();
+  ctx.ellipse(-4, -8.5, 5.5, 2.4, -0.25, 0, Math.PI*2);
+  ctx.fill();
+
+  // Navy hatband
+  ctx.fillStyle = NAVY;
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  ctx.roundRect(-13.5, -1.5, 27, 5, 2.5);
+  ctx.fill(); ctx.stroke();
+
+  // Visor brim
+  if (facing !== 'up') {
+    const vx = facing === 'left' ? -6 : (facing === 'right' ? 6 : 0);
+    ctx.fillStyle = facing === 'down' ? '#E4EDF7' : CAP_W;
+    ctx.beginPath();
+    ctx.ellipse(vx, 3.2, 12.5, 3.6, facing === 'left' ? -0.1 : (facing === 'right' ? 0.1 : 0), 0, Math.PI*2);
+    ctx.fill(); ctx.stroke();
+  }
+
+  // Small brass cap pin
+  ctx.fillStyle = GOLD;
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.arc(facing === 'left' ? -7 : 7, 1, 2.2, 0, Math.PI*2);
+  ctx.fill(); ctx.stroke();
+
+  ctx.restore();
+}
+
+function drawPipe(ctx, x, y, dir=1, puffPhase=0) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(dir, 1);
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 2.0;
+
+  // Stem
+  ctx.fillStyle = '#C9953B';
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(10, -2.5);
+  ctx.lineTo(10.5, -0.2);
+  ctx.lineTo(0.5, 2.2);
+  ctx.closePath();
+  ctx.fill(); ctx.stroke();
+
+  // Corncob bowl
+  const bGrad = ctx.createLinearGradient(8, -8, 15, -1);
+  bGrad.addColorStop(0, '#F5D67B');
+  bGrad.addColorStop(0.6, PIPE_W);
+  bGrad.addColorStop(1, PIPE_SH);
+  ctx.fillStyle = bGrad;
+  ctx.beginPath();
+  ctx.roundRect(8.5, -8.5, 6.2, 7.6, 1.8);
+  ctx.fill(); ctx.stroke();
+
+  // Corn texture dots
+  ctx.fillStyle = '#8F5B16';
+  ctx.fillRect(10.3, -6.5, 1.2, 1.2);
+  ctx.fillRect(12.2, -5.0, 1.2, 1.2);
+  ctx.fillRect(10.4, -3.6, 1.2, 1.2);
+
+  // Subtle cartoon smoke puff
+  if (puffPhase > 0) {
+    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    ctx.strokeStyle = 'rgba(16,30,54,0.45)';
+    ctx.lineWidth = 1.2;
+    const py = -11 - puffPhase * 3.5;
+    const pr = 2.2 + puffPhase * 1.1;
+    ctx.beginPath();
+    ctx.arc(12 + puffPhase * 1.6, py, pr, 0, Math.PI*2);
+    ctx.fill(); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawMiniBomb(ctx, x, y, r=7.5, lit=true, remote=false) {
+  ctx.save();
+  ctx.translate(x, y);
+  const g = ctx.createRadialGradient(-r*0.35, -r*0.35, r*0.1, 0, 0, r);
+  g.addColorStop(0, '#5A6778');
+  g.addColorStop(0.35, '#26303D');
+  g.addColorStop(1, '#0F151E');
+  ctx.fillStyle = g;
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  ctx.arc(0, 0, r, 0, Math.PI*2);
+  ctx.fill(); ctx.stroke();
+
+  // Specular dot
+  ctx.fillStyle = 'rgba(255,255,255,0.75)';
+  ctx.beginPath();
+  ctx.ellipse(-r*0.34, -r*0.34, r*0.24, r*0.15, -0.5, 0, Math.PI*2);
+  ctx.fill();
+
+  // Brass collar
+  ctx.fillStyle = GOLD;
+  ctx.fillRect(-3.2, -r-2.2, 6.4, 3.6);
+  ctx.strokeRect(-3.2, -r-2.2, 6.4, 3.6);
+
+  // Spark
+  if (lit) {
+    ctx.fillStyle = '#FFF066';
+    ctx.strokeStyle = '#FF6A1A';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    for (let i = 0; i < 8; i++) {
+      const a = (i * Math.PI) / 4;
+      const rad = i % 2 === 0 ? 5.2 : 2.1;
+      const px = 2 + Math.cos(a) * rad;
+      const py = -r - 5 + Math.sin(a) * rad;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawSpinachCan(ctx, x, y, squeeze=0) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(1 - squeeze*0.2, 1 + squeeze*0.18);
+  const g = ctx.createLinearGradient(-6, -8, 6, 8);
+  g.addColorStop(0, '#5EE885');
+  g.addColorStop(0.5, GREEN);
+  g.addColorStop(1, '#126D32');
+  ctx.fillStyle = g;
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 2.0;
+  roundRect(ctx, -6, -8, 12, 16, 2.5);
+  ctx.fill(); ctx.stroke();
+
+  // Top silver rim
+  ctx.fillStyle = '#D9E4EE';
+  ctx.beginPath();
+  ctx.ellipse(0, -7.5, 6, 2.2, 0, 0, Math.PI*2);
+  ctx.fill(); ctx.stroke();
+
+  // Yellow label band & leaf icon
+  ctx.fillStyle = '#FFF2A6';
+  ctx.fillRect(-5.2, -3.5, 10.4, 7);
+  ctx.fillStyle = '#18853D';
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 3.2, 2.1, -0.4, 0, Math.PI*2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawPopeyeFrame(ctx, ox, oy, opts={}) {
+  const {
+    facing = 'down',
+    step = 0,          // -1, 0, 1
+    bob = 0,
+    expr = 'normal',   // normal, grin, spinach, surprised, dizzy, victory
+    action = 'none',   // none, place, remote, spinach, powerup, damage, death, victory, celebrate, level_clear
+    actionPhase = 0,
+    invincible = false
+  } = opts;
+
+  ctx.save();
+  ctx.translate(ox + 32, oy + 36);
+  ctx.scale(0.87, 0.87);
+
+  // Invincibility golden aura behind character
+  if (invincible || action === 'spinach' && actionPhase >= 2) {
+    const auraR = 26 + (actionPhase % 2) * 2.5;
+    const aura = ctx.createRadialGradient(0, 2, 6, 0, 2, auraR);
+    aura.addColorStop(0, 'rgba(255,244,128,0.85)');
+    aura.addColorStop(0.55, 'rgba(90,238,132,0.55)');
+    aura.addColorStop(1, 'rgba(255,220,70,0)');
+    ctx.fillStyle = aura;
+    ctx.beginPath();
+    ctx.arc(0, 2, auraR, 0, Math.PI*2);
+    ctx.fill();
+  }
+
+  // Ground shadow
+  if (action !== 'death' || actionPhase < 4) {
+    ctx.fillStyle = 'rgba(16,30,54,0.28)';
+    ctx.beginPath();
+    ctx.ellipse(0, 25, 15, 5.2, 0, 0, Math.PI*2);
+    ctx.fill();
+  }
+
+  // Death spin / vanish handling
+  if (action === 'death') {
+    if (actionPhase === 5) {
+      // Comedic puff cloud + floating cap + spinning stars
+      for (let i = 0; i < 6; i++) {
+        const a = (i * Math.PI) / 3 + 0.3;
+        ctx.fillStyle = 'rgba(248,250,252,0.92)';
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(Math.cos(a)*11, 2 + Math.sin(a)*8, 7.5, 0, Math.PI*2);
+        ctx.fill(); ctx.stroke();
+      }
+      drawSailorCap(ctx, 2, -14, 0.38, 'down', 0);
+      drawStars(ctx, 0, -2, 3, 15);
+      ctx.restore();
+      return;
+    }
+    const spinAngles = [0, 0.25, -0.35, 0.65, -0.9];
+    const scales = [1, 0.96, 0.9, 0.78, 0.55];
+    ctx.translate(0, actionPhase * 1.5);
+    ctx.rotate(spinAngles[actionPhase] || 0);
+    ctx.scale(scales[actionPhase] || 0.5, scales[actionPhase] || 0.5);
+  }
+
+  const yBob = bob;
+  const legL = step * 4.5;
+  const legR = -step * 4.5;
+
+  // --- LEGS & BOOTS ---
+  ctx.lineWidth = 2.5;
+  ctx.strokeStyle = INK;
+  if (facing === 'left' || facing === 'right') {
+    const dir = facing === 'right' ? 1 : -1;
+    // Back leg
+    ctx.fillStyle = PANTS_SH;
+    roundRect(ctx, -4 - legL*0.6, 11 + yBob, 8, 10, 3);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = BOOT;
+    roundRect(ctx, -5 - legL*0.6 + dir*1.5, 19 + yBob, 10, 6, 3);
+    ctx.fill(); ctx.stroke();
+    // Front leg
+    ctx.fillStyle = PANTS;
+    roundRect(ctx, -4 + legL*0.8, 11 + yBob, 8.5, 10, 3);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = BOOT;
+    roundRect(ctx, -5 + legL*0.8 + dir*2, 19 + yBob, 11, 6, 3);
+    ctx.fill(); ctx.stroke();
+  } else {
+    // Left & Right legs
+    ctx.fillStyle = PANTS;
+    roundRect(ctx, -10.5, 11 + yBob + Math.min(0, legL*0.4), 8.5, 10, 3);
+    ctx.fill(); ctx.stroke();
+    roundRect(ctx, 2, 11 + yBob + Math.min(0, legR*0.4), 8.5, 10, 3);
+    ctx.fill(); ctx.stroke();
+
+    // Boots
+    ctx.fillStyle = BOOT;
+    roundRect(ctx, -12, 19 + yBob + Math.min(0, legL*0.4), 10.5, 6.2, 3);
+    ctx.fill(); ctx.stroke();
+    roundRect(ctx, 1.5, 19 + yBob + Math.min(0, legR*0.4), 10.5, 6.2, 3);
+    ctx.fill(); ctx.stroke();
+  }
+
+  // --- TORSO (Classic Navy Sailor Shirt + Red Collar + Gold Buttons) ---
+  const tGrad = ctx.createLinearGradient(-12, -2, 12, 14);
+  tGrad.addColorStop(0, NAVY_HI);
+  tGrad.addColorStop(0.55, NAVY);
+  tGrad.addColorStop(1, NAVY_SH);
+  ctx.fillStyle = tGrad;
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 2.6;
+
+  const torsoW = (facing === 'left' || facing === 'right') ? 19 : 25;
+  const bulge = (action === 'spinach' && actionPhase >= 2) || action === 'powerup' ? 2.5 : 0;
+  roundRect(ctx, -(torsoW+bulge)/2, -2 + yBob, torsoW+bulge, 15.5, 6);
+  ctx.fill(); ctx.stroke();
+
+  // Red nautical collar
+  ctx.fillStyle = RED;
+  ctx.beginPath();
+  if (facing === 'up') {
+    // Square sailor flap on back
+    ctx.roundRect(-10.5, -2.5 + yBob, 21, 9.5, 2.5);
+    ctx.fill(); ctx.stroke();
+    // White trim stripe on flap
+    ctx.strokeStyle = '#FFF5DC';
+    ctx.lineWidth = 1.4;
+    ctx.strokeRect(-8, 0 + yBob, 16, 4.8);
+  } else {
+    ctx.moveTo(-10, -2 + yBob);
+    ctx.lineTo(0, 6.5 + yBob);
+    ctx.lineTo(10, -2 + yBob);
+    ctx.lineTo(7, -4.5 + yBob);
+    ctx.lineTo(0, 1.5 + yBob);
+    ctx.lineTo(-7, -4.5 + yBob);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+
+    // Brass buttons
+    ctx.fillStyle = GOLD;
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.arc(0, 8.2 + yBob, 2.1, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 12.2 + yBob, 2.1, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+  }
+
+  // --- BACK ARM (when side facing) ---
+  if (facing === 'right') {
+    drawMuscularArm(ctx, 4, 2 + yBob, 14 - step*4, 9 + yBob, 1, false, 0.85);
+  } else if (facing === 'left') {
+    drawMuscularArm(ctx, -4, 2 + yBob, -14 + step*4, 9 + yBob, -1, false, 0.85);
+  }
+
+  // --- HEAD (Classic 1929 Popeye Proportions: Square Chin, Squinting Eye, Pipe) ---
+  const headY = -12.5 + yBob;
+  const headGrad = ctx.createRadialGradient(-5, headY - 4, 2, 0, headY, 15);
+  headGrad.addColorStop(0, SKIN_HI);
+  headGrad.addColorStop(0.65, SKIN);
+  headGrad.addColorStop(1, SKIN_SH);
+  ctx.fillStyle = headGrad;
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 2.6;
+
+  if (facing === 'up') {
+    // Back of head + ears
+    ctx.beginPath();
+    ctx.ellipse(-12, headY + 1, 3, 4.2, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(12, headY + 1, 3, 4.2, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(0, headY, 12, 11, 0, 0, Math.PI*2);
+    ctx.fill(); ctx.stroke();
+  } else if (facing === 'left' || facing === 'right') {
+    const dir = facing === 'right' ? 1 : -1;
+    ctx.save();
+    ctx.scale(dir, 1);
+    // Ear
+    ctx.beginPath();
+    ctx.ellipse(-10, headY + 1, 3.2, 4.2, 0, 0, Math.PI*2);
+    ctx.fill(); ctx.stroke();
+    // Iconic protruding square Popeye jaw/chin + cranium
+    ctx.beginPath();
+    ctx.moveTo(-10, headY - 8);
+    ctx.bezierCurveTo(-11, headY + 7, -3, headY + 11, 5, headY + 11);
+    ctx.bezierCurveTo(13, headY + 11, 15, headY + 6, 12, headY + 2);
+    ctx.bezierCurveTo(13, headY - 4, 9, headY - 11, 0, headY - 11);
+    ctx.bezierCurveTo(-6, headY - 11, -10, headY - 9, -10, headY - 8);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+
+    // Rounded cartoon nose
+    ctx.fillStyle = '#F3A77E';
+    ctx.beginPath();
+    ctx.ellipse(10.5, headY + 0.5, 4.2, 3.1, 0.1, 0, Math.PI*2);
+    ctx.fill(); ctx.stroke();
+
+    // Characteristic wide/squint eye
+    drawFaceEye(ctx, 4.2, headY - 3.2, expr === 'dizzy' ? 'dizzy' : (expr === 'surprised' ? 'wide' : 'open'));
+    // Confident grin
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.arc(6.5, headY + 5.2, 4.5, 0.1, 1.35);
+    ctx.stroke();
+
+    // Corncob pipe sticking forward!
+    drawPipe(ctx, 8.5, headY + 4.8, 1, (step !== 0 || action === 'victory') ? 1 : 0);
+    ctx.restore();
+  } else {
+    // FRONT VIEW (down)
+    // Ears
+    ctx.beginPath(); ctx.ellipse(-12.5, headY + 1, 3.1, 4.2, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(12.5, headY + 1, 3.1, 4.2, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+
+    // Face with distinctive cleft square sailor chin
+    ctx.beginPath();
+    ctx.moveTo(-11.5, headY - 6);
+    ctx.bezierCurveTo(-12.5, headY + 3, -10.5, headY + 10.5, -3.5, headY + 11);
+    ctx.quadraticCurveTo(0, headY + 9.2, 3.5, headY + 11);
+    ctx.bezierCurveTo(10.5, headY + 10.5, 12.5, headY + 3, 11.5, headY - 6);
+    ctx.bezierCurveTo(10.5, headY - 12, -10.5, headY - 12, -11.5, headY - 6);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+
+    // Eyes: Left eye SQUINTING (classic Popeye trait!), Right eye bright & open!
+    if (expr === 'dizzy') {
+      drawFaceEye(ctx, -4.6, headY - 2.6, 'dizzy');
+      drawFaceEye(ctx, 4.6, headY - 2.6, 'dizzy');
+    } else if (expr === 'surprised') {
+      drawFaceEye(ctx, -4.6, headY - 2.6, 'wide');
+      drawFaceEye(ctx, 4.6, headY - 2.6, 'wide');
+    } else {
+      drawFaceEye(ctx, -4.6, headY - 2.5, 'squint');
+      drawFaceEye(ctx, 4.6, headY - 2.6, 'open');
+    }
+
+    // Expressive cartoon eyebrows
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 2.0;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-8.2, headY - 6.2); ctx.lineTo(-2.2, headY - 5.2);
+    ctx.moveTo(2.2, headY - 5.5); ctx.lineTo(8.2, headY - 6.8);
+    ctx.stroke();
+
+    // Bulbous sailor nose
+    ctx.fillStyle = '#F1A277';
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 2.0;
+    ctx.beginPath();
+    ctx.ellipse(0, headY + 1.0, 4.2, 3.0, 0, 0, Math.PI*2);
+    ctx.fill(); ctx.stroke();
+
+    // Mouth / Grin
+    if (expr === 'surprised' || action === 'damage') {
+      ctx.fillStyle = '#821D1D';
+      ctx.beginPath();
+      ctx.ellipse(0, headY + 6.4, 3.8, 3.2, 0, 0, Math.PI*2);
+      ctx.fill(); ctx.stroke();
+    } else if (expr === 'spinach' || expr === 'victory' || expr === 'grin') {
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.arc(0.5, headY + 4.8, 5.8, 0.15, Math.PI - 0.15);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+    } else {
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 2.0;
+      ctx.beginPath();
+      ctx.moveTo(-4.8, headY + 6.2);
+      ctx.quadraticCurveTo(1, headY + 8.5, 6.2, headY + 4.8);
+      ctx.stroke();
+    }
+
+    // Corncob pipe tucked cleanly in left corner of mouth!
+    if (action !== 'spinach' || actionPhase !== 1) {
+      drawPipe(ctx, -5.5, headY + 6.2, -1, (action === 'victory' || action === 'celebrate' || step === 1) ? 1 : 0);
+    }
+  }
+
+  // --- WHITE SAILOR CAP ---
+  const capPop = (action === 'damage' || action === 'death') ? -4 - actionPhase * 2 : (action === 'victory' && actionPhase % 2 === 1 ? -2.5 : 0);
+  const capTilt = facing === 'left' ? -0.1 : (facing === 'right' ? 0.1 : (action === 'victory' ? -0.14 : -0.06));
+  drawSailorCap(ctx, 0, headY - 8.5, capTilt, facing, capPop);
+
+  // --- FRONT ARMS & ACTION PROPS ---
+  const armScale = ((action === 'spinach' && actionPhase >= 2) || action === 'powerup') ? 1.24 : 1.0;
+
+  if (action === 'place') {
+    const downAmt = actionPhase === 1 ? 6 : (actionPhase === 2 ? 2 : 0);
+    drawMuscularArm(ctx, -10, 2 + yBob, -12, 11 + downAmt + yBob, -1, true, 1.0);
+    drawMuscularArm(ctx, 10, 2 + yBob, 11, 11 + downAmt + yBob, 1, true, 1.0);
+    drawMiniBomb(ctx, 0, 14 + downAmt + yBob, 7.2, true);
+  } else if (action === 'remote') {
+    drawMuscularArm(ctx, -10, 2 + yBob, -16, 10 + yBob, -1, true, 0.95);
+    drawMuscularArm(ctx, 10, 2 + yBob, 17, 2 - actionPhase*2 + yBob, 1, true, 1.0);
+    // Brass remote detonator box in right hand!
+    const rx = 18, ry = 1 - actionPhase*2 + yBob;
+    ctx.fillStyle = '#C98A2E';
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 2.0;
+    roundRect(ctx, rx - 5, ry - 4, 10, 9, 2);
+    ctx.fill(); ctx.stroke();
+    // Red plunger button
+    ctx.fillStyle = RED_HI;
+    ctx.beginPath();
+    ctx.arc(rx, ry - 5 + (actionPhase >= 1 ? 2 : 0), 3.2, 0, Math.PI*2);
+    ctx.fill(); ctx.stroke();
+    if (actionPhase >= 1) {
+      // Radio waves!
+      ctx.strokeStyle = '#FFE84D';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(rx, ry - 6, 6 + actionPhase*2, -Math.PI*0.85, -Math.PI*0.15); ctx.stroke();
+    }
+  } else if (action === 'spinach') {
+    if (actionPhase <= 1) {
+      drawMuscularArm(ctx, -10, 2 + yBob, -16, 8 + yBob, -1, true, 1.0);
+      drawMuscularArm(ctx, 10, 2 + yBob, 14, -4 + yBob, 1, true, 1.05);
+      drawSpinachCan(ctx, 16, -6 + yBob, actionPhase);
+      if (actionPhase === 1) {
+        // Green spinach arc flying into Popeye's mouth!
+        ctx.strokeStyle = GREEN;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(14, -13 + yBob);
+        ctx.quadraticCurveTo(6, -21 + yBob, 1, -8 + yBob);
+        ctx.stroke();
+      }
+    } else {
+      // Double bicep flex power pose!
+      drawMuscularArm(ctx, -10, 1 + yBob, -19, -8 + yBob, -1, true, 1.28);
+      drawMuscularArm(ctx, 10, 1 + yBob, 19, -8 + yBob, 1, true, 1.28);
+      drawSparkles(ctx, 0, -4, 4, 24);
+    }
+  } else if (action === 'powerup' || action === 'victory' || action === 'level_clear') {
+    const lift = actionPhase % 2 === 0 ? -10 : -14;
+    drawMuscularArm(ctx, -10, 1 + yBob, -19, lift + yBob, -1, true, armScale);
+    drawMuscularArm(ctx, 10, 1 + yBob, 19, lift + yBob, 1, true, armScale);
+    drawSparkles(ctx, 0, -8, 4, 23);
+  } else if (action === 'celebrate') {
+    drawMuscularArm(ctx, -10, 1 + yBob, -19, -11 + yBob, -1, true, 1.12);
+    drawMuscularArm(ctx, 10, 1 + yBob, 17, -12 + yBob, 1, true, 1.12);
+    // Golden anchor trophy held high!
+    ctx.save();
+    ctx.translate(0, -24 + (actionPhase % 2) * -2);
+    ctx.strokeStyle = INK;
+    ctx.fillStyle = GOLD;
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(0, 0, 8, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    drawAnchorTattoo(ctx, 0, 0.5, 1.0, 0);
+    ctx.restore();
+    drawSparkles(ctx, 0, -14, 5, 25);
+  } else if (action === 'damage') {
+    drawMuscularArm(ctx, -10, 1 + yBob, -20, -4 + yBob, -1, true, 1.0);
+    drawMuscularArm(ctx, 10, 1 + yBob, 20, -4 + yBob, 1, true, 1.0);
+    drawStars(ctx, 0, -24, 3, 12);
+  } else if (facing === 'down') {
+    drawMuscularArm(ctx, -10, 2 + yBob, -17, 10 + step*3.5 + yBob, -1, true, 1.0);
+    drawMuscularArm(ctx, 10, 2 + yBob, 17, 10 - step*3.5 + yBob, 1, true, 1.0);
+  } else if (facing === 'up') {
+    drawMuscularArm(ctx, -10, 2 + yBob, -17, 10 - step*3.5 + yBob, -1, false, 1.0);
+    drawMuscularArm(ctx, 10, 2 + yBob, 17, 10 + step*3.5 + yBob, 1, false, 1.0);
+  } else if (facing === 'right') {
+    drawMuscularArm(ctx, -3, 2 + yBob, 11 + step*5, 11 + yBob, 1, true, 1.05);
+  } else if (facing === 'left') {
+    drawMuscularArm(ctx, 3, 2 + yBob, -11 - step*5, 11 + yBob, -1, true, 1.05);
+  }
+
+  // Invincibility gleam ring
+  if (invincible) {
+    drawSparkles(ctx, 0, 0, 4, 24);
+  }
+
+  ctx.restore();
+}
+
+function drawFaceEye(ctx, x, y, style) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.strokeStyle = INK;
+  if (style === 'squint') {
+    ctx.lineWidth = 2.1;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-3.2, -0.5);
+    ctx.quadraticCurveTo(0, -2.5, 3.2, 0.2);
+    ctx.stroke();
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(-2.5, 1.2); ctx.lineTo(2.4, 0.8);
+    ctx.stroke();
+  } else if (style === 'dizzy') {
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(-2.8, -2.8); ctx.lineTo(2.8, 2.8);
+    ctx.moveTo(2.8, -2.8); ctx.lineTo(-2.8, 2.8);
+    ctx.stroke();
+  } else {
+    const r = style === 'wide' ? 3.4 : 2.7;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.ellipse(0, 0, r, r*1.12, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = INK;
+    ctx.beginPath(); ctx.arc(0.5, 0.2, r*0.48, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath(); ctx.arc(-0.3, -0.8, 0.85, 0, Math.PI*2); ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawStars(ctx, cx, cy, count, rad) {
+  for (let i = 0; i < count; i++) {
+    const a = (i / count) * Math.PI * 2 - 0.5;
+    const x = cx + Math.cos(a) * rad;
+    const y = cy + Math.sin(a) * (rad * 0.45);
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.fillStyle = '#FFE84D';
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    for (let k = 0; k < 10; k++) {
+      const sa = k * Math.PI / 5 - Math.PI / 2;
+      const sr = k % 2 === 0 ? 4.2 : 1.9;
+      if (k === 0) ctx.moveTo(Math.cos(sa)*sr, Math.sin(sa)*sr);
+      else ctx.lineTo(Math.cos(sa)*sr, Math.sin(sa)*sr);
+    }
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+}
+
+function drawSparkles(ctx, cx, cy, count, rad) {
+  for (let i = 0; i < count; i++) {
+    const a = (i / count) * Math.PI * 2 + 0.4;
+    const x = cx + Math.cos(a) * rad;
+    const y = cy + Math.sin(a) * rad;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.fillStyle = '#FFF58C';
+    ctx.strokeStyle = '#E68A00';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(0, -4.5); ctx.quadraticCurveTo(0.8, -0.8, 4.5, 0);
+    ctx.quadraticCurveTo(0.8, 0.8, 0, 4.5);
+    ctx.quadraticCurveTo(-0.8, 0.8, -4.5, 0);
+    ctx.quadraticCurveTo(-0.8, -0.8, 0, -4.5);
+    ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+}
+
+// Render 10x7 Popeye Sprite Sheet (640 x 448, 64x64 per cell)
+const canvas = document.getElementById('sheet');
+const ctx = canvas.getContext('2d');
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+const frames = [
+  // Row 0: idles + powerup
+  { name:'idle_down_0', facing:'down', bob:0 },
+  { name:'idle_down_1', facing:'down', bob:-1.5 },
+  { name:'idle_up_0', facing:'up', bob:0 },
+  { name:'idle_up_1', facing:'up', bob:-1.5 },
+  { name:'idle_left_0', facing:'left', bob:0 },
+  { name:'idle_left_1', facing:'left', bob:-1.5 },
+  { name:'idle_right_0', facing:'right', bob:0 },
+  { name:'idle_right_1', facing:'right', bob:-1.5 },
+  { name:'powerup_0', facing:'down', expr:'grin', action:'powerup', actionPhase:0 },
+  { name:'powerup_1', facing:'down', expr:'victory', action:'powerup', actionPhase:1, bob:-2 },
+
+  // Row 1: walk_down (4), walk_up (4), powerup_2, place_0
+  { name:'walk_down_0', facing:'down', step:0, bob:0 },
+  { name:'walk_down_1', facing:'down', step:1, bob:-1.8 },
+  { name:'walk_down_2', facing:'down', step:0, bob:0 },
+  { name:'walk_down_3', facing:'down', step:-1, bob:-1.8 },
+  { name:'walk_up_0', facing:'up', step:0, bob:0 },
+  { name:'walk_up_1', facing:'up', step:1, bob:-1.8 },
+  { name:'walk_up_2', facing:'up', step:0, bob:0 },
+  { name:'walk_up_3', facing:'up', step:-1, bob:-1.8 },
+  { name:'powerup_2', facing:'down', expr:'victory', action:'powerup', actionPhase:2, bob:-1 },
+  { name:'place_0', facing:'down', expr:'grin', action:'place', actionPhase:0 },
+
+  // Row 2: walk_left (4), walk_right (4), place_1, place_2
+  { name:'walk_left_0', facing:'left', step:0, bob:0 },
+  { name:'walk_left_1', facing:'left', step:1, bob:-1.8 },
+  { name:'walk_left_2', facing:'left', step:0, bob:0 },
+  { name:'walk_left_3', facing:'left', step:-1, bob:-1.8 },
+  { name:'walk_right_0', facing:'right', step:0, bob:0 },
+  { name:'walk_right_1', facing:'right', step:1, bob:-1.8 },
+  { name:'walk_right_2', facing:'right', step:0, bob:0 },
+  { name:'walk_right_3', facing:'right', step:-1, bob:-1.8 },
+  { name:'place_1', facing:'down', expr:'grin', action:'place', actionPhase:1, bob:1.5 },
+  { name:'place_2', facing:'down', expr:'normal', action:'place', actionPhase:2, bob:0 },
+
+  // Row 3: remote (3), spinach (4), damage (3)
+  { name:'remote_0', facing:'down', expr:'grin', action:'remote', actionPhase:0 },
+  { name:'remote_1', facing:'down', expr:'grin', action:'remote', actionPhase:1, bob:-1 },
+  { name:'remote_2', facing:'down', expr:'victory', action:'remote', actionPhase:2, bob:0 },
+  { name:'spinach_0', facing:'down', expr:'grin', action:'spinach', actionPhase:0 },
+  { name:'spinach_1', facing:'down', expr:'surprised', action:'spinach', actionPhase:1, bob:-1 },
+  { name:'spinach_2', facing:'down', expr:'spinach', action:'spinach', actionPhase:2, bob:-2 },
+  { name:'spinach_3', facing:'down', expr:'spinach', action:'spinach', actionPhase:3, bob:-3 },
+  { name:'damage_0', facing:'down', expr:'surprised', action:'damage', actionPhase:0 },
+  { name:'damage_1', facing:'down', expr:'dizzy', action:'damage', actionPhase:1, bob:-2 },
+  { name:'damage_2', facing:'down', expr:'dizzy', action:'damage', actionPhase:2, bob:1 },
+
+  // Row 4: invincible (8), victory (2)
+  { name:'inv_down_0', facing:'down', step:1, bob:-1, invincible:true, expr:'grin' },
+  { name:'inv_down_1', facing:'down', step:-1, bob:-2, invincible:true, expr:'spinach' },
+  { name:'inv_up_0', facing:'up', step:1, bob:-1, invincible:true },
+  { name:'inv_up_1', facing:'up', step:-1, bob:-2, invincible:true },
+  { name:'inv_left_0', facing:'left', step:1, bob:-1, invincible:true },
+  { name:'inv_left_1', facing:'left', step:-1, bob:-2, invincible:true },
+  { name:'inv_right_0', facing:'right', step:1, bob:-1, invincible:true },
+  { name:'inv_right_1', facing:'right', step:-1, bob:-2, invincible:true },
+  { name:'victory_0', facing:'down', expr:'victory', action:'victory', actionPhase:0 },
+  { name:'victory_1', facing:'down', expr:'victory', action:'victory', actionPhase:1, bob:-3 },
+
+  // Row 5: death (6), victory (2), celebrate (2)
+  { name:'death_0', facing:'down', expr:'surprised', action:'death', actionPhase:0 },
+  { name:'death_1', facing:'down', expr:'dizzy', action:'death', actionPhase:1 },
+  { name:'death_2', facing:'down', expr:'dizzy', action:'death', actionPhase:2 },
+  { name:'death_3', facing:'down', expr:'dizzy', action:'death', actionPhase:3 },
+  { name:'death_4', facing:'down', expr:'dizzy', action:'death', actionPhase:4 },
+  { name:'death_5', facing:'down', expr:'dizzy', action:'death', actionPhase:5 },
+  { name:'victory_2', facing:'down', expr:'victory', action:'victory', actionPhase:2, bob:-1 },
+  { name:'victory_3', facing:'down', expr:'victory', action:'victory', actionPhase:3, bob:-4 },
+  { name:'celebrate_0', facing:'down', expr:'victory', action:'celebrate', actionPhase:0 },
+  { name:'celebrate_1', facing:'down', expr:'victory', action:'celebrate', actionPhase:1, bob:-3 },
+
+  // Row 6: celebrate (2), level_clear (2), expressions preview (6)
+  { name:'celebrate_2', facing:'down', expr:'victory', action:'celebrate', actionPhase:2 },
+  { name:'celebrate_3', facing:'down', expr:'victory', action:'celebrate', actionPhase:3, bob:-4 },
+  { name:'level_clear_0', facing:'down', expr:'grin', action:'level_clear', actionPhase:0 },
+  { name:'level_clear_1', facing:'down', expr:'victory', action:'level_clear', actionPhase:1, bob:-3 },
+  { name:'expr_normal', facing:'down', expr:'normal' },
+  { name:'expr_grin', facing:'down', expr:'grin' },
+  { name:'expr_spinach', facing:'down', expr:'spinach', invincible:true },
+  { name:'expr_surprised', facing:'down', expr:'surprised' },
+  { name:'expr_dizzy', facing:'down', expr:'dizzy', action:'damage', actionPhase:1 },
+  { name:'expr_victory', facing:'down', expr:'victory', action:'victory', actionPhase:1 },
+];
+
+const atlas = { frameWidth: 64, frameHeight: 64, cols: 10, rows: 7, animations: {}, frames: {} };
+frames.forEach((f, idx) => {
+  const col = idx % 10;
+  const row = Math.floor(idx / 10);
+  drawPopeyeFrame(ctx, col * 64, row * 64, f);
+  atlas.frames[f.name] = { x: col * 64, y: row * 64, w: 64, h: 64 };
+});
+
+atlas.animations = {
+  idle_down: ['idle_down_0', 'idle_down_1'],
+  idle_up: ['idle_up_0', 'idle_up_1'],
+  idle_left: ['idle_left_0', 'idle_left_1'],
+  idle_right: ['idle_right_0', 'idle_right_1'],
+  walk_down: ['walk_down_0', 'walk_down_1', 'walk_down_2', 'walk_down_3'],
+  walk_up: ['walk_up_0', 'walk_up_1', 'walk_up_2', 'walk_up_3'],
+  walk_left: ['walk_left_0', 'walk_left_1', 'walk_left_2', 'walk_left_3'],
+  walk_right: ['walk_right_0', 'walk_right_1', 'walk_right_2', 'walk_right_3'],
+  place_bomb: ['place_0', 'place_1', 'place_2'],
+  remote_detonate: ['remote_0', 'remote_1', 'remote_2'],
+  spinach: ['spinach_0', 'spinach_1', 'spinach_2', 'spinach_3'],
+  powerup: ['powerup_0', 'powerup_1', 'powerup_2'],
+  damage: ['damage_0', 'damage_1', 'damage_2'],
+  invincible_down: ['inv_down_0', 'inv_down_1'],
+  invincible_up: ['inv_up_0', 'inv_up_1'],
+  invincible_left: ['inv_left_0', 'inv_left_1'],
+  invincible_right: ['inv_right_0', 'inv_right_1'],
+  death: ['death_0', 'death_1', 'death_2', 'death_3', 'death_4', 'death_5'],
+  victory: ['victory_0', 'victory_1', 'victory_2', 'victory_3'],
+  level_clear: ['level_clear_0', 'level_clear_1', 'victory_1', 'victory_3'],
+  game_complete: ['celebrate_0', 'celebrate_1', 'celebrate_2', 'celebrate_3'],
+};
+
+// Also render 6 crisp 96x96 cartoon reaction portraits in popeye_expressions.png
+const eCanvas = document.getElementById('expr');
+const ectx = eCanvas.getContext('2d');
+const exprList = [
+  { expr:'normal', bg:'#2C92D8' },
+  { expr:'grin', bg:'#1F9D68' },
+  { expr:'spinach', bg:'#27B858', inv:true },
+  { expr:'surprised', bg:'#E58524' },
+  { expr:'dizzy', bg:'#C93A3A' },
+  { expr:'victory', bg:'#D49A1A', inv:true },
+];
+exprList.forEach((e, i) => {
+  ectx.save();
+  const cx = i * 96 + 48, cy = 48;
+  // Circular nautical badge
+  ectx.beginPath(); ectx.arc(cx, cy, 42, 0, Math.PI*2); ectx.closePath();
+  ectx.fillStyle = e.bg; ectx.fill();
+  ectx.save();
+  ectx.clip();
+  ectx.translate(cx - 48, cy - 36);
+  ectx.scale(1.5, 1.5);
+  drawPopeyeFrame(ectx, 0, 6, { facing:'down', expr:e.expr, invincible:!!e.inv, action: e.expr==='dizzy'?'damage':'none', actionPhase:1 });
+  ectx.restore();
+  // Brass rim + thick navy border
+  ectx.strokeStyle = GOLD; ectx.lineWidth = 5;
+  ectx.beginPath(); ectx.arc(cx, cy, 41, 0, Math.PI*2); ectx.stroke();
+  ectx.strokeStyle = INK; ectx.lineWidth = 3;
+  ectx.beginPath(); ectx.arc(cx, cy, 43.5, 0, Math.PI*2); ectx.stroke();
+  ectx.restore();
+});
+
+window.__POPEYE_ATLAS__ = atlas;
+window.__READY__ = true;
+</script>
+</body>
+</html>

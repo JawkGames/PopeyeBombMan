@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Logo, UI, Touch Controls & Scene Illustrations Generator</title></head>
+<body style="margin:0;background:transparent;">
+<div id="holder"></div>
+<script>
+const INK = '#101E36';
+const GOLD = '#F7C948';
+const GOLD_HI = '#FFF2A6';
+const GOLD_SH = '#B87812';
+const holder = document.getElementById('holder');
+
+function makeCanvas(id, w, h) {
+  const c = document.createElement('canvas');
+  c.id = id; c.width = w; c.height = h;
+  holder.appendChild(c);
+  return c;
+}
+
+// =========================================================
+// 1. PREMIUM TRANSPARENT GAME LOGO: "POPEYE BOMBMAN" + "Developed by Jawk Games"
+// =========================================================
+{
+  const c = makeCanvas('logo', 1200, 420);
+  const ctx = c.getContext('2d');
+
+  ctx.save();
+  // Crossed golden iron anchor behind logo
+  ctx.save();
+  ctx.translate(600, 185);
+  ctx.strokeStyle = INK; ctx.lineWidth = 22; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(0, -145); ctx.lineTo(0, 125); ctx.moveTo(-75, -88); ctx.lineTo(75, -88); ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 45, 95, 0.25, Math.PI - 0.25); ctx.stroke();
+  ctx.strokeStyle = '#738CA8'; ctx.lineWidth = 12;
+  ctx.beginPath(); ctx.moveTo(0, -145); ctx.lineTo(0, 125); ctx.moveTo(-75, -88); ctx.lineTo(75, -88); ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 45, 95, 0.25, Math.PI - 0.25); ctx.stroke();
+  ctx.strokeStyle = INK; ctx.lineWidth = 14;
+  ctx.beginPath(); ctx.arc(0, -158, 22, 0, Math.PI*2); ctx.stroke();
+  ctx.strokeStyle = GOLD; ctx.lineWidth = 7;
+  ctx.beginPath(); ctx.arc(0, -158, 22, 0, Math.PI*2); ctx.stroke();
+  ctx.restore();
+
+  // Curved nautical wood-and-brass shield banner backing
+  const bgG = ctx.createLinearGradient(0, 70, 0, 310);
+  bgG.addColorStop(0, '#1D5994');
+  bgG.addColorStop(0.5, '#123A69');
+  bgG.addColorStop(1, '#0C2342');
+  ctx.fillStyle = bgG;
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 12;
+  ctx.beginPath();
+  ctx.roundRect(110, 82, 980, 218, 44);
+  ctx.fill(); ctx.stroke();
+
+  // Inner golden rope border
+  ctx.strokeStyle = GOLD;
+  ctx.lineWidth = 8;
+  ctx.beginPath();
+  ctx.roundRect(124, 96, 952, 190, 34);
+  ctx.stroke();
+
+  // Subtle rope diagonal hash marks around gold trim
+  ctx.strokeStyle = '#9C6210'; ctx.lineWidth = 3;
+  for (let x = 160; x <= 1040; x += 26) {
+    ctx.beginPath(); ctx.moveTo(x, 92); ctx.lineTo(x+10, 100); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x, 282); ctx.lineTo(x+10, 290); ctx.stroke();
+  }
+
+  // Sparkling cartoon bomb emblem on left side of logo!
+  function drawLogoBomb(bx, by, r) {
+    ctx.save();
+    ctx.translate(bx, by);
+    const bg = ctx.createRadialGradient(-r*0.35, -r*0.35, r*0.1, 0, 0, r);
+    bg.addColorStop(0, '#6F849E'); bg.addColorStop(0.4, '#243245'); bg.addColorStop(1, '#0C131F');
+    ctx.fillStyle = bg; ctx.strokeStyle = INK; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.75)';
+    ctx.beginPath(); ctx.ellipse(-r*0.32, -r*0.32, r*0.24, r*0.14, -0.5, 0, Math.PI*2); ctx.fill();
+    // Brass cap
+    ctx.fillStyle = GOLD; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.roundRect(-r*0.34, -r-14, r*0.68, 22, 6); ctx.fill(); ctx.stroke();
+    // Fuse & giant cartoon starburst
+    ctx.strokeStyle = INK; ctx.lineWidth = 10; ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(0, -r-14); ctx.quadraticCurveTo(10, -r-38, 28, -r-40); ctx.stroke();
+    ctx.strokeStyle = '#EBC888'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(0, -r-14); ctx.quadraticCurveTo(10, -r-38, 28, -r-40); ctx.stroke();
+
+    ctx.translate(30, -r-40);
+    ctx.fillStyle = '#FFF36E'; ctx.strokeStyle = '#FF5917'; ctx.lineWidth = 4;
+    ctx.beginPath();
+    for (let i=0;i<12;i++){const a=i*Math.PI/6, rr=i%2?12:28; if(!i)ctx.moveTo(Math.cos(a)*rr,Math.sin(a)*rr);else ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr);}
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+  drawLogoBomb(188, 196, 54);
+  drawLogoBomb(1012, 196, 54);
+
+  // Bold 3D cartoon typography: "POPEYE" (warm cream/gold nautical) & "BOMBMAN" (fiery orange-gold brass)
+  function drawCartoonText(text, x, y, font, gradTop, gradMid, gradBot, shadowCol) {
+    ctx.save();
+    ctx.font = font;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.lineJoin = 'round';
+    // Extruded dark navy shadow
+    ctx.fillStyle = shadowCol;
+    ctx.strokeStyle = shadowCol;
+    ctx.lineWidth = 22;
+    ctx.strokeText(text, x, y + 9);
+    ctx.fillText(text, x, y + 9);
+
+    // Thick navy outline
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 18;
+    ctx.strokeText(text, x, y);
+
+    // Glossy gradient fill
+    const g = ctx.createLinearGradient(0, y - 55, 0, y + 55);
+    g.addColorStop(0, gradTop);
+    g.addColorStop(0.5, gradMid);
+    g.addColorStop(1, gradBot);
+    ctx.fillStyle = g;
+    ctx.fillText(text, x, y);
+
+    // Top warm specular sheen
+    ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+    ctx.lineWidth = 2.5;
+    ctx.strokeText(text, x, y - 2);
+    ctx.restore();
+  }
+
+  drawCartoonText('POPEYE', 600, 146, '900 104px "Impact", "Arial Black", sans-serif', '#FFFFFF', '#FFF2B2', '#F2B830', '#091426');
+  drawCartoonText('BOMBMAN', 600, 236, '900 94px "Impact", "Arial Black", sans-serif', '#FFF176', '#FF991F', '#D93B18', '#091426');
+
+  // Wooden nautical ribbon plaque underneath: "Developed by Jawk Games"
+  const pGrad = ctx.createLinearGradient(0, 300, 0, 376);
+  pGrad.addColorStop(0, '#C9833C');
+  pGrad.addColorStop(0.5, '#9C5C22');
+  pGrad.addColorStop(1, '#6E3B11');
+  ctx.fillStyle = pGrad;
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 7;
+  ctx.beginPath();
+  ctx.roundRect(350, 306, 500, 62, 18);
+  ctx.fill(); ctx.stroke();
+
+  // Brass corner rivets on plaque
+  ctx.fillStyle = GOLD;
+  for (const rx of [372, 828]) {
+    ctx.beginPath(); ctx.arc(rx, 337, 7, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+  }
+
+  ctx.font = '800 30px "Trebuchet MS", "Arial Black", sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round'; ctx.miterLimit = 2;
+  ctx.lineWidth = 7; ctx.strokeStyle = INK;
+  ctx.strokeText('Developed by Jawk Games', 600, 338);
+  ctx.fillStyle = '#FFF6D4';
+  ctx.fillText('Developed by Jawk Games', 600, 338);
+  ctx.restore();
+}
+
+// =========================================================
+// 2. GLASS-DOME MOBILE TOUCH CONTROLS (Transparent PNGs, 128x128 each)
+// =========================================================
+const TOUCH_BTNS = ['touch_up','touch_down','touch_left','touch_right','touch_bomb','touch_remote','touch_pause'];
+window.__TOUCH_IDS__ = TOUCH_BTNS;
+
+for (const id of TOUCH_BTNS) {
+  const c = makeCanvas(id, 128, 128);
+  const ctx = c.getContext('2d');
+  const cx = 64, cy = 64, r = 56;
+
+  // Transparent frosted glass dome base
+  const dome = ctx.createRadialGradient(cx - 18, cy - 22, 6, cx, cy, r);
+  if (id === 'touch_bomb') {
+    dome.addColorStop(0, 'rgba(255,240,210,0.72)');
+    dome.addColorStop(0.55, 'rgba(255,168,80,0.42)');
+    dome.addColorStop(1, 'rgba(180,62,25,0.58)');
+  } else if (id === 'touch_remote') {
+    dome.addColorStop(0, 'rgba(255,235,235,0.72)');
+    dome.addColorStop(0.55, 'rgba(240,86,86,0.42)');
+    dome.addColorStop(1, 'rgba(148,22,28,0.58)');
+  } else {
+    dome.addColorStop(0, 'rgba(255,255,255,0.72)');
+    dome.addColorStop(0.55, 'rgba(180,224,255,0.34)');
+    dome.addColorStop(1, 'rgba(26,72,128,0.52)');
+  }
+  ctx.fillStyle = dome;
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.fill();
+
+  // Glass rim & outer navy ring
+  ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.arc(cx, cy, r - 3, 0, Math.PI*2); ctx.stroke();
+  ctx.strokeStyle = 'rgba(16,30,54,0.82)'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.stroke();
+
+  // Upper-left glass dome specular arc!
+  ctx.fillStyle = 'rgba(255,255,255,0.52)';
+  ctx.beginPath(); ctx.ellipse(cx - 14, cy - 26, 26, 13, -0.35, 0, Math.PI*2); ctx.fill();
+
+  // Glossy navy icon inside!
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.fillStyle = '#14294A';
+  ctx.strokeStyle = '#FFFFFF';
+  ctx.lineWidth = 3.5;
+  ctx.lineJoin = 'round';
+
+  if (id.startsWith('touch_up') || id.startsWith('touch_down') || id.startsWith('touch_left') || id.startsWith('touch_right')) {
+    const rot = { touch_up:0, touch_right:Math.PI/2, touch_down:Math.PI, touch_left:-Math.PI/2 }[id];
+    ctx.rotate(rot);
+    ctx.beginPath();
+    ctx.moveTo(0, -28); ctx.lineTo(26, 10); ctx.lineTo(10, 10); ctx.lineTo(10, 26);
+    ctx.lineTo(-10, 26); ctx.lineTo(-10, 10); ctx.lineTo(-26, 10); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+  } else if (id === 'touch_bomb') {
+    ctx.beginPath(); ctx.arc(0, 8, 22, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = GOLD;
+    ctx.fillRect(-8, -20, 16, 8); ctx.strokeRect(-8, -20, 16, 8);
+    ctx.fillStyle = '#FFF056';
+    ctx.beginPath();
+    for (let i=0;i<10;i++){const a=i*Math.PI/5, rr=i%2?6:15; if(!i)ctx.moveTo(10+Math.cos(a)*rr,-26+Math.sin(a)*rr);else ctx.lineTo(10+Math.cos(a)*rr,-26+Math.sin(a)*rr);}
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+  } else if (id === 'touch_remote') {
+    // Detonator icon
+    ctx.beginPath(); ctx.roundRect(-22, -4, 44, 28, 6); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#FF4D45';
+    ctx.beginPath(); ctx.roundRect(-16, -24, 32, 14, 5); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(-5, -10, 10, 8);
+  } else if (id === 'touch_pause') {
+    ctx.beginPath(); ctx.roundRect(-19, -22, 13, 44, 4); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(6, -22, 13, 44, 4); ctx.fill(); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// =========================================================
+// 3. CRISP HANDCRAFTED HUD & UI ICONS SHEET (16 cols x 1 = 768x48, 48x48)
+// 0:star_full, 1:star_empty, 2:life_cap, 3:clock, 4:enemy, 5:bomb, 6:fire, 7:boots,
+// 8:trophy, 9:lock, 10:sound_on, 11:sound_off, 12:fullscreen, 13:pause, 14:flag_en, 15:flag_tr
+// =========================================================
+{
+  const c = makeCanvas('hud_icons', 768, 48);
+  const ctx = c.getContext('2d');
+
+  function icon(idx, fn) {
+    ctx.save();
+    ctx.translate(idx * 48 + 24, 24);
+    ctx.strokeStyle = INK; ctx.lineWidth = 2.4; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    fn(ctx);
+    ctx.restore();
+  }
+
+  function starPath(ctx, rOut, rIn) {
+    ctx.beginPath();
+    for (let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2, r=i%2?rIn:rOut; if(!i)ctx.moveTo(Math.cos(a)*r,Math.sin(a)*r);else ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);}
+    ctx.closePath();
+  }
+
+  icon(0, ctx => { ctx.fillStyle='#FFE042'; starPath(ctx,18,8); ctx.fill(); ctx.stroke(); });
+  icon(1, ctx => { ctx.fillStyle='rgba(30,45,70,0.45)'; starPath(ctx,18,8); ctx.fill(); ctx.stroke(); });
+  icon(2, ctx => { // Sailor cap life
+    ctx.fillStyle='#FFFFFF'; ctx.beginPath(); ctx.ellipse(0,-2,16,11,0,Math.PI,Math.PI*2); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle='#1C3866'; ctx.beginPath(); ctx.roundRect(-16,-3,32,7,3); ctx.fill(); ctx.stroke();
+    ctx.fillStyle=GOLD; ctx.beginPath(); ctx.arc(9,0.5,2.5,0,Math.PI*2); ctx.fill();
+  });
+  icon(3, ctx => { // Brass pocket clock
+    ctx.fillStyle=GOLD; ctx.beginPath(); ctx.arc(0,2,16,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle='#FFFDF2'; ctx.beginPath(); ctx.arc(0,2,12,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0,2); ctx.lineTo(0,-6); ctx.moveTo(0,2); ctx.lineTo(6,5); ctx.stroke();
+    ctx.fillStyle=GOLD; ctx.fillRect(-4,-18,8,5); ctx.strokeRect(-4,-18,8,5);
+  });
+  icon(4, ctx => { // Crabby enemy counter badge
+    ctx.fillStyle='#EC3A28'; ctx.beginPath(); ctx.ellipse(0,3,15,11,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle='#FFFFFF'; ctx.beginPath(); ctx.arc(-5,-3,3.5,0,Math.PI*2); ctx.arc(5,-3,3.5,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle=INK; ctx.beginPath(); ctx.arc(-5,-3,1.6,0,Math.PI*2); ctx.arc(5,-3,1.6,0,Math.PI*2); ctx.fill();
+  });
+  icon(5, ctx => { // Bomb
+    ctx.fillStyle='#263345'; ctx.beginPath(); ctx.arc(0,4,13,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle=GOLD; ctx.fillRect(-5,-13,10,5); ctx.strokeRect(-5,-13,10,5);
+    ctx.fillStyle='#FFE84D'; ctx.beginPath(); ctx.arc(6,-16,4.5,0,Math.PI*2); ctx.fill();
+  });
+  icon(6, ctx => { // Flame
+    ctx.fillStyle='#FF7A1A'; ctx.beginPath(); ctx.moveTo(0,-17); ctx.bezierCurveTo(15,-4,16,15,0,17); ctx.bezierCurveTo(-16,15,-15,-4,0,-17); ctx.fill(); ctx.stroke();
+    ctx.fillStyle='#FFF275'; ctx.beginPath(); ctx.ellipse(0,6,6,8,0,0,Math.PI*2); ctx.fill();
+  });
+  icon(7, ctx => { // Boot
+    ctx.fillStyle='#24558F'; ctx.beginPath(); ctx.moveTo(-8,-14); ctx.lineTo(4,-14); ctx.lineTo(4,3); ctx.lineTo(15,5); ctx.lineTo(15,14); ctx.lineTo(-10,14); ctx.closePath(); ctx.fill(); ctx.stroke();
+  });
+  icon(8, ctx => { // Trophy
+    ctx.fillStyle=GOLD; ctx.beginPath(); ctx.moveTo(-12,-14); ctx.lineTo(12,-14); ctx.quadraticCurveTo(11,4,0,6); ctx.quadraticCurveTo(-11,4,-12,-14); ctx.fill(); ctx.stroke();
+    ctx.fillRect(-3,6,6,7); ctx.strokeRect(-3,6,6,7); ctx.fillRect(-10,13,20,4); ctx.strokeRect(-10,13,20,4);
+  });
+  icon(9, ctx => { // Padlock
+    ctx.beginPath(); ctx.arc(0,-5,8,Math.PI,0); ctx.stroke();
+    ctx.fillStyle='#9BAAB8'; ctx.beginPath(); ctx.roundRect(-12,-4,24,19,4); ctx.fill(); ctx.stroke();
+    ctx.fillStyle=INK; ctx.beginPath(); ctx.arc(0,4,3,0,Math.PI*2); ctx.fill();
+  });
+  icon(10, ctx => { // Sound on
+    ctx.fillStyle='#FFF5D6'; ctx.beginPath(); ctx.moveTo(-14,-6); ctx.lineTo(-6,-6); ctx.lineTo(4,-14); ctx.lineTo(4,14); ctx.lineTo(-6,6); ctx.lineTo(-14,6); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle='#FFF5D6'; ctx.beginPath(); ctx.arc(5,0,8,-0.8,0.8); ctx.stroke();
+    ctx.beginPath(); ctx.arc(5,0,13,-0.8,0.8); ctx.stroke();
+  });
+  icon(11, ctx => { // Sound off
+    ctx.fillStyle='#C8D4E0'; ctx.beginPath(); ctx.moveTo(-14,-6); ctx.lineTo(-6,-6); ctx.lineTo(4,-14); ctx.lineTo(4,14); ctx.lineTo(-6,6); ctx.lineTo(-14,6); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle='#FF5252'; ctx.lineWidth=3.5; ctx.beginPath(); ctx.moveTo(8,-7); ctx.lineTo(18,7); ctx.moveTo(18,-7); ctx.lineTo(8,7); ctx.stroke();
+  });
+  icon(12, ctx => { // Fullscreen
+    ctx.strokeStyle='#FFF5D6'; ctx.lineWidth=3.4;
+    ctx.beginPath();
+    ctx.moveTo(-14,-6); ctx.lineTo(-14,-14); ctx.lineTo(-6,-14);
+    ctx.moveTo(6,-14); ctx.lineTo(14,-14); ctx.lineTo(14,-6);
+    ctx.moveTo(14,6); ctx.lineTo(14,14); ctx.lineTo(6,14);
+    ctx.moveTo(-6,14); ctx.lineTo(-14,14); ctx.lineTo(-14,6);
+    ctx.stroke();
+  });
+  icon(13, ctx => { // Pause
+    ctx.fillStyle='#FFF5D6';
+    ctx.beginPath(); ctx.roundRect(-12,-14,9,28,3); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(3,-14,9,28,3); ctx.fill(); ctx.stroke();
+  });
+  icon(14, ctx => { // EN Badge
+    ctx.fillStyle='#1C4E9C'; ctx.beginPath(); ctx.roundRect(-17,-12,34,24,4); ctx.fill(); ctx.stroke();
+    ctx.fillStyle='#FFFFFF'; ctx.font='900 14px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('EN', 0, 1);
+  });
+  icon(15, ctx => { // TR Badge
+    ctx.fillStyle='#E31E24'; ctx.beginPath(); ctx.roundRect(-17,-12,34,24,4); ctx.fill(); ctx.stroke();
+    ctx.fillStyle='#FFFFFF'; ctx.font='900 14px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('TR', 0, 1);
+  });
+}
+
+// =========================================================
+// 4. NAUTICAL WOOD PANEL FRAME (Transparent outside, 9-slice friendly 400x300)
+// =========================================================
+{
+  const c = makeCanvas('wood_panel', 400, 300);
+  const ctx = c.getContext('2d');
+  const wg = ctx.createLinearGradient(0, 0, 0, 300);
+  wg.addColorStop(0, '#B56E30');
+  wg.addColorStop(0.5, '#8A4E1D');
+  wg.addColorStop(1, '#5E320F');
+  ctx.fillStyle = wg; ctx.strokeStyle = INK; ctx.lineWidth = 8;
+  ctx.beginPath(); ctx.roundRect(8, 8, 384, 284, 24); ctx.fill(); ctx.stroke();
+  // Wood plank seams
+  ctx.strokeStyle = 'rgba(16,30,54,0.28)'; ctx.lineWidth = 3;
+  for (let y=60; y<280; y+=46) { ctx.beginPath(); ctx.moveTo(16, y); ctx.lineTo(384, y); ctx.stroke(); }
+  // Inner recessed navy panel
+  ctx.fillStyle = '#142947'; ctx.strokeStyle = GOLD; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.roundRect(28, 28, 344, 244, 14); ctx.fill(); ctx.stroke();
+  // Brass corner rivets
+  ctx.fillStyle = GOLD; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+  for (const [rx, ry] of [[24,24],[376,24],[24,276],[376,276]]) {
+    ctx.beginPath(); ctx.arc(rx, ry, 9, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+  }
+}
+
+// =========================================================
+// 5. TEN DISTINCT WORLD BACKGROUNDS + BONUS + LOADING + VICTORY + GAMEOVER + CAMPAIGN COMPLETE
+// =========================================================
+const BG_THEMES = [
+  { id:'world_1_bg', sky:['#46B6F5','#B8EBFF'], sea:['#198EC9','#0F5C91'], sun:'#FFF194', motif:'harbor' },
+  { id:'world_2_bg', sky:['#7CC9F2','#F7E0B5'], sea:['#2B8DA8','#165870'], sun:'#FFE085', motif:'village' },
+  { id:'world_3_bg', sky:['#F0874B','#FFD28A'], sea:['#234E70','#122940'], sun:'#FFB347', motif:'pirate' },
+  { id:'world_4_bg', sky:['#3E8DD4','#9FD4F7'], sea:['#155C8C','#0B3559'], sun:'#FFF3A8', motif:'cargo' },
+  { id:'world_5_bg', sky:['#30C5E8','#A6F7EC'], sea:['#14B8B8','#0D7A8A'], sun:'#FFF078', motif:'tropical' },
+  { id:'world_6_bg', sky:['#1A2136','#2F3C59'], sea:['#163D52','#0B1E2E'], sun:'#5EF5FF', motif:'caves' },
+  { id:'world_7_bg', sky:['#132638','#274B54'], sea:['#103A42','#091F26'], sun:'#C7FFE3', motif:'haunted' },
+  { id:'world_8_bg', sky:['#6BAED9','#D4F0FF'], sea:['#2D729E','#164566'], sun:'#F2FAFF', motif:'frozen' },
+  { id:'world_9_bg', sky:['#594F5E','#B57A54'], sea:['#2C404F','#192530'], sun:'#FFBD59', motif:'shipyard' },
+  { id:'world_10_bg', sky:['#3B1C3D','#8C2F39'], sea:['#241C38','#100C1E'], sun:'#FF6B3D', motif:'fortress' },
+  { id:'bonus_bg', sky:['#2C78D4','#6EE2FF'], sea:['#F2B729','#B8700F'], sun:'#FFF699', motif:'bonus' },
+];
+window.__BG_IDS__ = BG_THEMES.map(b => b.id).concat(['loading_bg','victory_illustration','gameover_illustration','campaign_complete']);
+
+for (const b of BG_THEMES) {
+  const c = makeCanvas(b.id, 1280, 720);
+  const ctx = c.getContext('2d');
+  // Sky gradient
+  const sg = ctx.createLinearGradient(0, 0, 0, 440);
+  sg.addColorStop(0, b.sky[0]); sg.addColorStop(1, b.sky[1]);
+  ctx.fillStyle = sg; ctx.fillRect(0, 0, 1280, 440);
+
+  // Sun / Moon glow
+  const sunX = 240, sunY = 140;
+  const glow = ctx.createRadialGradient(sunX, sunY, 12, sunX, sunY, 170);
+  glow.addColorStop(0, b.sun); glow.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(sunX, sunY, 170, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = b.sun; ctx.beginPath(); ctx.arc(sunX, sunY, 44, 0, Math.PI*2); ctx.fill();
+
+  // Soft cartoon clouds
+  ctx.fillStyle = 'rgba(255,255,255,0.22)';
+  for (let i=0;i<6;i++) {
+    const cx = 140 + i*220, cy = 110 + (i%2)*50;
+    ctx.beginPath(); ctx.arc(cx, cy, 42, 0, Math.PI*2); ctx.arc(cx+38, cy+6, 32, 0, Math.PI*2); ctx.arc(cx-34, cy+8, 28, 0, Math.PI*2); ctx.fill();
+  }
+
+  // Horizon silhouettes per world!
+  ctx.fillStyle = b.sea[1];
+  ctx.strokeStyle = INK; ctx.lineWidth = 4;
+  if (b.motif === 'caves') {
+    // Stalactites hanging from top + glowing crystals
+    ctx.fillStyle = '#101726';
+    for (let x=0; x<1280; x+=95) {
+      ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x+48, 90+(x%70)); ctx.lineTo(x+96, 0); ctx.closePath(); ctx.fill();
+    }
+    ctx.fillStyle = '#5EF5FF';
+    for (const cx of [140, 1080, 1180]) {
+      ctx.beginPath(); ctx.moveTo(cx,440); ctx.lineTo(cx+22,350); ctx.lineTo(cx+44,440); ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+  } else if (b.motif === 'frozen') {
+    // Icebergs!
+    ctx.fillStyle = '#E8F7FF';
+    for (const [ix, iw, ih] of [[120,200,140],[980,240,160],[620,160,90]]) {
+      ctx.beginPath(); ctx.moveTo(ix,440); ctx.lineTo(ix+iw*0.35,440-ih); ctx.lineTo(ix+iw*0.68,440-ih*0.75); ctx.lineTo(ix+iw,440); ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+  } else if (b.motif === 'tropical') {
+    // Palm islands
+    ctx.fillStyle = '#E3B962';
+    ctx.beginPath(); ctx.arc(160, 460, 150, Math.PI, 0); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(1120, 460, 170, Math.PI, 0); ctx.fill(); ctx.stroke();
+    // Palm fronds
+    ctx.strokeStyle = '#6E4520'; ctx.lineWidth = 14;
+    ctx.beginPath(); ctx.moveTo(150, 340); ctx.quadraticCurveTo(130, 260, 180, 210); ctx.stroke();
+    ctx.fillStyle = '#24A84E';
+    for (let a=-2.4; a<=0.6; a+=0.7) {
+      ctx.beginPath(); ctx.ellipse(180+Math.cos(a)*35, 210+Math.sin(a)*20, 40, 12, a, 0, Math.PI*2); ctx.fill();
+    }
+  } else if (b.motif === 'shipyard') {
+    // Cranes & smokestacks
+    ctx.fillStyle = '#2B3542';
+    for (const x of [90, 1080]) {
+      ctx.fillRect(x, 220, 28, 220);
+      ctx.beginPath(); ctx.moveTo(x+14,220); ctx.lineTo(x+130,170); ctx.lineTo(x+130,190); ctx.lineTo(x+14,245); ctx.closePath(); ctx.fill();
+    }
+  } else if (b.motif === 'fortress') {
+    // Fortress battlements & towers
+    ctx.fillStyle = '#1E1829';
+    ctx.fillRect(0, 290, 260, 150); ctx.fillRect(1020, 260, 260, 180);
+    for (let x=10; x<240; x+=48) ctx.fillRect(x, 265, 28, 25);
+    for (let x=1030; x<1260; x+=48) ctx.fillRect(x, 235, 28, 25);
+  } else {
+    // Coastal hills & distant lighthouse
+    ctx.fillStyle = 'rgba(20,45,75,0.45)';
+    ctx.beginPath(); ctx.moveTo(0,440); ctx.quadraticCurveTo(220,300,480,440); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(820,440); ctx.quadraticCurveTo(1060,290,1280,440); ctx.fill();
+    // Lighthouse on left cliff
+    ctx.fillStyle = '#F5F7FA'; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(155,355); ctx.lineTo(165,245); ctx.lineTo(195,245); ctx.lineTo(205,355); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#E03B2E'; ctx.fillRect(163, 275, 34, 24); ctx.fillRect(160, 320, 40, 24);
+  }
+
+  // Ocean / water bottom half with glossy cartoon waves!
+  const og = ctx.createLinearGradient(0, 440, 0, 720);
+  og.addColorStop(0, b.sea[0]); og.addColorStop(1, b.sea[1]);
+  ctx.fillStyle = og; ctx.fillRect(0, 440, 1280, 280);
+
+  ctx.strokeStyle = 'rgba(255,255,255,0.32)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+  for (let y=475; y<700; y+=42) {
+    for (let x=(y%84?40:100); x<1220; x+=170) {
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x+35, y-12, x+70, y); ctx.stroke();
+    }
+  }
+}
+
+// =========================================================
+// 6. LOADING SCREEN, VICTORY, GAME OVER, AND CAMPAIGN COMPLETE ILLUSTRATIONS
+// =========================================================
+function drawLargeHeroPopeye(ctx, cx, cy, scale=1, mode='victory') {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(scale, scale);
+
+  // Heroic glow behind
+  const g = ctx.createRadialGradient(0, -10, 10, 0, -10, 130);
+  g.addColorStop(0, 'rgba(255,245,150,0.75)');
+  g.addColorStop(1, 'rgba(255,245,150,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, -10, 130, 0, Math.PI*2); ctx.fill();
+
+  // Legs
+  ctx.strokeStyle = INK; ctx.lineWidth = 5;
+  ctx.fillStyle = '#1E4F94';
+  ctx.beginPath(); ctx.roundRect(-34, 48, 28, 56, 8); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.roundRect(6, 48, 28, 56, 8); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#261C1B';
+  ctx.beginPath(); ctx.roundRect(-42, 95, 38, 20, 8); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.roundRect(4, 95, 38, 20, 8); ctx.fill(); ctx.stroke();
+
+  // Torso
+  ctx.fillStyle = '#1B3054';
+  ctx.beginPath(); ctx.roundRect(-44, -22, 88, 76, 18); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#D9342B';
+  ctx.beginPath(); ctx.moveTo(-36,-22); ctx.lineTo(0,12); ctx.lineTo(36,-22); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = GOLD;
+  ctx.beginPath(); ctx.arc(0, 22, 6, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 40, 6, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+
+  // Huge flexed Popeye arms raised triumphantly!
+  function bigArm(side) {
+    ctx.save();
+    ctx.scale(side, 1);
+    ctx.fillStyle = '#1B3054';
+    ctx.beginPath(); ctx.roundRect(30, -24, 34, 24, 10); ctx.fill(); ctx.stroke();
+    // Oversized bulging muscular forearm
+    const fg = ctx.createLinearGradient(48, -90, 92, -10);
+    fg.addColorStop(0, '#FFD9BA'); fg.addColorStop(0.5, '#F8BE92'); fg.addColorStop(1, '#D89062');
+    ctx.fillStyle = fg;
+    ctx.beginPath(); ctx.ellipse(72, -46, 22, 36, 0.15, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    // Anchor tattoo!
+    ctx.strokeStyle = '#1A3459'; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(72, -58); ctx.lineTo(72, -34); ctx.moveTo(64, -50); ctx.lineTo(80, -50); ctx.stroke();
+    ctx.beginPath(); ctx.arc(72, -40, 10, 0.2, Math.PI-0.2); ctx.stroke();
+    // Clenched fist
+    ctx.fillStyle = fg; ctx.strokeStyle = INK; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.arc(68, -84, 18, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+  bigArm(-1); bigArm(1);
+
+  // Head with iconic 1929 square chin, squinting eye & pipe!
+  const hg = ctx.createRadialGradient(-12, -70, 5, 0, -58, 46);
+  hg.addColorStop(0, '#FFD9BA'); hg.addColorStop(0.65, '#F8BE92'); hg.addColorStop(1, '#D89062');
+  ctx.fillStyle = hg; ctx.strokeStyle = INK; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.ellipse(-40, -56, 10, 14, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(40, -56, 10, 14, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(-36, -80);
+  ctx.bezierCurveTo(-40, -45, -34, -22, -12, -20);
+  ctx.quadraticCurveTo(0, -26, 12, -20);
+  ctx.bezierCurveTo(34, -22, 40, -45, 36, -80);
+  ctx.bezierCurveTo(32, -104, -32, -104, -36, -80);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  // Squinting left eye + bright right eye
+  ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(-24, -67); ctx.quadraticCurveTo(-14, -75, -5, -65); ctx.stroke();
+  ctx.fillStyle = '#FFFFFF'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.ellipse(15, -68, 9, 11, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(17, -67, 4.5, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(14, -71, 2, 0, Math.PI*2); ctx.fill();
+
+  // Nose & Big Grin
+  ctx.fillStyle = '#F29F74'; ctx.beginPath(); ctx.ellipse(0, -54, 14, 10, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.beginPath(); ctx.arc(2, -41, 18, 0.1, Math.PI - 0.1); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  // Corncob pipe
+  ctx.fillStyle = '#C9953B';
+  ctx.beginPath(); ctx.moveTo(-18, -36); ctx.lineTo(-48, -46); ctx.lineTo(-46, -38); ctx.lineTo(-16, -30); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#E8BD5E';
+  ctx.beginPath(); ctx.roundRect(-62, -62, 19, 24, 5); ctx.fill(); ctx.stroke();
+
+  // White Sailor Cap!
+  ctx.fillStyle = '#FFFFFF';
+  ctx.beginPath();
+  ctx.moveTo(-42, -88); ctx.bezierCurveTo(-52, -124, -22, -138, 6, -136);
+  ctx.bezierCurveTo(36, -134, 52, -110, 42, -86); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#1B3054';
+  ctx.beginPath(); ctx.roundRect(-43, -95, 86, 15, 6); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#E4EDF7';
+  ctx.beginPath(); ctx.ellipse(0, -82, 38, 10, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+
+  if (mode === 'campaign') {
+    // Giant gleaming Golden Anchor Trophy overhead!
+    ctx.save(); ctx.translate(0, -148);
+    ctx.fillStyle = GOLD; ctx.strokeStyle = INK; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.arc(0, 0, 34, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = '#9E620C'; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(0,-16); ctx.lineTo(0,18); ctx.moveTo(-14,-6); ctx.lineTo(14,-6); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0,4,16,0.2,Math.PI-0.2); ctx.stroke();
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+// Loading Background
+{
+  const c = makeCanvas('loading_bg', 1280, 720);
+  const ctx = c.getContext('2d');
+  const bg = ctx.createRadialGradient(640, 340, 80, 640, 360, 760);
+  bg.addColorStop(0, '#1D5C99'); bg.addColorStop(0.6, '#123966'); bg.addColorStop(1, '#091B36');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, 1280, 720);
+  // Subtle nautical compass rose watermark
+  ctx.save(); ctx.translate(640, 360); ctx.strokeStyle = 'rgba(247,201,72,0.14)'; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.arc(0,0,260,0,Math.PI*2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(0,0,210,0,Math.PI*2); ctx.stroke();
+  for (let i=0;i<16;i++){const a=i*Math.PI/8; ctx.beginPath(); ctx.moveTo(Math.cos(a)*60,Math.sin(a)*60); ctx.lineTo(Math.cos(a)*260,Math.sin(a)*260); ctx.stroke();}
+  ctx.restore();
+  // Coiled rope border frame
+  ctx.strokeStyle = GOLD; ctx.lineWidth = 10;
+  ctx.strokeRect(26, 26, 1228, 668);
+}
+
+// Victory Illustration (Level Clear / World Clear hero art)
+{
+  const c = makeCanvas('victory_illustration', 1280, 720);
+  const ctx = c.getContext('2d');
+  const sg = ctx.createLinearGradient(0, 0, 0, 480);
+  sg.addColorStop(0, '#36AEF5'); sg.addColorStop(1, '#C7F2FF');
+  ctx.fillStyle = sg; ctx.fillRect(0, 0, 1280, 480);
+  // Sunburst rays
+  ctx.save(); ctx.translate(640, 340);
+  for (let i=0;i<16;i++) {
+    ctx.fillStyle = i%2 ? 'rgba(255,248,170,0.22)' : 'rgba(255,255,255,0.08)';
+    ctx.beginPath(); ctx.moveTo(0,0); ctx.arc(0,0,760, i*Math.PI/8, (i+0.5)*Math.PI/8); ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+  // Ocean & sunlit wooden ship deck
+  ctx.fillStyle = '#1986C4'; ctx.fillRect(0, 440, 1280, 120);
+  const dg = ctx.createLinearGradient(0, 520, 0, 720);
+  dg.addColorStop(0, '#D49450'); dg.addColorStop(1, '#8C521D');
+  ctx.fillStyle = dg; ctx.fillRect(0, 520, 1280, 200);
+  ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(0,520); ctx.lineTo(1280,520); ctx.stroke();
+
+  // Treasure Chest & Spinach Can beside Popeye!
+  ctx.fillStyle = '#9C561E'; ctx.strokeStyle = INK; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.roundRect(230, 450, 150, 95, 14); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#FFE44D'; ctx.beginPath(); ctx.ellipse(305, 448, 65, 32, 0, Math.PI, Math.PI*2); ctx.fill(); ctx.stroke();
+  // Big Spinach Can on right!
+  ctx.fillStyle = '#22B854'; ctx.beginPath(); ctx.roundRect(920, 435, 92, 115, 12); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#FFF5B8'; ctx.fillRect(924, 468, 84, 48);
+  ctx.fillStyle = '#167D38'; ctx.beginPath(); ctx.ellipse(966, 492, 24, 14, -0.3, 0, Math.PI*2); ctx.fill();
+
+  drawLargeHeroPopeye(ctx, 640, 415, 1.45, 'victory');
+
+  // Festive colorful confetti!
+  const cols = ['#FF4D6D','#FFD23F','#38D966','#4CC9F0','#FFFFFF'];
+  for (let i=0;i<60;i++) {
+    ctx.save();
+    ctx.translate((i*97)%1240 + 20, (i*53)%420 + 20);
+    ctx.rotate(i*0.6);
+    ctx.fillStyle = cols[i%cols.length];
+    ctx.fillRect(-10, -5, 20, 10);
+    ctx.restore();
+  }
+}
+
+// Game Over Illustration (Comedic non-graphic harbor sunset!)
+{
+  const c = makeCanvas('gameover_illustration', 1280, 720);
+  const ctx = c.getContext('2d');
+  const sg = ctx.createLinearGradient(0, 0, 0, 460);
+  sg.addColorStop(0, '#2C234D'); sg.addColorStop(0.55, '#9E4244'); sg.addColorStop(1, '#F29849');
+  ctx.fillStyle = sg; ctx.fillRect(0, 0, 1280, 460);
+  // Setting sun
+  ctx.fillStyle = '#FFD275'; ctx.beginPath(); ctx.arc(980, 430, 88, Math.PI, 0); ctx.fill();
+  // Calm twilight sea
+  ctx.fillStyle = '#1E3454'; ctx.fillRect(0, 440, 1280, 120);
+  // Wooden pier deck
+  ctx.fillStyle = '#7A4C2A'; ctx.fillRect(0, 520, 1280, 200);
+  ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(0,520); ctx.lineTo(1280,520); ctx.stroke();
+
+  // Comical smoking fizzled cartoon bomb on pier!
+  ctx.save(); ctx.translate(760, 490);
+  ctx.fillStyle = '#243040'; ctx.strokeStyle = INK; ctx.lineWidth = 7;
+  ctx.beginPath(); ctx.arc(0, 0, 72, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = GOLD; ctx.fillRect(-24, -84, 48, 22); ctx.strokeRect(-24, -84, 48, 22);
+  // Curly cartoon smoke rings floating up!
+  ctx.strokeStyle = 'rgba(240,245,255,0.75)'; ctx.lineWidth = 8;
+  for (let i=0;i<4;i++) {
+    ctx.beginPath(); ctx.ellipse(25+i*18, -120-i*55, 22+i*12, 10+i*4, -0.2, 0, Math.PI*2); ctx.stroke();
+  }
+  ctx.restore();
+
+  // Tipped white sailor cap with floating dizzy cartoon stars!
+  ctx.save(); ctx.translate(490, 515); ctx.rotate(-0.22);
+  ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = INK; ctx.lineWidth = 7;
+  ctx.beginPath(); ctx.moveTo(-70, 0); ctx.bezierCurveTo(-85,-65, -25,-85, 20,-80); ctx.bezierCurveTo(75,-74, 88,-28, 70, 6); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#1B3054'; ctx.beginPath(); ctx.roundRect(-72, -10, 144, 24, 10); ctx.fill(); ctx.stroke();
+  ctx.restore();
+
+  // Floating dizzy gold stars
+  for (const [sx, sy, sr] of [[420,380,22],[520,340,26],[600,390,20]]) {
+    ctx.save(); ctx.translate(sx, sy); ctx.fillStyle='#FFE84D'; ctx.strokeStyle=INK; ctx.lineWidth=4;
+    ctx.beginPath();
+    for (let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2, r=i%2?sr*0.45:sr; if(!i)ctx.moveTo(Math.cos(a)*r,Math.sin(a)*r);else ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);}
+    ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+  }
+}
+
+// Grand Campaign Completion Illustration (Level 50 Victory!)
+{
+  const c = makeCanvas('campaign_complete', 1280, 720);
+  const ctx = c.getContext('2d');
+  const sg = ctx.createLinearGradient(0, 0, 0, 480);
+  sg.addColorStop(0, '#1B3B7A'); sg.addColorStop(0.55, '#E3734B'); sg.addColorStop(1, '#FFD470');
+  ctx.fillStyle = sg; ctx.fillRect(0, 0, 1280, 480);
+
+  // Festive fireworks bursts!
+  for (const [fx, fy, col] of [[240,170,'#FFE94D'],[1040,160,'#5EFFF2'],[420,120,'#FF6B8B'],[870,130,'#7DFF8B']]) {
+    ctx.save(); ctx.translate(fx, fy);
+    for (let i=0;i<14;i++) {
+      const a = i * Math.PI / 7;
+      ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.lineCap='round';
+      ctx.beginPath(); ctx.moveTo(Math.cos(a)*16, Math.sin(a)*16); ctx.lineTo(Math.cos(a)*74, Math.sin(a)*74); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // Sparkling golden harbor & ship bow
+  ctx.fillStyle = '#1B5A8C'; ctx.fillRect(0, 450, 1280, 270);
+  ctx.fillStyle = '#A66226'; ctx.strokeStyle = INK; ctx.lineWidth = 7;
+  ctx.beginPath(); ctx.moveTo(260, 720); ctx.lineTo(420, 500); ctx.lineTo(860, 500); ctx.lineTo(1020, 720); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  drawLargeHeroPopeye(ctx, 640, 435, 1.5, 'campaign');
+
+  const cols = ['#FF4D6D','#FFD23F','#38D966','#4CC9F0','#FFFFFF'];
+  for (let i=0;i<75;i++) {
+    ctx.save();
+    ctx.translate((i*103)%1240 + 20, (i*61)%540 + 15);
+    ctx.rotate(i*0.5);
+    ctx.fillStyle = cols[i%cols.length];
+    ctx.fillRect(-10, -5, 20, 10);
+    ctx.restore();
+  }
+}
+
+window.__READY__ = true;
+</script>
+</body>
+</html>

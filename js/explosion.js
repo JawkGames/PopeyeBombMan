@@ -1,0 +1,167 @@
+// Cross-shaped Bomberman explosions, soft-block destruction, chain reactions, and classic risk-reward penalties.
+
+import { TILE_SIZE, PLAYER_DEFAULTS } from './config.js';
+
+export class Explosion {
+  constructor(originGx, originGy, cells, isChain = false) {
+    this.originGx = originGx;
+    this.originGy = originGy;
+    this.cells = cells; // [{ gx, gy, spriteCol }]
+    this.isChain = isChain;
+    this.duration = PLAYER_DEFAULTS.EXPLOSION_DURATION;
+    this.elapsed = 0;
+    this.killCount = 0;
+    this.penaltyTriggered = false;
+  }
+
+  get active() {
+    return this.elapsed < this.duration;
+  }
+
+  get lethal() {
+    // Deadly during burst, peak, and billow phases (first 82% of duration)
+    return this.elapsed < this.duration * 0.82;
+  }
+
+  update(dt) {
+    this.elapsed += dt;
+  }
+
+  containsTile(gx, gy) {
+    return this.cells.some((c) => c.gx === gx && c.gy === gy);
+  }
+
+  draw(ctx, explosionSheet) {
+    if (!explosionSheet) return;
+    const progress = this.elapsed / this.duration;
+    let row = 0;
+    if (progress < 0.18) row = 0;
+    else if (progress < 0.56) row = 1;
+    else if (progress < 0.80) row = 2;
+    else row = 3;
+
+    for (const c of this.cells) {
+      ctx.drawImage(
+        explosionSheet,
+        c.spriteCol * 64, row * 64, 64, 64,
+        c.gx * TILE_SIZE, c.gy * TILE_SIZE, TILE_SIZE, TILE_SIZE
+      );
+    }
+  }
+}
+
+export class ExplosionManager {
+  constructor() {
+    this.explosions = [];
+  }
+
+  clear() {
+    this.explosions = [];
+  }
+
+  /**
+   * Compute authentic Bomberman cross blast from (gx, gy) up to fireRange.
+   * Indestructible '#' stops blast before entering.
+   * Destructible 'S' stops blast AFTER destroying that block.
+   */
+  spawnFromBomb(bomb, level, bombManager, hooks = {}) {
+    const cells = [{ gx: bomb.gx, gy: bomb.gy, spriteCol: 0 }];
+
+    // Check exposed exit & power-up on the center blast tile itself!
+    if (level.isExitExposedAt(bomb.gx, bomb.gy)) {
+      if (hooks.onExitBlasted) hooks.onExitBlasted(bomb.gx, bomb.gy);
+    }
+    const centerPu = level.getExposedPowerupAt(bomb.gx, bomb.gy);
+    if (centerPu && centerPu.graceTimer <= 0) {
+      level.destroyExposedPowerup(centerPu);
+      if (hooks.onPowerupBlasted) hooks.onPowerupBlasted(bomb.gx, bomb.gy, centerPu);
+    }
+
+    const dirs = [
+      { dx: 0, dy: -1, midCol: 2, endCol: 3 }, // up
+      { dx: 0, dy: 1,  midCol: 2, endCol: 4 }, // down
+      { dx: -1, dy: 0, midCol: 1, endCol: 5 }, // left
+      { dx: 1, dy: 0,  midCol: 1, endCol: 6 }, // right
+    ];
+
+    for (const d of dirs) {
+      for (let r = 1; r <= bomb.fireRange; r++) {
+        const tx = bomb.gx + d.dx * r;
+        const ty = bomb.gy + d.dy * r;
+        if (tx < 0 || ty < 0 || tx >= level.width || ty >= level.height) break;
+
+        const tile = level.grid[ty][tx];
+        if (tile === '#') break;
+
+        if (tile === 'S') {
+          // Classic rule: destroying a soft obstacle STOPS that direction of the blast!
+          const reveal = level.destroySoftBlock(tx, ty);
+          if (hooks.onBlockDestroyed) hooks.onBlockDestroyed(tx, ty, reveal);
+          break;
+        }
+
+        // Trigger chain reaction if another bomb occupies this tile!
+        const otherBomb = bombManager.getBombAt(tx, ty);
+        if (otherBomb) {
+          otherBomb.triggerChain(PLAYER_DEFAULTS.CHAIN_DELAY);
+        }
+
+        // Classic risk-reward: blasting an ALREADY exposed exit or powerup triggers penalty!
+        if (level.isExitExposedAt(tx, ty)) {
+          if (hooks.onExitBlasted) hooks.onExitBlasted(tx, ty);
+        }
+        const exposedPu = level.getExposedPowerupAt(tx, ty);
+        if (exposedPu && exposedPu.graceTimer <= 0) {
+          level.destroyExposedPowerup(exposedPu);
+          if (hooks.onPowerupBlasted) hooks.onPowerupBlasted(tx, ty, exposedPu);
+        }
+
+        // Determine if next tile would be blocked so we draw crisp rounded endcap
+        const nextX = tx + d.dx;
+        const nextY = ty + d.dy;
+        const nextBlocked =
+          r === bomb.fireRange ||
+          nextX < 0 || nextY < 0 || nextX >= level.width || nextY >= level.height ||
+          level.grid[nextY][nextX] === '#' ||
+          level.grid[nextY][nextX] === 'S';
+
+        cells.push({
+          gx: tx,
+          gy: ty,
+          spriteCol: nextBlocked ? d.endCol : d.midCol,
+        });
+      }
+    }
+
+    const exp = new Explosion(bomb.gx, bomb.gy, cells, bomb.chained);
+    this.explosions.push(exp);
+    return exp;
+  }
+
+  isTileLethal(gx, gy) {
+    for (const exp of this.explosions) {
+      if (exp.lethal && exp.containsTile(gx, gy)) return exp;
+    }
+    return null;
+  }
+
+  isPointInLethalBlast(px, py) {
+    const gx = Math.floor(px / TILE_SIZE);
+    const gy = Math.floor(py / TILE_SIZE);
+    return this.isTileLethal(gx, gy);
+  }
+
+  update(dt) {
+    for (let i = this.explosions.length - 1; i >= 0; i--) {
+      const exp = this.explosions[i];
+      exp.update(dt);
+      if (!exp.active) this.explosions.splice(i, 1);
+    }
+  }
+
+  draw(ctx, explosionSheet) {
+    for (const exp of this.explosions) {
+      exp.draw(ctx, explosionSheet);
+    }
+  }
+}

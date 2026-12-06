@@ -1,0 +1,69 @@
+// Application entry point for Popeye BombMan (Jawk Games).
+
+import { SaveManager } from './save.js';
+import { Localization } from './localization.js';
+import { AssetLoader } from './assets.js';
+import { AudioManager } from './audio.js';
+import { InputManager } from './input.js';
+import { UIController } from './ui.js';
+import { Game } from './game.js';
+
+async function bootstrap() {
+  const save = new SaveManager();
+  const settings = save.getSettings();
+  const i18n = new Localization(settings.language);
+  const assets = new AssetLoader();
+  const audio = new AudioManager(settings);
+
+  let game = null;
+  let ui = null;
+
+  const input = new InputManager(settings, {
+    onUserGesture: () => audio.unlock(),
+    onPause: () => game && game.togglePause(),
+    onFullscreen: () => ui && ui.toggleFullscreen(),
+    onMute: () => {
+      audio.unlock();
+      const muted = audio.toggleMute();
+      save.updateSettings({ muted });
+      if (ui && game) ui.syncHud(game);
+    },
+  });
+
+  ui = new UIController({ assets, audio, save, i18n, input });
+  const canvas = document.getElementById('game-canvas');
+  game = new Game({ canvas, assets, audio, input, save, i18n, ui });
+
+  // Bind touch controls & global first-gesture audio unlock
+  input.bindTouchControls(document.getElementById('touch-controls'));
+  const unlockOnce = () => {
+    audio.unlock();
+    window.removeEventListener('pointerdown', unlockOnce);
+    window.removeEventListener('keydown', unlockOnce);
+  };
+  window.addEventListener('pointerdown', unlockOnce, { passive: true });
+  window.addEventListener('keydown', unlockOnce, { passive: true });
+
+  // Preload all visual assets, campaign JSON, 18 WAV SFX, and 15 chiptune music scores
+  try {
+    const [, ] = await Promise.all([
+      assets.loadAll((ratio) => ui.setLoadingProgress(ratio * 0.85)),
+      audio.preload(),
+    ]);
+    ui.setLoadingProgress(1);
+    ui.attachGame(game);
+
+    const campaign = assets.getJson('campaign');
+    game.init(campaign);
+    audio.playMusic('main_menu');
+
+    // Expose clean inspection handle for automated QA verification
+    window.__POPEYE_GAME__ = { game, ui, save, audio, assets, i18n, input };
+  } catch (err) {
+    console.error('[PopeyeBombMan] Startup error:', err);
+    const status = document.getElementById('loading-status');
+    if (status) status.textContent = `Error loading assets: ${err.message}`;
+  }
+}
+
+window.addEventListener('DOMContentLoaded', bootstrap);

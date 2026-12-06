@@ -1,0 +1,204 @@
+/* Responsive Portrait, Landscape, Mobile & Tablet Layouts for Popeye BombMan */
+
+/* Show non-obstructing glass-dome touch controls automatically on touch devices or compact screens */
+@media (pointer: coarse), (max-width: 920px) {
+  .touch-controls {
+    display: flex;
+  }
+}
+
+/* Compact HUD adaptation */
+@media (max-width: 900px) {
+  .hide-sm {
+    display: none !important;
+  }
+  .game-hud {
+    padding: 5px 8px;
+    gap: 5px;
+  }
+  .hud-stat {
+    padding: 2px 6px;
+    gap: 4px;
+  }
+  .hud-stat strong {
+    font-size: 0.84rem;
+  }
+  .hud-ico {
+    width: 20px;
+    height: 20px;
+    background-size: 320px 20px;
+  }
+  .ico-life   { background-position: -40px 0px; }
+  .ico-clock  { background-position: -60px 0px; }
+  .ico-enemy  { background-position: -80px 0px; }
+  .ico-bomb   { background-position: -100px 0px; }
+  .ico-fire   { background-position: -120px 0px; }
+  .ico-boot   { background-position: -140px 0px; }
+  .ico-trophy { background-position: -160px 0px; }
+}
+
+@media (max-width: 680px) {
+  .hide-xs {
+    display: none !important;
+  }
+  .menu-btn-primary-row {
+    grid-template-columns: 1fr;
+  }
+  .menu-btn-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .level-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .htp-grid,
+  .settings-sections,
+  .keybind-list {
+    grid-template-columns: 1fr;
+  }
+  .subscreen-shell {
+    padding: 14px 14px;
+  }
+  .subscreen-header h2 {
+    font-size: 1.2rem;
+  }
+  .hud-portrait {
+    display: none;
+  }
+  .hud-icon-btn {
+    width: 32px;
+    height: 32px;
+    background-size: 384px 24px;
+  }
+  .hud-icon-btn.ico-sound { background-position: calc(1px - 240px) 1px; }
+  .hud-icon-btn.ico-sound.is-muted { background-position: calc(1px - 264px) 1px; }
+  .hud-icon-btn.ico-fs { background-position: calc(1px - 288px) 1px; }
+  .hud-icon-btn.ico-pause { background-position: calc(1px - 312px) 1px; }
+}
+
+/* Portrait phone layout: canvas cleanly full-width, touch controls docked cleanly underneath (zero overlap!) */
+@media (orientation: portrait) and (max-width: 920px) {
+  .game-hud {
+    flex-wrap: wrap;
+    row-gap: 5px;
+    padding: 6px 8px;
+  }
+  .hud-left {
+    order: 1;
+  }
+  .hud-actions {
+    order: 2;
+  }
+  .hud-stats {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 3px;
+    flex-wrap: nowrap;
+  }
+  .hud-stat {
+    flex: 1 1 0;
+    min-width: 0;
+    justify-content: center;
+    padding: 2px 3px;
+    gap: 3px;
+  }
+  .hud-stat small {
+    font-size: 0.54rem;
+  }
+  .hud-stat strong {
+    font-size: 0.78rem;
+  }
+  .hud-ico {
+    width: 16px;
+    height: 16px;
+    background-size: 256px 16px;
+  }
+  .ico-life   { background-position: -32px 0px; }
+  .ico-clock  { background-position: -48px 0px; }
+  .ico-enemy  { background-position: -64px 0px; }
+  .ico-bomb   { background-position: -80px 0px; }
+  .ico-fire   { background-position: -96px 0px; }
+  .ico-boot   { background-position: -112px 0px; }
+  .ico-trophy { background-position: -128px 0px; }
+  .playfield-stage {
+    padding: 6px;
+  }
+  .canvas-frame {
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+  }
+  .touch-controls {
+    padding: 10px 12px max(14px, env(safe-area-inset-bottom));
+    gap: 8px;
+  }
+  .touch-dpad {
+    width: calc(140px * var(--touch-scale));
+    height: calc(140px * var(--touch-scale));
+  }
+  .touch-dpad .touch-btn {
+    width: calc(50px * var(--touch-scale));
+    height: calc(50px * var(--touch-scale));
+  }
+  .touch-actions {
+    gap: 8px;
+  }
+  .touch-actions .touch-btn.lg {
+    width: calc(74px * var(--touch-scale));
+    height: calc(74px * var(--touch-scale));
+  }
+  .touch-actions .touch-btn.md {
+    width: calc(56px * var(--touch-scale));
+    height: calc(56px * var(--touch-scale));
+  }
+  .touch-actions .touch-btn.sm {
+    width: calc(44px * var(--touch-scale));
+    height: calc(44px * var(--touch-scale));
+  }
+}
+
+/* Landscape mobile/tablet layout: dock D-Pad on left and Action Buttons on right flanking the arena so zero tiles are obstructed! */
+@media (orientation: landscape) and (max-height: 540px) {
+  .game-hud {
+    padding: 3px 8px;
+  }
+  .playfield-stage {
+    padding: 4px 156px;
+  }
+  .touch-controls {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    top: 52px;
+    background: transparent;
+    border-top: none;
+    pointer-events: none;
+    padding: 0 10px;
+    align-items: center;
+  }
+  .touch-dpad,
+  .touch-actions {
+    pointer-events: auto;
+  }
+  .touch-dpad {
+    width: calc(132px * var(--touch-scale));
+    height: calc(132px * var(--touch-scale));
+  }
+  .touch-dpad .touch-btn {
+    width: calc(48px * var(--touch-scale));
+    height: calc(48px * var(--touch-scale));
+  }
+  .touch-actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .touch-actions .touch-btn.lg {
+    width: calc(70px * var(--touch-scale));
+    height: calc(70px * var(--touch-scale));
+  }
+  .touch-actions .touch-btn.md {
+    width: calc(54px * var(--touch-scale));
+    height: calc(54px * var(--touch-scale));
+  }
+}

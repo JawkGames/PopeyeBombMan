@@ -1,0 +1,78 @@
+{
+  "name": "All Hands Ashore",
+  "bpm": 108,
+  "stepsPerBeat": 2,
+  "loop": false,
+  "channels": {
+    "lead": {
+      "wave": "triangle",
+      "gain": 0.16,
+      "notes": [
+        72,
+        0,
+        71,
+        0,
+        70,
+        0,
+        69,
+        0,
+        68,
+        67,
+        65,
+        64,
+        62,
+        0,
+        60,
+        0
+      ]
+    },
+    "harmony": {
+      "wave": "triangle",
+      "gain": 0.11,
+      "notes": [
+        64,
+        0,
+        63,
+        0,
+        62,
+        0,
+        61,
+        0,
+        60,
+        0,
+        58,
+        0,
+        55,
+        0,
+        52,
+        0
+      ]
+    },
+    "bass": {
+      "wave": "triangle",
+      "gain": 0.2,
+      "notes": [
+        48,
+        0,
+        47,
+        0,
+        46,
+        0,
+        45,
+        0,
+        44,
+        0,
+        43,
+        0,
+        43,
+        0,
+        36,
+        0
+      ]
+    },
+    "drums": {
+      "gain": 0.1,
+      "pattern": "K...S...K...K..."
+    }
+  }
+}

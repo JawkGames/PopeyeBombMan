@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Enemy Sprites Generator</title></head>
+<body style="margin:0;background:transparent;">
+<div id="holder"></div>
+<script>
+const INK = '#101E36';
+
+function drawSpawnRing(ctx, phase) {
+  const r = 6 + phase * 6;
+  ctx.save();
+  ctx.strokeStyle = '#7AF3FF';
+  ctx.lineWidth = 3;
+  ctx.globalAlpha = 1 - phase * 0.18;
+  ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI*2); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,0.65)';
+  for (let i = 0; i < 6; i++) {
+    const a = (i * Math.PI) / 3 + phase * 0.4;
+    ctx.beginPath(); ctx.arc(Math.cos(a)*r, Math.sin(a)*r, 3, 0, Math.PI*2); ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawDefeatBurst(ctx, phase, color) {
+  ctx.save();
+  for (let i = 0; i < 8; i++) {
+    const a = (i * Math.PI) / 4 + phase * 0.25;
+    const dist = 4 + phase * 4.5;
+    const r = Math.max(1, 7.5 - phase * 1.1);
+    ctx.fillStyle = i % 2 === 0 ? color : '#FFF38A';
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.arc(Math.cos(a)*dist, Math.sin(a)*dist, r, 0, Math.PI*2);
+    ctx.fill(); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawEye(ctx, x, y, r=3.5, lookX=0, lookY=0, angry=false, dizzy=false, glowColor=null) {
+  ctx.save();
+  ctx.translate(x, y);
+  if (dizzy) {
+    ctx.strokeStyle = INK; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(-r, -r); ctx.lineTo(r, r);
+    ctx.moveTo(r, -r); ctx.lineTo(-r, r);
+    ctx.stroke();
+    ctx.restore();
+    return;
+  }
+  ctx.fillStyle = glowColor || '#FFFFFF';
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 1.9;
+  ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = glowColor ? '#101E36' : INK;
+  ctx.beginPath(); ctx.arc(lookX, lookY, r*0.48, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.beginPath(); ctx.arc(lookX - r*0.2, lookY - r*0.25, r*0.24, 0, Math.PI*2); ctx.fill();
+  if (angry) {
+    ctx.strokeStyle = INK; ctx.lineWidth = 2.1;
+    ctx.beginPath(); ctx.moveTo(-r*1.1, -r*0.9); ctx.lineTo(r*1.1, -r*0.35); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+const ENEMY_DRAWERS = {
+  // 1. Jelly Jumper: Bouncy coral-pink translucent cartoon jellyfish
+  jelly_jumper(ctx, facing, step, state, phase) {
+    const bounce = Math.sin(step * Math.PI/2) * 3;
+    const sq = 1 + Math.sin(step * Math.PI/2) * 0.08;
+    ctx.save();
+    ctx.translate(0, -2 + bounce);
+    ctx.scale(sq, 2 - sq);
+
+    // Tentacles
+    ctx.strokeStyle = INK; ctx.lineWidth = 2.2;
+    for (let i = -2; i <= 2; i++) {
+      const tx = i * 5.2;
+      const sway = Math.sin(step * 1.6 + i) * 3;
+      ctx.fillStyle = '#FF7EB6';
+      ctx.beginPath();
+      ctx.moveTo(tx - 2.2, 6);
+      ctx.quadraticCurveTo(tx + sway, 15, tx - sway*0.5, 22);
+      ctx.quadraticCurveTo(tx + 2.5, 16, tx + 2.2, 6);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+    }
+
+    // Glossy dome bell
+    const g = ctx.createRadialGradient(-6, -10, 2, 0, -4, 21);
+    g.addColorStop(0, '#FFD4EA');
+    g.addColorStop(0.5, '#FF5EA2');
+    g.addColorStop(1, '#C4236C');
+    ctx.fillStyle = g;
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(-18, 6);
+    ctx.bezierCurveTo(-20, -14, -10, -22, 0, -22);
+    ctx.bezierCurveTo(10, -22, 20, -14, 18, 6);
+    ctx.quadraticCurveTo(9, 10, 0, 7);
+    ctx.quadraticCurveTo(-9, 10, -18, 6);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+
+    // Specular highlight & spots
+    ctx.fillStyle = 'rgba(255,255,255,0.65)';
+    ctx.beginPath(); ctx.ellipse(-7, -12, 5.5, 3, -0.45, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = 'rgba(130,240,255,0.55)';
+    ctx.beginPath(); ctx.arc(8, -11, 3.2, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(11, -5, 2.1, 0, Math.PI*2); ctx.fill();
+
+    // Eyes
+    const lx = facing === 'left' ? -1.4 : (facing === 'right' ? 1.4 : 0);
+    const ly = facing === 'up' ? -1.2 : 0.8;
+    const dizzy = state === 'damage' || state === 'defeat';
+    if (facing !== 'up') {
+      drawEye(ctx, -6 + lx*2, -3, 4.4, lx, ly, false, dizzy);
+      drawEye(ctx, 6 + lx*2, -3, 4.4, lx, ly, false, dizzy);
+      ctx.strokeStyle = INK; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.arc(lx*2, 2.5, 3.2, 0.2, Math.PI-0.2); ctx.stroke();
+    }
+    ctx.restore();
+  },
+
+  // 2. Crabby: Bright vermilion harbor crab with snappy yellow-tipped claws
+  crabby(ctx, facing, step, state, phase) {
+    const scuttle = (step % 2 === 0 ? -1 : 1) * 2.5;
+    ctx.save();
+    ctx.translate(0, 2);
+    ctx.strokeStyle = INK; ctx.lineWidth = 2.4;
+
+    // 6 scuttling legs
+    for (let side of [-1, 1]) {
+      for (let i = 0; i < 3; i++) {
+        const ly = 4 + i * 4.5;
+        const kick = ((i + step) % 2 === 0 ? -2.5 : 2.5);
+        ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(side*11, ly); ctx.lineTo(side*21, ly + 4 + kick); ctx.stroke();
+        ctx.strokeStyle = '#E03724'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(side*11, ly); ctx.lineTo(side*21, ly + 4 + kick); ctx.stroke();
+      }
+    }
+
+    // Snappy raised claws
+    for (let side of [-1, 1]) {
+      ctx.save();
+      ctx.translate(side*17, -9 + (side > 0 ? scuttle*0.6 : -scuttle*0.6));
+      ctx.rotate(side * -0.25);
+      ctx.fillStyle = '#F2442E'; ctx.strokeStyle = INK; ctx.lineWidth = 2.3;
+      ctx.beginPath();
+      ctx.arc(0, 0, 7.2, 0.35, Math.PI * 1.85);
+      ctx.lineTo(0, 0); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      // yellow claw tip
+      ctx.fillStyle = '#FFD449';
+      ctx.beginPath(); ctx.arc(side*2.5, -3.5, 2.5, 0, Math.PI*2); ctx.fill();
+      ctx.restore();
+    }
+
+    // Glossy crab carapace
+    const g = ctx.createRadialGradient(-5, -6, 2, 0, 2, 20);
+    g.addColorStop(0, '#FF8B6B');
+    g.addColorStop(0.5, '#EC3A28');
+    g.addColorStop(1, '#9E1A12');
+    ctx.fillStyle = g; ctx.strokeStyle = INK; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.ellipse(0, 4, 17, 13, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+
+    // Specular shell gleam
+    ctx.fillStyle = 'rgba(255,255,255,0.5)';
+    ctx.beginPath(); ctx.ellipse(-6, -2, 6, 2.8, -0.3, 0, Math.PI*2); ctx.fill();
+
+    // Eye stalks
+    const lx = facing === 'left' ? -1.4 : (facing === 'right' ? 1.4 : 0);
+    const dizzy = state === 'damage' || state === 'defeat';
+    ctx.strokeStyle = INK; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(-6, -7); ctx.lineTo(-7, -14); ctx.moveTo(6, -7); ctx.lineTo(7, -14); ctx.stroke();
+    ctx.strokeStyle = '#EC3A28'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(-6, -7); ctx.lineTo(-7, -14); ctx.moveTo(6, -7); ctx.lineTo(7, -14); ctx.stroke();
+    drawEye(ctx, -7, -16, 4.3, lx, 0, true, dizzy);
+    drawEye(ctx, 7, -16, 4.3, lx, 0, true, dizzy);
+
+    // Grumpy mouth
+    if (facing !== 'up') {
+      ctx.strokeStyle = INK; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(-5, 9); ctx.quadraticCurveTo(0, 6, 5, 9); ctx.stroke();
+    }
+    ctx.restore();
+  },
+
+  // 3. Barrel Bandit: Speedy pirate hiding in a rum barrel with red bandana & boots
+  barrel_bandit(ctx, facing, step, state, phase) {
+    const hop = Math.abs(Math.sin(step * Math.PI/2)) * -3.5;
+    const tilt = Math.sin(step * Math.PI/2) * 0.08;
+    ctx.save();
+    ctx.translate(0, hop);
+    ctx.rotate(tilt);
+
+    // Little speedy boots underneath!
+    const lOff = (step % 2 === 0 ? -3 : 3);
+    ctx.fillStyle = '#2B1F1E'; ctx.strokeStyle = INK; ctx.lineWidth = 2.3;
+    ctx.beginPath(); ctx.roundRect(-12, 16 + lOff*0.5, 9, 6.5, 3); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(3, 16 - lOff*0.5, 9, 6.5, 3); ctx.fill(); ctx.stroke();
+
+    // Wooden barrel body
+    const g = ctx.createLinearGradient(-16, 0, 16, 0);
+    g.addColorStop(0, '#D99B58');
+    g.addColorStop(0.5, '#B67232');
+    g.addColorStop(1, '#734218');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.moveTo(-14, -13);
+    ctx.bezierCurveTo(-20, -2, -20, 10, -13, 18);
+    ctx.lineTo(13, 18);
+    ctx.bezierCurveTo(20, 10, 20, -2, 14, -13);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+
+    // Vertical stave lines
+    ctx.strokeStyle = 'rgba(16,30,54,0.45)'; ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(-6, -12); ctx.quadraticCurveTo(-8, 3, -5, 17);
+    ctx.moveTo(6, -12); ctx.quadraticCurveTo(8, 3, 5, 17);
+    ctx.stroke();
+
+    // Brass / iron barrel hoops
+    ctx.fillStyle = '#4B5C70'; ctx.strokeStyle = INK; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(-17.5, 9.5, 35, 4.5, 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(-16.5, -10.5, 33, 4.5, 2); ctx.fill(); ctx.stroke();
+
+    // Bandit red bandana peeking over top rim
+    ctx.fillStyle = '#D93025';
+    ctx.beginPath(); ctx.ellipse(0, -14, 14.5, 7, 0, Math.PI, Math.PI*2); ctx.fill(); ctx.stroke();
+    // Bandana knot tails
+    ctx.beginPath(); ctx.moveTo(12, -16); ctx.lineTo(20, -20); ctx.lineTo(18, -13); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    // Peek slit in barrel with mischievous pirate eyes!
+    if (facing !== 'up') {
+      const lx = facing === 'left' ? -2 : (facing === 'right' ? 2 : 0);
+      ctx.fillStyle = '#151D2B';
+      ctx.beginPath(); ctx.roundRect(-11 + lx, -4.5, 22, 9.5, 4); ctx.fill(); ctx.stroke();
+      const dizzy = state === 'damage' || state === 'defeat';
+      drawEye(ctx, -4.5 + lx, 0, 3.2, lx*0.5, 0, true, dizzy, '#FFE869');
+      drawEye(ctx, 4.5 + lx, 0, 3.2, lx*0.5, 0, true, dizzy, '#FFE869');
+    }
+    ctx.restore();
+  },
+
+  // 4. Sea Ghost: Glowing teal sailor phantom passing through soft walls
+  sea_ghost(ctx, facing, step, state, phase) {
+    const floatY = Math.sin(step * Math.PI/2) * 3.5;
+    ctx.save();
+    ctx.translate(0, -2 + floatY);
+
+    // Outer spectral glow
+    const glow = ctx.createRadialGradient(0, 0, 6, 0, 0, 26);
+    glow.addColorStop(0, 'rgba(115,255,235,0.45)');
+    glow.addColorStop(1, 'rgba(115,255,235,0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI*2); ctx.fill();
+
+    // Ghostly wispy body
+    const g = ctx.createLinearGradient(-12, -20, 12, 22);
+    g.addColorStop(0, '#EAFFFD');
+    g.addColorStop(0.5, '#7CEEE0');
+    g.addColorStop(1, '#269DA8');
+    ctx.fillStyle = g; ctx.strokeStyle = INK; ctx.lineWidth = 2.5;
+    const wave = Math.sin(step * Math.PI/2) * 3;
+    ctx.beginPath();
+    ctx.moveTo(-15, -4);
+    ctx.bezierCurveTo(-16, -20, 16, -20, 15, -4);
+    ctx.lineTo(17, 15);
+    ctx.quadraticCurveTo(11, 22 + wave, 6, 15);
+    ctx.quadraticCurveTo(0, 23 - wave, -6, 15);
+    ctx.quadraticCurveTo(-12, 22 + wave, -17, 15);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+
+    // Tattered ghost sailor hat
+    ctx.fillStyle = '#33658A';
+    ctx.beginPath();
+    ctx.moveTo(-13, -15); ctx.quadraticCurveTo(0, -25, 13, -15);
+    ctx.quadraticCurveTo(0, -11, -13, -15);
+    ctx.fill(); ctx.stroke();
+
+    // Spooky glowing eyes & smirk
+    if (facing !== 'up') {
+      const lx = facing === 'left' ? -2 : (facing === 'right' ? 2 : 0);
+      const dizzy = state === 'damage' || state === 'defeat';
+      drawEye(ctx, -5.5 + lx, -4, 3.8, lx*0.4, 0.5, false, dizzy, '#0E2438');
+      drawEye(ctx, 5.5 + lx, -4, 3.8, lx*0.4, 0.5, false, dizzy, '#0E2438');
+      if (!dizzy) {
+        ctx.fillStyle = '#7CFFF4';
+        ctx.beginPath(); ctx.arc(-5.5 + lx, -4, 1.8, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.arc(5.5 + lx, -4, 1.8, 0, Math.PI*2); ctx.fill();
+      }
+      ctx.strokeStyle = INK; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(-5+lx, 4); ctx.quadraticCurveTo(lx, 8, 5+lx, 4); ctx.stroke();
+    }
+    ctx.restore();
+  },
+
+  // 5. Pirate Rat: Clever brown deck rat with eyepatch & striped sailor shirt
+  pirate_rat(ctx, facing, step, state, phase) {
+    const bob = Math.abs(Math.sin(step * Math.PI/2)) * -2.5;
+    ctx.save();
+    ctx.translate(0, bob);
+
+    // Pink curling tail behind
+    ctx.strokeStyle = INK; ctx.lineWidth = 4.6; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(10, 14); ctx.bezierCurveTo(22, 16, 23, 2, 17, -2); ctx.stroke();
+    ctx.strokeStyle = '#F29BB5'; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.moveTo(10, 14); ctx.bezierCurveTo(22, 16, 23, 2, 17, -2); ctx.stroke();
+
+    // Feet
+    const l = (step % 2 === 0 ? -2.5 : 2.5);
+    ctx.fillStyle = '#F29BB5'; ctx.strokeStyle = INK; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(-7, 21 + l*0.4, 5.5, 3.2, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(7, 21 - l*0.4, 5.5, 3.2, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+
+    // Striped pirate shirt torso
+    ctx.fillStyle = '#F7F9FC'; ctx.strokeStyle = INK; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.roundRect(-12, 3, 24, 16, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#1D4C8A';
+    ctx.fillRect(-11, 7, 22, 3.5);
+    ctx.fillRect(-10, 13, 20, 3.5);
+
+    // Big round mouse ears
+    for (let side of [-1, 1]) {
+      ctx.fillStyle = '#9C7B63'; ctx.strokeStyle = INK; ctx.lineWidth = 2.3;
+      ctx.beginPath(); ctx.arc(side*11.5, -14, 6.8, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#F3A8BC';
+      ctx.beginPath(); ctx.arc(side*11.5, -14, 3.7, 0, Math.PI*2); ctx.fill();
+    }
+
+    // Rat head
+    const g = ctx.createRadialGradient(-4, -9, 2, 0, -5, 16);
+    g.addColorStop(0, '#C7A68C');
+    g.addColorStop(0.6, '#927057');
+    g.addColorStop(1, '#5D4331');
+    ctx.fillStyle = g; ctx.strokeStyle = INK; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.ellipse(0, -6, 13.5, 11.5, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+
+    if (facing !== 'up') {
+      const lx = facing === 'left' ? -2.2 : (facing === 'right' ? 2.2 : 0);
+      const dizzy = state === 'damage' || state === 'defeat';
+      // Eyepatch strap + black patch on left eye!
+      ctx.strokeStyle = INK; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(-12, -11); ctx.lineTo(11, -6); ctx.stroke();
+      ctx.fillStyle = '#181E2B';
+      ctx.beginPath(); ctx.arc(-4.5 + lx, -8, 4.2, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+      drawEye(ctx, 5 + lx, -8, 3.6, lx*0.4, 0.3, true, dizzy);
+
+      // Pink pointed snout & whiskers
+      ctx.fillStyle = '#F28AA8';
+      ctx.beginPath(); ctx.ellipse(lx*1.4, -1.5, 3.8, 2.8, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = INK; ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(-14, -2); ctx.lineTo(-6, -1.5);
+      ctx.moveTo(-13, 1.5); ctx.lineTo(-6, 0.5);
+      ctx.moveTo(14, -2); ctx.lineTo(6, -1.5);
+      ctx.moveTo(13, 1.5); ctx.lineTo(6, 0.5);
+      ctx.stroke();
+    }
+    ctx.restore();
+  },
+
+  // 6. Octo Sneaker: Scheming indigo-purple octopus in tiny sailor cap
+  octo_sneaker(ctx, facing, step, state, phase) {
+    const bob = Math.sin(step * Math.PI/2) * 2.5;
+    ctx.save();
+    ctx.translate(0, bob);
+
+    // 6 curling tentacles with suction dots
+    ctx.strokeStyle = INK; ctx.lineWidth = 2.2;
+    for (let i = -2; i <= 2; i++) {
+      const angle = i * 0.36 + Math.sin(step * 1.8 + i) * 0.16;
+      ctx.save();
+      ctx.translate(i * 5.2, 8);
+      ctx.rotate(angle);
+      ctx.fillStyle = '#8936C7';
+      ctx.beginPath();
+      ctx.moveTo(-3.2, 0);
+      ctx.quadraticCurveTo(-5, 10, 0, 14);
+      ctx.quadraticCurveTo(5, 10, 3.2, 0);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#F7A9FF';
+      ctx.beginPath(); ctx.arc(0, 7, 1.5, 0, Math.PI*2); ctx.fill();
+      ctx.restore();
+    }
+
+    // Bulbous octopus head
+    const g = ctx.createRadialGradient(-5, -10, 2, 0, -4, 20);
+    g.addColorStop(0, '#CC7CF7');
+    g.addColorStop(0.55, '#8A34C4');
+    g.addColorStop(1, '#4E187C');
+    ctx.fillStyle = g; ctx.strokeStyle = INK; ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.ellipse(0, -4, 16.5, 15, 0, 0, Math.PI*2);
+    ctx.fill(); ctx.stroke();
+
+    // Tiny jaunty white sailor cap
+    ctx.fillStyle = '#F8FAFC';
+    ctx.beginPath(); ctx.ellipse(3, -18, 9, 4.5, 0.18, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#1D355E';
+    ctx.fillRect(-3, -16, 12, 3);
+
+    if (facing !== 'up') {
+      const lx = facing === 'left' ? -2 : (facing === 'right' ? 2 : 0);
+      const dizzy = state === 'damage' || state === 'defeat';
+      drawEye(ctx, -5.8 + lx, -2, 4.2, lx*0.5, 0, true, dizzy, '#FFF57D');
+      drawEye(ctx, 5.8 + lx, -2, 4.2, lx*0.5, 0, true, dizzy, '#FFF57D');
+      // sneaky O-mouth
+      ctx.fillStyle = '#4A125C';
+      ctx.beginPath(); ctx.ellipse(lx, 5.5, 3.5, 2.5, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    }
+    ctx.restore();
+  },
+
+  // 7. Iron Crab: Heavily armored gunmetal & brass riveted crab with amber eyes
+  iron_crab(ctx, facing, step, state, phase) {
+    const scuttle = (step % 2 === 0 ? -1 : 1) * 3;
+    ctx.save();
+    ctx.translate(0, 2);
+
+    // Armored piston legs
+    for (let side of [-1, 1]) {
+      for (let i = 0; i < 3; i++) {
+        const ly = 3 + i * 4.5;
+        const kick = ((i + step) % 2 === 0 ? -2.5 : 2.5);
+        ctx.strokeStyle = INK; ctx.lineWidth = 5.4; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(side*12, ly); ctx.lineTo(side*22, ly + 4 + kick); ctx.stroke();
+        ctx.strokeStyle = '#7E90A6'; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.moveTo(side*12, ly); ctx.lineTo(side*22, ly + 4 + kick); ctx.stroke();
+      }
+    }
+
+    // Heavy iron pincers with brass bolts
+    for (let side of [-1, 1]) {
+      ctx.save();
+      ctx.translate(side*18, -9 + (side > 0 ? scuttle*0.6 : -scuttle*0.6));
+      ctx.fillStyle = '#536478'; ctx.strokeStyle = INK; ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(0, 0, 8, 0.35, Math.PI*1.85);
+      ctx.lineTo(0, 0); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#F7C948';
+      ctx.beginPath(); ctx.arc(0, 0, 2.3, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+
+    // Riveted steel shell
+    const g = ctx.createLinearGradient(-16, -12, 16, 16);
+    g.addColorStop(0, '#B8C7D9');
+    g.addColorStop(0.45, '#5B6D82');
+    g.addColorStop(1, '#273342');
+    ctx.fillStyle = g; ctx.strokeStyle = INK; ctx.lineWidth = 2.7;
+    ctx.beginPath(); ctx.ellipse(0, 3, 18, 13.5, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+
+    // Brass center armor band & rivets
+    ctx.fillStyle = '#E5B43C';
+    ctx.beginPath(); ctx.roundRect(-5, -10, 10, 26, 3); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#FFF0A8';
+    for (let ry of [-6, 3, 11]) {
+      ctx.beginPath(); ctx.arc(0, ry, 1.5, 0, Math.PI*2); ctx.fill();
+    }
+
+    // Glowing amber visor eyes
+    const lx = facing === 'left' ? -1.5 : (facing === 'right' ? 1.5 : 0);
+    const dizzy = state === 'damage' || state === 'defeat';
+    ctx.fillStyle = '#121926';
+    ctx.beginPath(); ctx.roundRect(-13, -7, 26, 9, 4); ctx.fill(); ctx.stroke();
+    drawEye(ctx, -6 + lx, -2.5, 3.6, lx*0.4, 0, true, dizzy, '#FFAA1D');
+    drawEye(ctx, 6 + lx, -2.5, 3.6, lx*0.4, 0, true, dizzy, '#FFAA1D');
+    ctx.restore();
+  },
+
+  // 8. Phantom Captain: Elite emerald spectral admiral with grand gold-trimmed tricorn
+  phantom_captain(ctx, facing, step, state, phase) {
+    const floatY = Math.sin(step * Math.PI/2) * 3.5;
+    ctx.save();
+    ctx.translate(0, -1 + floatY);
+
+    // Emerald flame aura
+    const aura = ctx.createRadialGradient(0, 0, 5, 0, 0, 27);
+    aura.addColorStop(0, 'rgba(65,255,170,0.55)');
+    aura.addColorStop(1, 'rgba(20,180,120,0)');
+    ctx.fillStyle = aura;
+    ctx.beginPath(); ctx.arc(0, 0, 27, 0, Math.PI*2); ctx.fill();
+
+    // Spectral admiral coat + wispy hem
+    const coat = ctx.createLinearGradient(-15, -6, 15, 22);
+    coat.addColorStop(0, '#2C8272');
+    coat.addColorStop(0.6, '#144B48');
+    coat.addColorStop(1, '#09242A');
+    ctx.fillStyle = coat; ctx.strokeStyle = INK; ctx.lineWidth = 2.5;
+    const w = Math.sin(step * Math.PI/2) * 3;
+    ctx.beginPath();
+    ctx.moveTo(-14, 0); ctx.lineTo(14, 0);
+    ctx.lineTo(17, 17);
+    ctx.quadraticCurveTo(9, 23 + w, 4, 17);
+    ctx.quadraticCurveTo(0, 24 - w, -4, 17);
+    ctx.quadraticCurveTo(-9, 23 + w, -17, 17);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+
+    // Gold epaulettes
+    ctx.fillStyle = '#F7C948';
+    ctx.beginPath(); ctx.ellipse(-14, 2, 5.5, 3.5, -0.3, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(14, 2, 5.5, 3.5, 0.3, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+
+    // Glowing ghostly face & beard
+    const faceG = ctx.createRadialGradient(-3, -7, 2, 0, -5, 13);
+    faceG.addColorStop(0, '#D4FFE8');
+    faceG.addColorStop(0.6, '#56E5AE');
+    faceG.addColorStop(1, '#1C9474');
+    ctx.fillStyle = faceG;
+    ctx.beginPath(); ctx.ellipse(0, -6, 11.5, 10.5, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+
+    if (facing !== 'up') {
+      const lx = facing === 'left' ? -1.8 : (facing === 'right' ? 1.8 : 0);
+      const dizzy = state === 'damage' || state === 'defeat';
+      // Spectral glowing emerald beard
+      ctx.fillStyle = '#89FFD2';
+      ctx.beginPath();
+      ctx.moveTo(-9, -1); ctx.quadraticCurveTo(0, 13, 9, -1); ctx.quadraticCurveTo(0, 4, -9, -1);
+      ctx.fill(); ctx.stroke();
+
+      drawEye(ctx, -4.5 + lx, -7.5, 3.4, lx*0.4, 0, true, dizzy, '#FFF566');
+      drawEye(ctx, 4.5 + lx, -7.5, 3.4, lx*0.4, 0, true, dizzy, '#FFF566');
+    }
+
+    // Grand Admiral Tricorn Hat with gold trim & red plume!
+    ctx.fillStyle = '#F03E3E';
+    ctx.beginPath(); ctx.ellipse(11, -21, 7, 3.8, -0.4, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle = '#1B2A47';
+    ctx.beginPath();
+    ctx.moveTo(-19, -12);
+    ctx.quadraticCurveTo(-12, -26, 0, -24);
+    ctx.quadraticCurveTo(12, -26, 19, -12);
+    ctx.quadraticCurveTo(0, -9, -19, -12);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+
+    // Gold hat trim & center emblem
+    ctx.strokeStyle = '#F7C948'; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(-16, -13); ctx.quadraticCurveTo(0, -22, 16, -13); ctx.stroke();
+    ctx.fillStyle = '#F7C948'; ctx.strokeStyle = INK; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.arc(0, -16, 3, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+};
+
+const ENEMY_COLORS = {
+  jelly_jumper: '#FF7EB6',
+  crabby: '#F2442E',
+  barrel_bandit: '#D99B58',
+  sea_ghost: '#7CEEE0',
+  pirate_rat: '#C7A68C',
+  octo_sneaker: '#B46CF0',
+  iron_crab: '#7E90A6',
+  phantom_captain: '#56E5AE'
+};
+
+const holder = document.getElementById('holder');
+window.__ENEMY_IDS__ = Object.keys(ENEMY_DRAWERS);
+
+for (const id of window.__ENEMY_IDS__) {
+  const c = document.createElement('canvas');
+  c.id = 'enemy_' + id;
+  c.width = 512;  // 8 cols * 64
+  c.height = 256; // 4 rows * 64
+  holder.appendChild(c);
+  const ctx = c.getContext('2d');
+  const drawFn = ENEMY_DRAWERS[id];
+
+  const cells = [
+    // Row 0: walk_down (4), walk_up (4)
+    ['down',0,'walk',0], ['down',1,'walk',1], ['down',2,'walk',2], ['down',3,'walk',3],
+    ['up',0,'walk',0],   ['up',1,'walk',1],   ['up',2,'walk',2],   ['up',3,'walk',3],
+    // Row 1: walk_left (4), walk_right (4)
+    ['left',0,'walk',0], ['left',1,'walk',1], ['left',2,'walk',2], ['left',3,'walk',3],
+    ['right',0,'walk',0],['right',1,'walk',1],['right',2,'walk',2],['right',3,'walk',3],
+    // Row 2: idle (4), spawn (4)
+    ['down',0,'idle',0], ['down',1,'idle',1], ['down',0,'idle',2], ['down',3,'idle',3],
+    ['down',0,'spawn',0],['down',0,'spawn',1],['down',0,'spawn',2],['down',0,'spawn',3],
+    // Row 3: damage (2), defeat (6)
+    ['down',0,'damage',0], ['down',0,'damage',1],
+    ['down',0,'defeat',0], ['down',0,'defeat',1], ['down',0,'defeat',2],
+    ['down',0,'defeat',3], ['down',0,'defeat',4], ['down',0,'defeat',5],
+  ];
+
+  cells.forEach(([facing, step, state, phase], idx) => {
+    const col = idx % 8;
+    const row = Math.floor(idx / 8);
+    ctx.save();
+    ctx.translate(col * 64 + 32, row * 64 + 32);
+
+    // Shadow
+    if (state !== 'defeat' || phase < 3) {
+      ctx.fillStyle = 'rgba(16,30,54,0.24)';
+      ctx.beginPath(); ctx.ellipse(0, 24, 15, 5, 0, 0, Math.PI*2); ctx.fill();
+    }
+
+    if (state === 'spawn') {
+      const sc = 0.25 + phase * 0.25;
+      ctx.save();
+      ctx.globalAlpha = 0.35 + phase * 0.22;
+      ctx.scale(sc, sc);
+      drawFn(ctx, facing, 0, 'idle', 0);
+      ctx.restore();
+      drawSpawnRing(ctx, phase);
+    } else if (state === 'damage') {
+      ctx.save();
+      ctx.translate(phase === 0 ? -2 : 2, -2);
+      drawFn(ctx, facing, 0, 'damage', phase);
+      ctx.restore();
+    } else if (state === 'defeat') {
+      if (phase < 3) {
+        ctx.save();
+        ctx.rotate(phase * 0.55);
+        const s = 1 - phase * 0.22;
+        ctx.scale(s, s);
+        drawFn(ctx, facing, 0, 'defeat', phase);
+        ctx.restore();
+      }
+      if (phase >= 2) {
+        drawDefeatBurst(ctx, phase - 2, ENEMY_COLORS[id]);
+      }
+    } else {
+      drawFn(ctx, facing, step, state, phase);
+    }
+    ctx.restore();
+  });
+}
+window.__READY__ = true;
+</script>
+</body>
+</html>

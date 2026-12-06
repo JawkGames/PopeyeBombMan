@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>World Tiles, Bombs, Explosions & Powerups Generator</title></head>
+<body style="margin:0;background:transparent;">
+<div id="holder"></div>
+<script>
+const INK = '#101E36';
+const GOLD = '#F7C948';
+
+const holder = document.getElementById('holder');
+function makeCanvas(id, w, h) {
+  const c = document.createElement('canvas');
+  c.id = id; c.width = w; c.height = h;
+  holder.appendChild(c);
+  return c;
+}
+
+// =========================================================
+// 1. BOMB SHEET (8 cols x 2 rows = 512 x 128, 64x64 frames)
+// Row 0: normal fuse 0..3, critical red-hot 4..5, fuse spark only 6..7
+// Row 1: remote detonator bomb 0..3, blinking ready 4..5, placement puff 6..7
+// =========================================================
+{
+  const c = makeCanvas('bomb_sheet', 512, 128);
+  const ctx = c.getContext('2d');
+
+  function drawBomb(col, row, { scaleX=1, scaleY=1, hot=false, remote=false, beaconOn=false, sparkRot=0, fuseLen=10 }) {
+    ctx.save();
+    ctx.beginPath(); ctx.rect(col * 64, row * 64, 64, 64); ctx.clip();
+    ctx.translate(col * 64 + 32, row * 64 + 40);
+    ctx.scale(0.88, 0.88);
+
+    // Shadow
+    ctx.fillStyle = 'rgba(16,30,54,0.32)';
+    ctx.beginPath(); ctx.ellipse(0, 19, 17*scaleX, 6, 0, 0, Math.PI*2); ctx.fill();
+
+    ctx.scale(scaleX, scaleY);
+
+    // Glossy round cartoon iron bomb
+    const g = ctx.createRadialGradient(-7, -7, 3, 0, 0, 22);
+    if (hot) {
+      g.addColorStop(0, '#FF9E66');
+      g.addColorStop(0.4, '#C93026');
+      g.addColorStop(1, '#3D0F14');
+    } else {
+      g.addColorStop(0, '#6B7E96');
+      g.addColorStop(0.35, '#2A384A');
+      g.addColorStop(1, '#0E1622');
+    }
+    ctx.fillStyle = g;
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(0, 0, 19.5, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+
+    // Specular cartoon highlight (upper-left lighting!)
+    ctx.fillStyle = 'rgba(255,255,255,0.72)';
+    ctx.beginPath(); ctx.ellipse(-7.5, -7.5, 5.2, 3.2, -0.6, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.45)';
+    ctx.beginPath(); ctx.arc(-11.5, -1.5, 1.8, 0, Math.PI*2); ctx.fill();
+
+    // Subtle brass anchor emblem on bomb belly
+    ctx.strokeStyle = hot ? '#FFE678' : '#D9A63B';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, -4); ctx.lineTo(0, 7);
+    ctx.moveTo(-4.5, -1); ctx.lineTo(4.5, -1);
+    ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 3.5, 5.2, 0.25, Math.PI - 0.25); ctx.stroke();
+
+    // Brass collar on top
+    const cg = ctx.createLinearGradient(-8, -22, 8, -16);
+    cg.addColorStop(0, '#FFE98A');
+    cg.addColorStop(0.5, GOLD);
+    cg.addColorStop(1, '#B37B12');
+    ctx.fillStyle = cg;
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.roundRect(-7.5, -23.5, 15, 7, 2.5); ctx.fill(); ctx.stroke();
+
+    if (remote) {
+      // Remote brass antenna + glowing red/cyan beacon!
+      ctx.strokeStyle = INK; ctx.lineWidth = 4.2;
+      ctx.beginPath(); ctx.moveTo(0, -23.5); ctx.lineTo(0, -33); ctx.stroke();
+      ctx.strokeStyle = '#DCE8F5'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, -23.5); ctx.lineTo(0, -33); ctx.stroke();
+
+      ctx.fillStyle = beaconOn ? '#FF3B30' : '#7D1919';
+      ctx.strokeStyle = INK; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(0, -33.5, 4.4, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+      if (beaconOn) {
+        const rg = ctx.createRadialGradient(0, -33.5, 1, 0, -33.5, 11);
+        rg.addColorStop(0, 'rgba(255,235,120,0.95)');
+        rg.addColorStop(0.5, 'rgba(255,70,50,0.55)');
+        rg.addColorStop(1, 'rgba(255,70,50,0)');
+        ctx.fillStyle = rg;
+        ctx.beginPath(); ctx.arc(0, -33.5, 11, 0, Math.PI*2); ctx.fill();
+      }
+    } else {
+      // Twisted rope fuse
+      ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(0, -23.5); ctx.quadraticCurveTo(4, -23.5 - fuseLen*0.7, 9, -22 - fuseLen); ctx.stroke();
+      ctx.strokeStyle = '#E8C589'; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(0, -23.5); ctx.quadraticCurveTo(4, -23.5 - fuseLen*0.7, 9, -22 - fuseLen); ctx.stroke();
+
+      // Starburst cartoon spark!
+      ctx.save();
+      ctx.translate(9, -22 - fuseLen);
+      ctx.rotate(sparkRot);
+      const sg = ctx.createRadialGradient(0, 0, 1, 0, 0, 10);
+      sg.addColorStop(0, '#FFFFFF');
+      sg.addColorStop(0.45, '#FFF056');
+      sg.addColorStop(1, '#FF5E1A');
+      ctx.fillStyle = sg;
+      ctx.strokeStyle = '#C9340B';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const a = (i * Math.PI) / 5;
+        const r = i % 2 === 0 ? (hot ? 10.5 : 8.5) : 3.2;
+        if (i === 0) ctx.moveTo(Math.cos(a)*r, Math.sin(a)*r);
+        else ctx.lineTo(Math.cos(a)*r, Math.sin(a)*r);
+      }
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  // Row 0: Standard bombs pulsing
+  drawBomb(0, 0, { scaleX:1.00, scaleY:1.00, sparkRot:0.0, fuseLen:10 });
+  drawBomb(1, 0, { scaleX:1.06, scaleY:0.95, sparkRot:0.5, fuseLen:8.5 });
+  drawBomb(2, 0, { scaleX:0.96, scaleY:1.06, sparkRot:1.0, fuseLen:7 });
+  drawBomb(3, 0, { scaleX:1.08, scaleY:0.93, sparkRot:1.5, fuseLen:5.5 });
+  drawBomb(4, 0, { scaleX:1.12, scaleY:0.90, hot:true, sparkRot:0.3, fuseLen:4 });
+  drawBomb(5, 0, { scaleX:0.94, scaleY:1.10, hot:true, sparkRot:0.9, fuseLen:3 });
+
+  // Row 1: Remote bombs
+  drawBomb(0, 1, { scaleX:1.00, scaleY:1.00, remote:true, beaconOn:false });
+  drawBomb(1, 1, { scaleX:1.04, scaleY:0.97, remote:true, beaconOn:true });
+  drawBomb(2, 1, { scaleX:0.97, scaleY:1.04, remote:true, beaconOn:false });
+  drawBomb(3, 1, { scaleX:1.05, scaleY:0.96, remote:true, beaconOn:true });
+  drawBomb(4, 1, { scaleX:1.08, scaleY:0.94, remote:true, hot:true, beaconOn:true });
+  drawBomb(5, 1, { scaleX:0.96, scaleY:1.06, remote:true, hot:true, beaconOn:false });
+}
+
+// =========================================================
+// 2. EXPLOSION SHEET (7 cols x 4 rows = 448 x 256, 64x64)
+// Cols: 0=center, 1=horiz, 2=vert, 3=end_up, 4=end_down, 5=end_left, 6=end_right
+// Rows: 0=burst(expanding), 1=peak(full vivid), 2=billow(wide golden), 3=fade(dissipating)
+// =========================================================
+{
+  const c = makeCanvas('explosion_sheet', 448, 256);
+  const ctx = c.getContext('2d');
+  const widths = [16, 25, 22, 11];
+  const alphas = [0.95, 1.0, 0.92, 0.58];
+
+  for (let row = 0; row < 4; row++) {
+    const w = widths[row];
+    const alpha = alphas[row];
+    for (let col = 0; col < 7; col++) {
+      ctx.save();
+      ctx.beginPath(); ctx.rect(col * 64, row * 64, 64, 64); ctx.clip();
+      ctx.translate(col * 64 + 32, row * 64 + 32);
+      ctx.globalAlpha = alpha;
+
+      function flameLayer(outerColor, innerColor, coreColor, pad) {
+        const hw = Math.max(3, w - pad);
+        ctx.fillStyle = outerColor;
+        ctx.strokeStyle = pad === 0 ? INK : 'transparent';
+        ctx.lineWidth = 2.6;
+
+        if (col === 0) {
+          // Center cross-star comic burst!
+          ctx.beginPath();
+          for (let i = 0; i < 16; i++) {
+            const a = (i * Math.PI) / 8 + row * 0.1;
+            const r = (i % 2 === 0 ? 30 : 18) - pad * 0.9;
+            if (i === 0) ctx.moveTo(Math.cos(a)*r, Math.sin(a)*r);
+            else ctx.lineTo(Math.cos(a)*r, Math.sin(a)*r);
+          }
+          ctx.closePath();
+          ctx.fill();
+          if (pad === 0) ctx.stroke();
+        } else if (col === 1) {
+          // Horizontal full span
+          ctx.beginPath();
+          ctx.rect(-32, -hw, 64, hw * 2);
+          ctx.fill();
+          if (pad === 0) {
+            ctx.beginPath();
+            ctx.moveTo(-32, -hw); ctx.lineTo(32, -hw);
+            ctx.moveTo(-32, hw); ctx.lineTo(32, hw);
+            ctx.stroke();
+          }
+        } else if (col === 2) {
+          // Vertical full span
+          ctx.beginPath();
+          ctx.rect(-hw, -32, hw * 2, 64);
+          ctx.fill();
+          if (pad === 0) {
+            ctx.beginPath();
+            ctx.moveTo(-hw, -32); ctx.lineTo(-hw, 32);
+            ctx.moveTo(hw, -32); ctx.lineTo(hw, 32);
+            ctx.stroke();
+          }
+        } else {
+          // Directional rounded flame tip
+          const rotMap = { 3: 0, 4: Math.PI, 5: -Math.PI/2, 6: Math.PI/2 };
+          ctx.save();
+          ctx.rotate(rotMap[col]);
+          const tipY = -28 + pad * 0.8;
+          ctx.beginPath();
+          ctx.moveTo(-hw, 32);
+          ctx.lineTo(-hw, -4);
+          ctx.quadraticCurveTo(-hw, tipY, 0, tipY);
+          ctx.quadraticCurveTo(hw, tipY, hw, -4);
+          ctx.lineTo(hw, 32);
+          ctx.closePath();
+          ctx.fill();
+          if (pad === 0) {
+            ctx.beginPath();
+            ctx.moveTo(-hw, 32);
+            ctx.lineTo(-hw, -4);
+            ctx.quadraticCurveTo(-hw, tipY, 0, tipY);
+            ctx.quadraticCurveTo(hw, tipY, hw, -4);
+            ctx.lineTo(hw, 32);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+      }
+
+      flameLayer('#FF6219', null, null, 0);
+      flameLayer('#FFB81C', null, null, 5);
+      flameLayer('#FFF7A8', null, null, 10);
+      if (row <= 2) flameLayer('#FFFFFF', null, null, 14);
+      ctx.restore();
+    }
+  }
+}
+
+// =========================================================
+// 3. PARTICLES SHEET (8 cols x 1 row = 256 x 32, 32x32)
+// 0=smoke, 1=wood_splinter, 2=barrel_chunk, 3=rock_chip,
+// 4=gold_star, 5=spinach_leaf, 6=bubble, 7=confetti
+// =========================================================
+{
+  const c = makeCanvas('particles_sheet', 256, 32);
+  const ctx = c.getContext('2d');
+
+  // 0: cartoon smoke puff
+  ctx.save(); ctx.translate(16, 16);
+  ctx.fillStyle = '#F2F6FA'; ctx.strokeStyle = INK; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(-4, 2, 8, 0, Math.PI*2); ctx.arc(4, 2, 7, 0, Math.PI*2); ctx.arc(0, -4, 7.5, 0, Math.PI*2);
+  ctx.fill(); ctx.stroke(); ctx.restore();
+
+  // 1: wood splinter
+  ctx.save(); ctx.translate(48, 16); ctx.rotate(-0.4);
+  ctx.fillStyle = '#C9843E'; ctx.strokeStyle = INK; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(-10, -4, 20, 8, 2); ctx.fill(); ctx.stroke(); ctx.restore();
+
+  // 2: barrel stave chunk
+  ctx.save(); ctx.translate(80, 16); ctx.rotate(0.3);
+  ctx.fillStyle = '#9C5C24'; ctx.strokeStyle = INK; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(-9, -5, 18, 10, 3); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#4B5C70'; ctx.fillRect(-9, -2, 18, 3); ctx.restore();
+
+  // 3: rock shard
+  ctx.save(); ctx.translate(112, 16);
+  ctx.fillStyle = '#8F9EAD'; ctx.strokeStyle = INK; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(-9, 6); ctx.lineTo(-4, -8); ctx.lineTo(9, -3); ctx.lineTo(6, 8); ctx.closePath();
+  ctx.fill(); ctx.stroke(); ctx.restore();
+
+  // 4: gold sparkle star
+  ctx.save(); ctx.translate(144, 16);
+  ctx.fillStyle = '#FFE952'; ctx.strokeStyle = INK; ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  for (let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,r=i%2?4.5:11; if(!i)ctx.moveTo(Math.cos(a)*r,Math.sin(a)*r);else ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);}
+  ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+
+  // 5: spinach leaf
+  ctx.save(); ctx.translate(176, 16); ctx.rotate(-0.35);
+  ctx.fillStyle = '#2BD964'; ctx.strokeStyle = INK; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.ellipse(0, 0, 10, 6, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-7, 0); ctx.lineTo(7, 0); ctx.stroke(); ctx.restore();
+
+  // 6: glossy water bubble
+  ctx.save(); ctx.translate(208, 16);
+  ctx.fillStyle = 'rgba(135,230,255,0.75)'; ctx.strokeStyle = '#1B6FA8'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(0, 0, 9, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(-3, -3, 2.6, 0, Math.PI*2); ctx.fill(); ctx.restore();
+
+  // 7: festive confetti ribbon
+  ctx.save(); ctx.translate(240, 16); ctx.rotate(0.45);
+  ctx.fillStyle = '#FF4D6D'; ctx.strokeStyle = INK; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.roundRect(-8, -4.5, 16, 9, 2); ctx.fill(); ctx.stroke(); ctx.restore();
+}
+
+// =========================================================
+// 4. POWER-UPS SHEET (10 cols x 4 rows = 640 x 256, 64x64)
+// Cols: 0=bomb_up, 1=fire_up, 2=speed_up, 3=wall_pass, 4=bomb_pass,
+//       5=remote, 6=flame_pass, 7=spinach, 8=extra_life, 9=treasure
+// Rows: 4 animated glossy frames (bob + gleam sweep!)
+// =========================================================
+{
+  const c = makeCanvas('powerups_sheet', 640, 256);
+  const ctx = c.getContext('2d');
+
+  const PU_COLORS = [
+    ['#48A8F0', '#1B5E9E'], // bomb_up
+    ['#FF8833', '#C93814'], // fire_up
+    ['#36C98E', '#147A53'], // speed_up
+    ['#A772E8', '#5E2E9C'], // wall_pass
+    ['#54C6EB', '#1C739C'], // bomb_pass
+    ['#F0B429', '#9E6410'], // remote
+    ['#F2545B', '#9E1D28'], // flame_pass
+    ['#38D966', '#127A33'], // spinach
+    ['#FF77B7', '#B8256B'], // extra_life
+    ['#FFD94A', '#B8760B'], // treasure
+  ];
+
+  for (let row = 0; row < 4; row++) {
+    const bob = Math.sin((row / 4) * Math.PI * 2) * 2.5;
+    const gleamX = -26 + row * 18;
+    for (let col = 0; col < 10; col++) {
+      ctx.save();
+      ctx.translate(col * 64 + 32, row * 64 + 32 + bob);
+
+      // Glossy brass-framed nautical medallion plaque!
+      const [c1, c2] = PU_COLORS[col];
+      const bg = ctx.createLinearGradient(-20, -20, 20, 20);
+      bg.addColorStop(0, c1);
+      bg.addColorStop(1, c2);
+
+      // Outer golden bezel
+      ctx.fillStyle = GOLD;
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 2.8;
+      ctx.beginPath(); ctx.roundRect(-24, -24, 48, 48, 12); ctx.fill(); ctx.stroke();
+
+      // Inner colored glossy gem face
+      ctx.fillStyle = bg;
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(-19.5, -19.5, 39, 39, 9); ctx.fill(); ctx.stroke();
+
+      // Animated diagonal sheen
+      ctx.save();
+      ctx.beginPath(); ctx.roundRect(-19.5, -19.5, 39, 39, 9); ctx.clip();
+      ctx.fillStyle = 'rgba(255,255,255,0.28)';
+      ctx.beginPath();
+      ctx.moveTo(gleamX, -24); ctx.lineTo(gleamX + 10, -24);
+      ctx.lineTo(gleamX - 6, 24); ctx.lineTo(gleamX - 16, 24);
+      ctx.closePath(); ctx.fill();
+      ctx.restore();
+
+      // Unique crisp icon artwork per power-up!
+      ctx.strokeStyle = INK; ctx.lineWidth = 2.2;
+      if (col === 0) {
+        // Bomb Up: Glossy bomb + brass "+1"
+        ctx.fillStyle = '#253142';
+        ctx.beginPath(); ctx.arc(-2, 4, 11, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = 'rgba(255,255,255,0.7)';
+        ctx.beginPath(); ctx.arc(-6, 0, 2.8, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = GOLD; ctx.fillRect(-5, -10, 6, 4); ctx.strokeRect(-5, -10, 6, 4);
+        // plus sign
+        ctx.fillStyle = '#FFF36E';
+        ctx.fillRect(6, -12, 9, 3.5); ctx.fillRect(8.75, -14.75, 3.5, 9);
+      } else if (col === 1) {
+        // Fire Power: Bold cartoon flame
+        ctx.fillStyle = '#FFE44D';
+        ctx.beginPath();
+        ctx.moveTo(0, -15);
+        ctx.bezierCurveTo(13, -4, 15, 13, 0, 15);
+        ctx.bezierCurveTo(-15, 13, -13, -4, 0, -15);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.ellipse(0, 5, 5.5, 7, 0, 0, Math.PI*2); ctx.fill();
+      } else if (col === 2) {
+        // Sailor Boots: Winged deck boot!
+        ctx.fillStyle = '#1D3354';
+        ctx.beginPath();
+        ctx.moveTo(-7, -12); ctx.lineTo(4, -12); ctx.lineTo(4, 3);
+        ctx.lineTo(13, 5); ctx.lineTo(13, 12); ctx.lineTo(-9, 12); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        // Wings
+        ctx.fillStyle = '#FFF8DB';
+        ctx.beginPath(); ctx.moveTo(-8, -4); ctx.lineTo(-17, -11); ctx.lineTo(-15, -2); ctx.lineTo(-17, 2); ctx.lineTo(-7, 2); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+      } else if (col === 3) {
+        // Wall Pass: Ghosted crate with arrow
+        ctx.fillStyle = 'rgba(255,220,160,0.85)';
+        ctx.beginPath(); ctx.roundRect(-12, -12, 24, 24, 3); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-12,-12); ctx.lineTo(12,12); ctx.moveTo(12,-12); ctx.lineTo(-12,12); ctx.stroke();
+        ctx.fillStyle = '#70FFF5';
+        ctx.beginPath(); ctx.moveTo(-13, 0); ctx.lineTo(3, -9); ctx.lineTo(3, -3.5); ctx.lineTo(14, -3.5); ctx.lineTo(14, 3.5); ctx.lineTo(3, 3.5); ctx.lineTo(3, 9); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+      } else if (col === 4) {
+        // Bomb Pass: Translucent ghost bomb + swoosh arrow
+        ctx.fillStyle = 'rgba(30,45,66,0.55)';
+        ctx.beginPath(); ctx.arc(0, 2, 11, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(-12, 2); ctx.lineTo(11, 2); ctx.moveTo(5, -4); ctx.lineTo(11, 2); ctx.lineTo(5, 8); ctx.stroke();
+      } else if (col === 5) {
+        // Remote Detonator: Brass detonator box + big red plunger button!
+        ctx.fillStyle = '#8C5220';
+        ctx.beginPath(); ctx.roundRect(-12, -2, 24, 15, 3); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#DCE6F0'; ctx.fillRect(-3, -10, 6, 8); ctx.strokeRect(-3, -10, 6, 8);
+        ctx.fillStyle = '#FF3830';
+        ctx.beginPath(); ctx.roundRect(-10, -15, 20, 6.5, 3); ctx.fill(); ctx.stroke();
+      } else if (col === 6) {
+        // Fireproof Vest: Quilted nautical flame-shield vest!
+        ctx.fillStyle = '#FFCA3A';
+        ctx.beginPath();
+        ctx.moveTo(-11, -13); ctx.lineTo(-4, -13); ctx.lineTo(0, -6); ctx.lineTo(4, -13); ctx.lineTo(11, -13);
+        ctx.lineTo(14, 12); ctx.lineTo(-14, 12); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#FF4D2E';
+        ctx.beginPath(); ctx.arc(0, 3, 5.5, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+      } else if (col === 7) {
+        // Spinach Can: Iconic green tin can popping bright spinach leaves!
+        ctx.fillStyle = '#1FAF4D';
+        ctx.beginPath(); ctx.roundRect(-10, -8, 20, 22, 3); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#E6EEF5'; ctx.beginPath(); ctx.ellipse(0, -8, 10, 3.2, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#FFF5B8'; ctx.fillRect(-9, -2, 18, 10);
+        ctx.fillStyle = '#18853A'; ctx.beginPath(); ctx.ellipse(0, 3, 5, 3, -0.3, 0, Math.PI*2); ctx.fill();
+        // Popping fresh green leaves on top!
+        ctx.fillStyle = '#6BFF95';
+        ctx.beginPath(); ctx.ellipse(-5, -13, 5, 3, -0.5, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(5, -13, 5, 3, 0.5, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+      } else if (col === 8) {
+        // Extra Life: White sailor cap + golden star!
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.ellipse(0, -2, 13, 8.5, 0, Math.PI, Math.PI*2); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#1A2D4F'; ctx.fillRect(-13, -3, 26, 5); ctx.strokeRect(-13, -3, 26, 5);
+        ctx.fillStyle = '#FFE44D';
+        ctx.beginPath(); ctx.arc(0, 8, 6.5, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+      } else if (col === 9) {
+        // Treasure Bonus: Overflowing golden pirate chest!
+        ctx.fillStyle = '#9E5820';
+        ctx.beginPath(); ctx.roundRect(-13, -5, 26, 17, 3); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#FFE44D';
+        ctx.beginPath(); ctx.ellipse(0, -6, 11, 6, 0, Math.PI, Math.PI*2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = GOLD;
+        ctx.fillRect(-4, -3, 8, 8); ctx.strokeRect(-4, -3, 8, 8);
+      }
+
+      ctx.restore();
+    }
+  }
+}
+
+// =========================================================
+// 5. TEN DISTINCT WORLD TILESETS + BONUS WORLD TILESET
+// Each 512x128 (8 cols x 2 rows of 64x64):
+// Row 0: floor_a, floor_b, wall_border, wall_pillar, soft_0, soft_1, soft_2, soft_3
+// Row 1: exit_closed, exit_open_0, exit_open_1, deco_1, deco_2, deco_3, amb_0, amb_1
+// =========================================================
+const WORLDS = [
+  { id:'world_1', name:'Sunny Harbor', floorA:'#DFC293', floorB:'#D3B27E', plankLine:'#B38A52',
+    wallTop:'#7A8FA6', wallSide:'#495E75', wallHi:'#B8CBE0', accent:'#E8B848',
+    softType:'crate', softA:'#D48C42', softB:'#9E5A1E', exitGlow:'#3EF09C' },
+  { id:'world_2', name:'Fishing Village', floorA:'#B5C4B1', floorB:'#A4B6A0', plankLine:'#7B8E78',
+    wallTop:'#C96D51', wallSide:'#8A3D28', wallHi:'#EB9E82', accent:'#F2D272',
+    softType:'barrel', softA:'#C47E3E', softB:'#7D471B', exitGlow:'#5CE8FF' },
+  { id:'world_3', name:'Pirate Docks', floorA:'#9C7A58', floorB:'#8C6A4A', plankLine:'#5E4229',
+    wallTop:'#545F70', wallSide:'#2E3745', wallHi:'#8D9BAE', accent:'#E0483A',
+    softType:'barrel', softA:'#A65E2A', softB:'#633312', exitGlow:'#FFE44D' },
+  { id:'world_4', name:'Cargo Ship', floorA:'#C79A63', floorB:'#B88952', plankLine:'#875B2B',
+    wallTop:'#446C96', wallSide:'#224266', wallHi:'#7CA8D6', accent:'#F2BA38',
+    softType:'crate', softA:'#BF7A36', softB:'#7A4517', exitGlow:'#4DFFAC' },
+  { id:'world_5', name:'Tropical Island', floorA:'#F2DC9B', floorB:'#E6CB83', plankLine:'#C7A658',
+    wallTop:'#7D8570', wallSide:'#4A5240', wallHi:'#B0B89E', accent:'#36C775',
+    softType:'bamboo', softA:'#B89D42', softB:'#7A6520', exitGlow:'#52F7C8' },
+  { id:'world_6', name:'Smuggler Caves', floorA:'#6B7387', floorB:'#5C6478', plankLine:'#3D4454',
+    wallTop:'#4E576E', wallSide:'#2A3040', wallHi:'#7E8AA6', accent:'#52E5FF',
+    softType:'rock', softA:'#8C877C', softB:'#59544C', exitGlow:'#5CFFF4' },
+  { id:'world_7', name:'Haunted Shipwreck', floorA:'#5B6E6B', floorB:'#4C5E5B', plankLine:'#2E3D3B',
+    wallTop:'#4B5B66', wallSide:'#243038', wallHi:'#778E9C', accent:'#63FFA8',
+    softType:'crate', softA:'#736B58', softB:'#423C2F', exitGlow:'#6BFFAA' },
+  { id:'world_8', name:'Frozen Harbor', floorA:'#C7E6F5', floorB:'#B3DAEE', plankLine:'#82B6D4',
+    wallTop:'#7EBEE0', wallSide:'#407BA3', wallHi:'#EBF8FF', accent:'#FFFFFF',
+    softType:'icebarrel', softA:'#8ACCE8', softB:'#4B8EB0', exitGlow:'#78FFF6' },
+  { id:'world_9', name:'Industrial Shipyard', floorA:'#8D969E', floorB:'#7E8790', plankLine:'#545C66',
+    wallTop:'#B56728', wallSide:'#6E3810', wallHi:'#E69B56', accent:'#FFD23F',
+    softType:'hazard', softA:'#C98F2A', softB:'#7D5312', exitGlow:'#69FF7E' },
+  { id:'world_10', name:'Pirate Fortress', floorA:'#706978', floorB:'#615A69', plankLine:'#3F3947',
+    wallTop:'#464252', wallSide:'#23202B', wallHi:'#7A738C', accent:'#FF5733',
+    softType:'fortress', softA:'#8F5C38', softB:'#522F18', exitGlow:'#FFDF4D' },
+  { id:'bonus_world', name:'Treasure Bonus', floorA:'#F7D774', floorB:'#EBC552', plankLine:'#BD8E20',
+    wallTop:'#E8AA2C', wallSide:'#99620D', wallHi:'#FFF0A8', accent:'#36D6FF',
+    softType:'crate', softA:'#E8A838', softB:'#9E6312', exitGlow:'#FFFFFF' },
+];
+
+window.__WORLD_IDS__ = WORLDS.map(w => w.id);
+
+for (const w of WORLDS) {
+  const c = makeCanvas('tile_' + w.id, 512, 128);
+  const ctx = c.getContext('2d');
+
+  // Helper: draw Floor Tile (col 0 & col 1)
+  [0, 1].forEach(col => {
+    const ox = col * 64;
+    ctx.fillStyle = col === 0 ? w.floorA : w.floorB;
+    ctx.fillRect(ox, 0, 64, 64);
+
+    // Subtle plank / flagstone lines & rivets for crisp arcade readability
+    ctx.strokeStyle = w.plankLine;
+    ctx.globalAlpha = 0.45;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(ox, 21); ctx.lineTo(ox + 64, 21);
+    ctx.moveTo(ox, 43); ctx.lineTo(ox + 64, 43);
+    ctx.moveTo(ox + (col ? 22 : 42), 0); ctx.lineTo(ox + (col ? 22 : 42), 21);
+    ctx.moveTo(ox + (col ? 48 : 16), 21); ctx.lineTo(ox + (col ? 48 : 16), 43);
+    ctx.moveTo(ox + (col ? 18 : 38), 43); ctx.lineTo(ox + (col ? 18 : 38), 64);
+    ctx.stroke();
+
+    // Subtle upper-left specular edge so grid stays legible!
+    ctx.globalAlpha = 0.22;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(ox + 1, 1, 62, 3);
+    ctx.fillStyle = '#101E36';
+    ctx.fillRect(ox, 61, 64, 3);
+    ctx.globalAlpha = 1;
+  });
+
+  // Helper: Indestructible Wall (col 2 = border wall, col 3 = interior maze pillar)
+  [2, 3].forEach(col => {
+    const ox = col * 64;
+    const isPillar = col === 3;
+    // Drop shadow onto floor
+    ctx.fillStyle = w.floorB;
+    ctx.fillRect(ox, 0, 64, 64);
+
+    // 3D beveled stone/steel/bollard wall block
+    const gSide = ctx.createLinearGradient(ox, 0, ox, 64);
+    gSide.addColorStop(0, w.wallTop);
+    gSide.addColorStop(1, w.wallSide);
+    ctx.fillStyle = gSide;
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.roundRect(ox + 2.5, 2.5, 59, 59, isPillar ? 9 : 5); ctx.fill(); ctx.stroke();
+
+    // Raised upper-left top cap
+    const gTop = ctx.createLinearGradient(ox + 6, 6, ox + 56, 48);
+    gTop.addColorStop(0, w.wallHi);
+    gTop.addColorStop(0.55, w.wallTop);
+    gTop.addColorStop(1, w.wallSide);
+    ctx.fillStyle = gTop;
+    ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.roundRect(ox + 6.5, 6.5, 51, 44, isPillar ? 7 : 4); ctx.fill(); ctx.stroke();
+
+    // Corner brass/iron rivets + themed emblem
+    ctx.fillStyle = w.accent;
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 1.4;
+    for (const [rx, ry] of [[13,13],[51,13],[13,43],[51,43]]) {
+      ctx.beginPath(); ctx.arc(ox + rx, ry, 2.8, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    }
+    if (isPillar) {
+      // Nautical emblem plate in center of inner maze pillars
+      ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      ctx.beginPath(); ctx.arc(ox + 32, 28, 10, 0, Math.PI*2); ctx.fill();
+      ctx.strokeStyle = INK; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.arc(ox + 32, 28, 6.5, 0, Math.PI*2); ctx.stroke();
+    }
+  });
+
+  // Destructible Obstacle: intact (col 4) + breaking frames (cols 5, 6, 7)
+  for (let b = 0; b < 4; b++) {
+    const ox = (4 + b) * 64;
+    ctx.save();
+    ctx.translate(ox + 32, 32);
+    if (b === 3) {
+      // Final splintering puff!
+      for (let i = 0; i < 6; i++) {
+        const a = i * Math.PI / 3 + 0.3;
+        ctx.fillStyle = i % 2 ? w.softA : '#FFF3C4';
+        ctx.strokeStyle = INK; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(Math.cos(a)*16 - 5, Math.sin(a)*16 - 4, 10, 8, 2); ctx.fill(); ctx.stroke();
+      }
+      ctx.restore();
+      continue;
+    }
+
+    const scale = b === 0 ? 1 : (b === 1 ? 0.96 : 0.84);
+    ctx.scale(scale, scale);
+
+    if (w.softType === 'barrel' || w.softType === 'icebarrel') {
+      // Cartoon wooden / frosted barrel!
+      const bg = ctx.createLinearGradient(-24, -20, 24, 20);
+      bg.addColorStop(0, w.softA);
+      bg.addColorStop(1, w.softB);
+      ctx.fillStyle = bg; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.roundRect(-24, -25, 48, 50, 14); ctx.fill(); ctx.stroke();
+      // Hoops
+      ctx.fillStyle = w.softType === 'icebarrel' ? '#EBF8FF' : '#4E5E73';
+      ctx.fillRect(-24, -14, 48, 6); ctx.strokeRect(-24, -14, 48, 6);
+      ctx.fillRect(-24, 8, 48, 6); ctx.strokeRect(-24, 8, 48, 6);
+      // Specular gleam
+      ctx.fillStyle = 'rgba(255,255,255,0.35)';
+      ctx.beginPath(); ctx.roundRect(-16, -21, 9, 40, 4); ctx.fill();
+    } else if (w.softType === 'rock') {
+      // Cracked cavern boulder with subtle crystal vein!
+      const rg = ctx.createRadialGradient(-8, -10, 4, 0, 0, 28);
+      rg.addColorStop(0, '#B5B0A6');
+      rg.addColorStop(0.55, w.softA);
+      rg.addColorStop(1, w.softB);
+      ctx.fillStyle = rg; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(-22, 18); ctx.lineTo(-26, -4); ctx.lineTo(-12, -24);
+      ctx.lineTo(14, -22); ctx.lineTo(26, -2); ctx.lineTo(20, 22); ctx.lineTo(-8, 25);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = w.accent; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(-10, -8); ctx.lineTo(2, 2); ctx.lineTo(12, -5); ctx.stroke();
+    } else {
+      // Classic wooden nautical cargo crate (with bamboo / hazard / fortress variations)
+      const cg = ctx.createLinearGradient(-26, -26, 26, 26);
+      cg.addColorStop(0, w.softA);
+      cg.addColorStop(1, w.softB);
+      ctx.fillStyle = cg; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.roundRect(-26, -26, 52, 52, 7); ctx.fill(); ctx.stroke();
+
+      // Inner recessed panel & diagonal brace
+      ctx.fillStyle = w.softB;
+      ctx.beginPath(); ctx.roundRect(-19, -19, 38, 38, 4); ctx.fill(); ctx.stroke();
+
+      ctx.strokeStyle = w.softType === 'hazard' ? '#FFD23F' : w.softA;
+      ctx.lineWidth = 7;
+      ctx.beginPath(); ctx.moveTo(-17, 17); ctx.lineTo(17, -17); ctx.stroke();
+      ctx.strokeStyle = INK; ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-19, 13); ctx.lineTo(13, -19);
+      ctx.moveTo(-13, 19); ctx.lineTo(19, -13);
+      ctx.stroke();
+
+      // Corner nails
+      ctx.fillStyle = '#FFE799';
+      for (const [nx,ny] of [[-21,-21],[21,-21],[-21,21],[21,21]]) {
+        ctx.beginPath(); ctx.arc(nx, ny, 2.2, 0, Math.PI*2); ctx.fill();
+      }
+    }
+
+    // Breaking cracks & flash for b = 1, 2
+    if (b >= 1) {
+      ctx.strokeStyle = '#FFF6B8';
+      ctx.lineWidth = b === 1 ? 2.5 : 4;
+      ctx.beginPath();
+      ctx.moveTo(-18, -12); ctx.lineTo(-2, 0); ctx.lineTo(16, -8);
+      ctx.moveTo(-2, 0); ctx.lineTo(4, 19);
+      ctx.stroke();
+      if (b === 2) {
+        ctx.fillStyle = 'rgba(255,240,160,0.45)';
+        ctx.beginPath(); ctx.arc(0, 0, 22, 0, Math.PI*2); ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  // Row 1: Exit Door (col 0 = locked brass hatch, col 1 & 2 = open glowing exit!)
+  [0, 1, 2].forEach(col => {
+    const ox = col * 64;
+    ctx.save();
+    ctx.translate(ox + 32, 96);
+
+    // Outer stone/brass portal ring
+    ctx.fillStyle = '#E0A82E'; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.roundRect(-25, -25, 50, 50, 12); ctx.fill(); ctx.stroke();
+
+    if (col === 0) {
+      // Closed iron ship hatch with ship wheel lock
+      ctx.fillStyle = '#4B5C70';
+      ctx.beginPath(); ctx.roundRect(-19, -19, 38, 38, 8); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#F7C948'; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.arc(0, 0, 9, 0, Math.PI*2); ctx.stroke();
+      for (let i=0;i<6;i++){const a=i*Math.PI/3; ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(Math.cos(a)*13,Math.sin(a)*13); ctx.stroke();}
+    } else {
+      // Open glowing exit hatch!
+      const rad = col === 1 ? 19 : 22;
+      const eg = ctx.createRadialGradient(0, 0, 2, 0, 0, rad);
+      eg.addColorStop(0, '#FFFFFF');
+      eg.addColorStop(0.45, w.exitGlow);
+      eg.addColorStop(1, '#0F4F6B');
+      ctx.fillStyle = eg;
+      ctx.beginPath(); ctx.roundRect(-19, -19, 38, 38, 8); ctx.fill(); ctx.stroke();
+      // Animated swirling stairs / beacon arrow
+      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.arc(0, 0, col === 1 ? 8 : 11, 0, Math.PI * 1.5); ctx.stroke();
+      ctx.fillStyle = '#FFF57D';
+      ctx.beginPath(); ctx.moveTo(0, -11); ctx.lineTo(7, -2); ctx.lineTo(3, -2); ctx.lineTo(3, 9); ctx.lineTo(-3, 9); ctx.lineTo(-3, -2); ctx.lineTo(-7, -2); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+    }
+    ctx.restore();
+  });
+
+  // Row 1 cols 3..5: Environmental perimeter decorations (Anchor, Lantern, Rope Coil)
+  // Deco 1: Brass Anchor
+  ctx.save(); ctx.translate(3*64 + 32, 96);
+  ctx.strokeStyle = INK; ctx.fillStyle = w.accent; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(0, -14, 6, 0, Math.PI*2); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, -8); ctx.lineTo(0, 18); ctx.moveTo(-12, -2); ctx.lineTo(12, -2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 6, 15, 0.25, Math.PI - 0.25); ctx.stroke();
+  ctx.restore();
+
+  // Deco 2: Harbor Brass Lantern
+  ctx.save(); ctx.translate(4*64 + 32, 96);
+  const lg = ctx.createRadialGradient(0, 0, 2, 0, 0, 20);
+  lg.addColorStop(0, 'rgba(255,240,140,0.9)'); lg.addColorStop(1, 'rgba(255,200,50,0)');
+  ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(0, 0, 20, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#FFE97D'; ctx.strokeStyle = INK; ctx.lineWidth = 2.4;
+  ctx.beginPath(); ctx.roundRect(-9, -11, 18, 22, 5); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#4B5C70'; ctx.fillRect(-12, -15, 24, 5); ctx.strokeRect(-12, -15, 24, 5);
+  ctx.fillRect(-12, 10, 24, 5); ctx.strokeRect(-12, 10, 24, 5);
+  ctx.restore();
+
+  // Deco 3: Coiled Nautical Rope
+  ctx.save(); ctx.translate(5*64 + 32, 96);
+  ctx.strokeStyle = INK; ctx.lineWidth = 8;
+  ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI*2); ctx.stroke();
+  ctx.strokeStyle = '#E0B46E'; ctx.lineWidth = 4.5;
+  ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI*2); ctx.stroke();
+  ctx.strokeStyle = INK; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.arc(0, 0, 6, 0, Math.PI*2); ctx.stroke();
+  ctx.strokeStyle = '#D4A155'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(0, 0, 6, 0, Math.PI*2); ctx.stroke();
+  ctx.restore();
+}
+
+window.__READY__ = true;
+</script>
+</body>
+</html>

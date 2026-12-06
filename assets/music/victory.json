@@ -1,0 +1,78 @@
+{
+  "name": "Stage Cleared Fanfare",
+  "bpm": 160,
+  "stepsPerBeat": 2,
+  "loop": false,
+  "channels": {
+    "lead": {
+      "wave": "square",
+      "gain": 0.16,
+      "notes": [
+        72,
+        76,
+        79,
+        84,
+        0,
+        81,
+        84,
+        0,
+        86,
+        84,
+        83,
+        84,
+        88,
+        0,
+        0,
+        0
+      ]
+    },
+    "harmony": {
+      "wave": "triangle",
+      "gain": 0.11,
+      "notes": [
+        64,
+        67,
+        72,
+        76,
+        0,
+        72,
+        76,
+        0,
+        77,
+        76,
+        74,
+        76,
+        79,
+        0,
+        0,
+        0
+      ]
+    },
+    "bass": {
+      "wave": "triangle",
+      "gain": 0.2,
+      "notes": [
+        48,
+        0,
+        55,
+        0,
+        48,
+        0,
+        53,
+        0,
+        55,
+        0,
+        55,
+        0,
+        48,
+        0,
+        0,
+        0
+      ]
+    },
+    "drums": {
+      "gain": 0.1,
+      "pattern": "K.S.K.S.KKS.K..."
+    }
+  }
+}

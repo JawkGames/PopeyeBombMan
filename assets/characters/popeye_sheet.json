@@ -1,0 +1,538 @@
+{
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "cols": 10,
+  "rows": 7,
+  "animations": {
+    "idle_down": [
+      "idle_down_0",
+      "idle_down_1"
+    ],
+    "idle_up": [
+      "idle_up_0",
+      "idle_up_1"
+    ],
+    "idle_left": [
+      "idle_left_0",
+      "idle_left_1"
+    ],
+    "idle_right": [
+      "idle_right_0",
+      "idle_right_1"
+    ],
+    "walk_down": [
+      "walk_down_0",
+      "walk_down_1",
+      "walk_down_2",
+      "walk_down_3"
+    ],
+    "walk_up": [
+      "walk_up_0",
+      "walk_up_1",
+      "walk_up_2",
+      "walk_up_3"
+    ],
+    "walk_left": [
+      "walk_left_0",
+      "walk_left_1",
+      "walk_left_2",
+      "walk_left_3"
+    ],
+    "walk_right": [
+      "walk_right_0",
+      "walk_right_1",
+      "walk_right_2",
+      "walk_right_3"
+    ],
+    "place_bomb": [
+      "place_0",
+      "place_1",
+      "place_2"
+    ],
+    "remote_detonate": [
+      "remote_0",
+      "remote_1",
+      "remote_2"
+    ],
+    "spinach": [
+      "spinach_0",
+      "spinach_1",
+      "spinach_2",
+      "spinach_3"
+    ],
+    "powerup": [
+      "powerup_0",
+      "powerup_1",
+      "powerup_2"
+    ],
+    "damage": [
+      "damage_0",
+      "damage_1",
+      "damage_2"
+    ],
+    "invincible_down": [
+      "inv_down_0",
+      "inv_down_1"
+    ],
+    "invincible_up": [
+      "inv_up_0",
+      "inv_up_1"
+    ],
+    "invincible_left": [
+      "inv_left_0",
+      "inv_left_1"
+    ],
+    "invincible_right": [
+      "inv_right_0",
+      "inv_right_1"
+    ],
+    "death": [
+      "death_0",
+      "death_1",
+      "death_2",
+      "death_3",
+      "death_4",
+      "death_5"
+    ],
+    "victory": [
+      "victory_0",
+      "victory_1",
+      "victory_2",
+      "victory_3"
+    ],
+    "level_clear": [
+      "level_clear_0",
+      "level_clear_1",
+      "victory_1",
+      "victory_3"
+    ],
+    "game_complete": [
+      "celebrate_0",
+      "celebrate_1",
+      "celebrate_2",
+      "celebrate_3"
+    ]
+  },
+  "frames": {
+    "idle_down_0": {
+      "x": 0,
+      "y": 0,
+      "w": 64,
+      "h": 64
+    },
+    "idle_down_1": {
+      "x": 64,
+      "y": 0,
+      "w": 64,
+      "h": 64
+    },
+    "idle_up_0": {
+      "x": 128,
+      "y": 0,
+      "w": 64,
+      "h": 64
+    },
+    "idle_up_1": {
+      "x": 192,
+      "y": 0,
+      "w": 64,
+      "h": 64
+    },
+    "idle_left_0": {
+      "x": 256,
+      "y": 0,
+      "w": 64,
+      "h": 64
+    },
+    "idle_left_1": {
+      "x": 320,
+      "y": 0,
+      "w": 64,
+      "h": 64
+    },
+    "idle_right_0": {
+      "x": 384,
+      "y": 0,
+      "w": 64,
+      "h": 64
+    },
+    "idle_right_1": {
+      "x": 448,
+      "y": 0,
+      "w": 64,
+      "h": 64
+    },
+    "powerup_0": {
+      "x": 512,
+      "y": 0,
+      "w": 64,
+      "h": 64
+    },
+    "powerup_1": {
+      "x": 576,
+      "y": 0,
+      "w": 64,
+      "h": 64
+    },
+    "walk_down_0": {
+      "x": 0,
+      "y": 64,
+      "w": 64,
+      "h": 64
+    },
+    "walk_down_1": {
+      "x": 64,
+      "y": 64,
+      "w": 64,
+      "h": 64
+    },
+    "walk_down_2": {
+      "x": 128,
+      "y": 64,
+      "w": 64,
+      "h": 64
+    },
+    "walk_down_3": {
+      "x": 192,
+      "y": 64,
+      "w": 64,
+      "h": 64
+    },
+    "walk_up_0": {
+      "x": 256,
+      "y": 64,
+      "w": 64,
+      "h": 64
+    },
+    "walk_up_1": {
+      "x": 320,
+      "y": 64,
+      "w": 64,
+      "h": 64
+    },
+    "walk_up_2": {
+      "x": 384,
+      "y": 64,
+      "w": 64,
+      "h": 64
+    },
+    "walk_up_3": {
+      "x": 448,
+      "y": 64,
+      "w": 64,
+      "h": 64
+    },
+    "powerup_2": {
+      "x": 512,
+      "y": 64,
+      "w": 64,
+      "h": 64
+    },
+    "place_0": {
+      "x": 576,
+      "y": 64,
+      "w": 64,
+      "h": 64
+    },
+    "walk_left_0": {
+      "x": 0,
+      "y": 128,
+      "w": 64,
+      "h": 64
+    },
+    "walk_left_1": {
+      "x": 64,
+      "y": 128,
+      "w": 64,
+      "h": 64
+    },
+    "walk_left_2": {
+      "x": 128,
+      "y": 128,
+      "w": 64,
+      "h": 64
+    },
+    "walk_left_3": {
+      "x": 192,
+      "y": 128,
+      "w": 64,
+      "h": 64
+    },
+    "walk_right_0": {
+      "x": 256,
+      "y": 128,
+      "w": 64,
+      "h": 64
+    },
+    "walk_right_1": {
+      "x": 320,
+      "y": 128,
+      "w": 64,
+      "h": 64
+    },
+    "walk_right_2": {
+      "x": 384,
+      "y": 128,
+      "w": 64,
+      "h": 64
+    },
+    "walk_right_3": {
+      "x": 448,
+      "y": 128,
+      "w": 64,
+      "h": 64
+    },
+    "place_1": {
+      "x": 512,
+      "y": 128,
+      "w": 64,
+      "h": 64
+    },
+    "place_2": {
+      "x": 576,
+      "y": 128,
+      "w": 64,
+      "h": 64
+    },
+    "remote_0": {
+      "x": 0,
+      "y": 192,
+      "w": 64,
+      "h": 64
+    },
+    "remote_1": {
+      "x": 64,
+      "y": 192,
+      "w": 64,
+      "h": 64
+    },
+    "remote_2": {
+      "x": 128,
+      "y": 192,
+      "w": 64,
+      "h": 64
+    },
+    "spinach_0": {
+      "x": 192,
+      "y": 192,
+      "w": 64,
+      "h": 64
+    },
+    "spinach_1": {
+      "x": 256,
+      "y": 192,
+      "w": 64,
+      "h": 64
+    },
+    "spinach_2": {
+      "x": 320,
+      "y": 192,
+      "w": 64,
+      "h": 64
+    },
+    "spinach_3": {
+      "x": 384,
+      "y": 192,
+      "w": 64,
+      "h": 64
+    },
+    "damage_0": {
+      "x": 448,
+      "y": 192,
+      "w": 64,
+      "h": 64
+    },
+    "damage_1": {
+      "x": 512,
+      "y": 192,
+      "w": 64,
+      "h": 64
+    },
+    "damage_2": {
+      "x": 576,
+      "y": 192,
+      "w": 64,
+      "h": 64
+    },
+    "inv_down_0": {
+      "x": 0,
+      "y": 256,
+      "w": 64,
+      "h": 64
+    },
+    "inv_down_1": {
+      "x": 64,
+      "y": 256,
+      "w": 64,
+      "h": 64
+    },
+    "inv_up_0": {
+      "x": 128,
+      "y": 256,
+      "w": 64,
+      "h": 64
+    },
+    "inv_up_1": {
+      "x": 192,
+      "y": 256,
+      "w": 64,
+      "h": 64
+    },
+    "inv_left_0": {
+      "x": 256,
+      "y": 256,
+      "w": 64,
+      "h": 64
+    },
+    "inv_left_1": {
+      "x": 320,
+      "y": 256,
+      "w": 64,
+      "h": 64
+    },
+    "inv_right_0": {
+      "x": 384,
+      "y": 256,
+      "w": 64,
+      "h": 64
+    },
+    "inv_right_1": {
+      "x": 448,
+      "y": 256,
+      "w": 64,
+      "h": 64
+    },
+    "victory_0": {
+      "x": 512,
+      "y": 256,
+      "w": 64,
+      "h": 64
+    },
+    "victory_1": {
+      "x": 576,
+      "y": 256,
+      "w": 64,
+      "h": 64
+    },
+    "death_0": {
+      "x": 0,
+      "y": 320,
+      "w": 64,
+      "h": 64
+    },
+    "death_1": {
+      "x": 64,
+      "y": 320,
+      "w": 64,
+      "h": 64
+    },
+    "death_2": {
+      "x": 128,
+      "y": 320,
+      "w": 64,
+      "h": 64
+    },
+    "death_3": {
+      "x": 192,
+      "y": 320,
+      "w": 64,
+      "h": 64
+    },
+    "death_4": {
+      "x": 256,
+      "y": 320,
+      "w": 64,
+      "h": 64
+    },
+    "death_5": {
+      "x": 320,
+      "y": 320,
+      "w": 64,
+      "h": 64
+    },
+    "victory_2": {
+      "x": 384,
+      "y": 320,
+      "w": 64,
+      "h": 64
+    },
+    "victory_3": {
+      "x": 448,
+      "y": 320,
+      "w": 64,
+      "h": 64
+    },
+    "celebrate_0": {
+      "x": 512,
+      "y": 320,
+      "w": 64,
+      "h": 64
+    },
+    "celebrate_1": {
+      "x": 576,
+      "y": 320,
+      "w": 64,
+      "h": 64
+    },
+    "celebrate_2": {
+      "x": 0,
+      "y": 384,
+      "w": 64,
+      "h": 64
+    },
+    "celebrate_3": {
+      "x": 64,
+      "y": 384,
+      "w": 64,
+      "h": 64
+    },
+    "level_clear_0": {
+      "x": 128,
+      "y": 384,
+      "w": 64,
+      "h": 64
+    },
+    "level_clear_1": {
+      "x": 192,
+      "y": 384,
+      "w": 64,
+      "h": 64
+    },
+    "expr_normal": {
+      "x": 256,
+      "y": 384,
+      "w": 64,
+      "h": 64
+    },
+    "expr_grin": {
+      "x": 320,
+      "y": 384,
+      "w": 64,
+      "h": 64
+    },
+    "expr_spinach": {
+      "x": 384,
+      "y": 384,
+      "w": 64,
+      "h": 64
+    },
+    "expr_surprised": {
+      "x": 448,
+      "y": 384,
+      "w": 64,
+      "h": 64
+    },
+    "expr_dizzy": {
+      "x": 512,
+      "y": 384,
+      "w": 64,
+      "h": 64
+    },
+    "expr_victory": {
+      "x": 576,
+      "y": 384,
+      "w": 64,
+      "h": 64
+    }
+  }
+}

@@ -1,0 +1,6378 @@
+{
+  "version": 1,
+  "game": "Popeye BombMan",
+  "developer": "Jawk Games",
+  "totalLevels": 50,
+  "totalBonusStages": 10,
+  "worlds": [
+    {
+      "id": 1,
+      "key": "world_1",
+      "en": "Sunny Harbor",
+      "tr": "Güneşli Liman",
+      "music": "world_1",
+      "bg": "world_1_bg",
+      "tiles": "world_1"
+    },
+    {
+      "id": 2,
+      "key": "world_2",
+      "en": "Fishing Village",
+      "tr": "Balıkçı Köyü",
+      "music": "world_2",
+      "bg": "world_2_bg",
+      "tiles": "world_2"
+    },
+    {
+      "id": 3,
+      "key": "world_3",
+      "en": "Pirate Docks",
+      "tr": "Korsan Rıhtımı",
+      "music": "world_3",
+      "bg": "world_3_bg",
+      "tiles": "world_3"
+    },
+    {
+      "id": 4,
+      "key": "world_4",
+      "en": "Cargo Ship",
+      "tr": "Kargo Gemisi",
+      "music": "world_4",
+      "bg": "world_4_bg",
+      "tiles": "world_4"
+    },
+    {
+      "id": 5,
+      "key": "world_5",
+      "en": "Tropical Island",
+      "tr": "Tropik Ada",
+      "music": "world_5",
+      "bg": "world_5_bg",
+      "tiles": "world_5"
+    },
+    {
+      "id": 6,
+      "key": "world_6",
+      "en": "Underground Smuggler Caves",
+      "tr": "Kaçakçı Mağaraları",
+      "music": "world_6",
+      "bg": "world_6_bg",
+      "tiles": "world_6"
+    },
+    {
+      "id": 7,
+      "key": "world_7",
+      "en": "Haunted Shipwreck",
+      "tr": "Hayalet Gemi Enkazı",
+      "music": "world_7",
+      "bg": "world_7_bg",
+      "tiles": "world_7"
+    },
+    {
+      "id": 8,
+      "key": "world_8",
+      "en": "Frozen Harbor",
+      "tr": "Donmuş Liman",
+      "music": "world_8",
+      "bg": "world_8_bg",
+      "tiles": "world_8"
+    },
+    {
+      "id": 9,
+      "key": "world_9",
+      "en": "Industrial Shipyard",
+      "tr": "Endüstriyel Tersane",
+      "music": "world_9",
+      "bg": "world_9_bg",
+      "tiles": "world_9"
+    },
+    {
+      "id": 10,
+      "key": "world_10",
+      "en": "Pirate Fortress",
+      "tr": "Korsan Kalesi",
+      "music": "world_10",
+      "bg": "world_10_bg",
+      "tiles": "world_10"
+    }
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "world": 1,
+      "stage": 1,
+      "title": {
+        "en": "Morning Pier",
+        "tr": "Sabah İskelesi"
+      },
+      "theme": "world_1",
+      "music": "world_1",
+      "background": "world_1_bg",
+      "tileset": "world_1",
+      "width": 21,
+      "height": 13,
+      "timeLimit": 200,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 19,
+        "y": 5
+      },
+      "powerups": [
+        {
+          "x": 5,
+          "y": 8,
+          "type": "fire_up"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "jelly_jumper",
+          "x": 16,
+          "y": 5
+        },
+        {
+          "type": "jelly_jumper",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "type": "jelly_jumper",
+          "x": 13,
+          "y": 11
+        },
+        {
+          "type": "jelly_jumper",
+          "x": 19,
+          "y": 3
+        },
+        {
+          "type": "jelly_jumper",
+          "x": 13,
+          "y": 8
+        }
+      ],
+      "starThresholds": [
+        500,
+        1625,
+        2525
+      ],
+      "grid": [
+        "#####################",
+        "#....SS......SS...S.#",
+        "#.#.#S#.#.#.#.#.#.#.#",
+        "#..........S...S....#",
+        "#.#.#.#.#.#.#.#.#S#S#",
+        "#S.S.SS....S.....SSS#",
+        "#.#.#S#.#S#.#S#S#S#.#",
+        "#....S.SSSS.S...S..S#",
+        "#.#.#S#.#.#.#.#.#.#.#",
+        "#SS..S....SS...S.SSS#",
+        "#.#.#.#S#.#.#S#.#.#.#",
+        "#S.S..S....S..S.S...#",
+        "#####################"
+      ]
+    },
+    {
+      "id": 2,
+      "world": 1,
+      "stage": 2,
+      "title": {
+        "en": "Crate Wharf",
+        "tr": "Sandık Rıhtımı"
+      },
+      "theme": "world_1",
+      "music": "world_1",
+      "background": "world_1_bg",
+      "tileset": "world_1",
+      "width": 21,
+      "height": 13,
+      "timeLimit": 200,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 11,
+        "y": 10
+      },
+      "powerups": [
+        {
+          "x": 5,
+          "y": 4,
+          "type": "bomb_up"
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "type": "treasure"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "jelly_jumper",
+          "x": 15,
+          "y": 8
+        },
+        {
+          "type": "jelly_jumper",
+          "x": 13,
+          "y": 2
+        },
+        {
+          "type": "jelly_jumper",
+          "x": 17,
+          "y": 1
+        },
+        {
+          "type": "jelly_jumper",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "type": "crabby",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "type": "crabby",
+          "x": 15,
+          "y": 11
+        }
+      ],
+      "starThresholds": [
+        800,
+        2060,
+        3080
+      ],
+      "grid": [
+        "#####################",
+        "#...SS.....S........#",
+        "#.#.#.#.#.#.#.#.#.#.#",
+        "#.S......SS....SS..S#",
+        "#.#.#S#.#.#.#.#.#S#S#",
+        "#.S......SSS.......S#",
+        "#.#.#.#S#S#S#.#.#.#.#",
+        "#S.....S.S.S......S.#",
+        "#.#.#.#S#.#S#.#.#.#S#",
+        "#SS.SS......S....SS.#",
+        "#.#.#.#S#S#S#.#S#S#S#",
+        "#SS...S...SS.SS....S#",
+        "#####################"
+      ]
+    },
+    {
+      "id": 3,
+      "world": 1,
+      "stage": 3,
+      "title": {
+        "en": "Lighthouse Quay",
+        "tr": "Fener Rıhtımı"
+      },
+      "theme": "world_1",
+      "music": "world_1",
+      "background": "world_1_bg",
+      "tileset": "world_1",
+      "width": 25,
+      "height": 13,
+      "timeLimit": 200,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 10,
+        "y": 5
+      },
+      "powerups": [
+        {
+          "x": 6,
+          "y": 5,
+          "type": "remote"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "jelly_jumper",
+          "x": 16,
+          "y": 5
+        },
+        {
+          "type": "jelly_jumper",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "type": "jelly_jumper",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "type": "crabby",
+          "x": 23,
+          "y": 7
+        },
+        {
+          "type": "crabby",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "type": "crabby",
+          "x": 8,
+          "y": 11
+        }
+      ],
+      "starThresholds": [
+        900,
+        2205,
+        3265
+      ],
+      "grid": [
+        "#########################",
+        "#...S.......SSSS.S...SS.#",
+        "#.#S#.#S#.#S#.#.#.#.#.#.#",
+        "#.S..S...S.....S.S.S...S#",
+        "#.#.#S#.#.#.#.#.#S#S#S#.#",
+        "#...S.S..SSS.....S.S..S.#",
+        "#S#.#.#S#.#S#.#.#.#.#.#.#",
+        "#S.....S.......S.S.S.S..#",
+        "#.#.#.#.#S#.#S#.#.#.#S#S#",
+        "#.SS.......SS...SS.SSS.S#",
+        "#.#.#.#.#.#.#.#.#S#.#.#.#",
+        "#.S...S........S..SS.S..#",
+        "#########################"
+      ]
+    },
+    {
+      "id": 4,
+      "world": 1,
+      "stage": 4,
+      "title": {
+        "en": "Bollard Lane",
+        "tr": "Baba Yolu"
+      },
+      "theme": "world_1",
+      "music": "world_1",
+      "background": "world_1_bg",
+      "tileset": "world_1",
+      "width": 25,
+      "height": 13,
+      "timeLimit": 200,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 22,
+        "y": 7
+      },
+      "powerups": [
+        {
+          "x": 4,
+          "y": 7,
+          "type": "speed_up"
+        },
+        {
+          "x": 5,
+          "y": 9,
+          "type": "spinach"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "jelly_jumper",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "type": "jelly_jumper",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "type": "crabby",
+          "x": 14,
+          "y": 9
+        },
+        {
+          "type": "crabby",
+          "x": 16,
+          "y": 3
+        },
+        {
+          "type": "crabby",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "type": "crabby",
+          "x": 8,
+          "y": 1
+        }
+      ],
+      "starThresholds": [
+        1000,
+        2350,
+        3450
+      ],
+      "grid": [
+        "#########################",
+        "#...S....S..SSSS..S..S..#",
+        "#.#S#.#.#.#.#.#.#.#S#.#.#",
+        "#..SS.S.SS..S....S...S.S#",
+        "#.#.#.#.#S#.#S#.#.#S#.#.#",
+        "#....S.........S..S..S..#",
+        "#.#.#S#.#.#.#.#.#.#.#S#.#",
+        "#SS.S.S..S.......S.S..SS#",
+        "#S#S#.#.#.#S#S#.#.#S#.#.#",
+        "#.S..S.S............S.SS#",
+        "#S#.#.#.#S#.#S#.#S#S#S#.#",
+        "#....S.S.S......SS.S...S#",
+        "#########################"
+      ]
+    },
+    {
+      "id": 5,
+      "world": 1,
+      "stage": 5,
+      "title": {
+        "en": "Harbor Watch",
+        "tr": "Liman Gözcüsü"
+      },
+      "theme": "world_1",
+      "music": "world_1",
+      "background": "world_1_bg",
+      "tileset": "world_1",
+      "width": 25,
+      "height": 13,
+      "timeLimit": 200,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 14,
+        "y": 3
+      },
+      "powerups": [
+        {
+          "x": 12,
+          "y": 11,
+          "type": "bomb_up"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "jelly_jumper",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "type": "jelly_jumper",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "type": "crabby",
+          "x": 13,
+          "y": 6
+        },
+        {
+          "type": "crabby",
+          "x": 10,
+          "y": 11
+        },
+        {
+          "type": "crabby",
+          "x": 22,
+          "y": 9
+        },
+        {
+          "type": "crabby",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 20,
+          "y": 7
+        }
+      ],
+      "starThresholds": [
+        1400,
+        2930,
+        4190
+      ],
+      "grid": [
+        "#########################",
+        "#........S.SS.S.S..S....#",
+        "#.#S#.#.#.#S#S#.#S#.#.#S#",
+        "#...S...S.....S..S....SS#",
+        "#.#S#S#.#.#S#.#S#S#.#.#.#",
+        "#S.....S....SS....SSSS.S#",
+        "#S#.#.#.#.#...#.#.#S#.#.#",
+        "#S..S.......SS...S...S.S#",
+        "#.#S#S#S#.#S#.#.#.#S#S#.#",
+        "#.....SS.SSS............#",
+        "#.#S#.#S#.#.#.#.#.#.#S#S#",
+        "#....SSS....SS....SS....#",
+        "#########################"
+      ]
+    },
+    {
+      "id": 6,
+      "world": 2,
+      "stage": 1,
+      "title": {
+        "en": "Net Mender's Alley",
+        "tr": "Ağcı Sokağı"
+      },
+      "theme": "world_2",
+      "music": "world_2",
+      "background": "world_2_bg",
+      "tileset": "world_2",
+      "width": 27,
+      "height": 13,
+      "timeLimit": 200,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 14,
+        "y": 9
+      },
+      "powerups": [
+        {
+          "x": 7,
+          "y": 4,
+          "type": "bomb_up"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "jelly_jumper",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "type": "jelly_jumper",
+          "x": 21,
+          "y": 2
+        },
+        {
+          "type": "crabby",
+          "x": 19,
+          "y": 10
+        },
+        {
+          "type": "crabby",
+          "x": 25,
+          "y": 5
+        },
+        {
+          "type": "crabby",
+          "x": 18,
+          "y": 3
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 21,
+          "y": 8
+        }
+      ],
+      "starThresholds": [
+        1600,
+        3220,
+        4560
+      ],
+      "grid": [
+        "###########################",
+        "#...S......SS............S#",
+        "#.#.#S#.#.#.#.#.#S#.#.#.#.#",
+        "#.SSSS.S.S.S..SS......SS..#",
+        "#.#.#.#S#.#.#.#.#.#.#.#.#S#",
+        "#SS.S.S..SS..SS....S..S.S.#",
+        "#.#.#S#...#S#S#.#..S#S#.#.#",
+        "#...SS.S......S..S.S...S..#",
+        "#.#.#.#S#.#S#S#.#.#.#.#.#.#",
+        "#.SS.....S..SSS..S....SS..#",
+        "#S#S#.#.#.#.#.#S#.#.#S#.#S#",
+        "#SS..S..S..SS...S..SS.....#",
+        "###########################"
+      ]
+    },
+    {
+      "id": 7,
+      "world": 2,
+      "stage": 2,
+      "title": {
+        "en": "Smokehouse Row",
+        "tr": "Tütsü Evi Sırası"
+      },
+      "theme": "world_2",
+      "music": "world_2",
+      "background": "world_2_bg",
+      "tileset": "world_2",
+      "width": 27,
+      "height": 13,
+      "timeLimit": 200,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 12,
+        "y": 1
+      },
+      "powerups": [
+        {
+          "x": 18,
+          "y": 3,
+          "type": "fire_up"
+        },
+        {
+          "x": 10,
+          "y": 7,
+          "type": "treasure"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "crabby",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "type": "crabby",
+          "x": 17,
+          "y": 9
+        },
+        {
+          "type": "crabby",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "type": "crabby",
+          "x": 24,
+          "y": 7
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 15,
+          "y": 2
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 13,
+          "y": 9
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 11,
+          "y": 8
+        }
+      ],
+      "starThresholds": [
+        2000,
+        3800,
+        5300
+      ],
+      "grid": [
+        "###########################",
+        "#........S..S.SSSSSS.SS..S#",
+        "#.#.#.#.#S#S#S#.#.#.#.#.#S#",
+        "#.SS......S.S.....S.SS..S.#",
+        "#.#S#.#.#.#.#S#S#S#.#S#.#S#",
+        "#S.........S.S....S......S#",
+        "#.#.#.#.#.#S#.#S#.#.#.#.#.#",
+        "#.SS..S.SSSSS...S.S....S..#",
+        "#.#.#.#.#.#.#S#.#.#.#S#.#S#",
+        "#..SS.........SS........SS#",
+        "#S#.#.#.#.#S#.#.#.#.#.#S#.#",
+        "#..S....SSS.S......SS...SS#",
+        "###########################"
+      ]
+    },
+    {
+      "id": 8,
+      "world": 2,
+      "stage": 3,
+      "title": {
+        "en": "Barrel Market",
+        "tr": "Fıçı Pazarı"
+      },
+      "theme": "world_2",
+      "music": "world_2",
+      "background": "world_2_bg",
+      "tileset": "world_2",
+      "width": 27,
+      "height": 13,
+      "timeLimit": 200,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 9,
+        "y": 11
+      },
+      "powerups": [
+        {
+          "x": 6,
+          "y": 1,
+          "type": "remote"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "jelly_jumper",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "type": "jelly_jumper",
+          "x": 13,
+          "y": 6
+        },
+        {
+          "type": "crabby",
+          "x": 13,
+          "y": 11
+        },
+        {
+          "type": "crabby",
+          "x": 14,
+          "y": 1
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 6,
+          "y": 11
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 18,
+          "y": 1
+        }
+      ],
+      "starThresholds": [
+        2200,
+        4090,
+        5670
+      ],
+      "grid": [
+        "###########################",
+        "#...S.S.....S............S#",
+        "#.#.#.#S#.#.#.#.#.#.#.#.#S#",
+        "#..SS...S.S.SS.S...S.S....#",
+        "#.#.#.#S#.#.#.#.#S#.#S#S#.#",
+        "#S..SS..S...SS.S...SSS...S#",
+        "#.#.#.#.#.#S#.#.#S#S#.#.#.#",
+        "#S...S.SSSS...SS.SS.S....S#",
+        "#S#.#.#S#S#.#.#.#.#S#.#S#.#",
+        "#...S..S...SSS....S.SS....#",
+        "#S#.#.#.#S#S#S#S#.#.#S#.#.#",
+        "#.SS.....SS....S..........#",
+        "###########################"
+      ]
+    },
+    {
+      "id": 9,
+      "world": 2,
+      "stage": 4,
+      "title": {
+        "en": "Salt Marsh Pier",
+        "tr": "Tuzlu İskele"
+      },
+      "theme": "world_2",
+      "music": "world_2",
+      "background": "world_2_bg",
+      "tileset": "world_2",
+      "width": 27,
+      "height": 13,
+      "timeLimit": 200,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 9,
+        "y": 3
+      },
+      "powerups": [
+        {
+          "x": 15,
+          "y": 10,
+          "type": "wall_pass"
+        },
+        {
+          "x": 15,
+          "y": 2,
+          "type": "extra_life"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "crabby",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "type": "crabby",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "type": "crabby",
+          "x": 12,
+          "y": 9
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 17,
+          "y": 9
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 15,
+          "y": 7
+        },
+        {
+          "type": "sea_ghost",
+          "x": 25,
+          "y": 8
+        }
+      ],
+      "starThresholds": [
+        3200,
+        5540,
+        7520
+      ],
+      "grid": [
+        "###########################",
+        "#...S.S..........S.....S.S#",
+        "#.#.#S#S#.#.#.#S#S#S#.#.#S#",
+        "#.SS.....S......S.S..S..SS#",
+        "#.#.#.#S#.#.#.#.#.#S#.#.#.#",
+        "#.SS..S..SS...S.S.S.......#",
+        "#S#.#S#S#.#.#S#S#.#.#S#S#S#",
+        "#SS.............S...S.SS..#",
+        "#.#.#.#S#S#.#S#S#S#.#.#S#.#",
+        "#....S.SSS...........S.SSS#",
+        "#.#S#.#.#.#.#S#S#.#.#.#S#.#",
+        "#.....S...S.S.SS.S..S.S...#",
+        "###########################"
+      ]
+    },
+    {
+      "id": 10,
+      "world": 2,
+      "stage": 5,
+      "title": {
+        "en": "Village Breakwater",
+        "tr": "Köy Dalgakıranı"
+      },
+      "theme": "world_2",
+      "music": "world_2",
+      "background": "world_2_bg",
+      "tileset": "world_2",
+      "width": 27,
+      "height": 13,
+      "timeLimit": 200,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 7,
+        "y": 10
+      },
+      "powerups": [
+        {
+          "x": 3,
+          "y": 7,
+          "type": "speed_up"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "crabby",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "type": "crabby",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 23,
+          "y": 3
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 23,
+          "y": 10
+        },
+        {
+          "type": "sea_ghost",
+          "x": 16,
+          "y": 9
+        },
+        {
+          "type": "sea_ghost",
+          "x": 1,
+          "y": 11
+        }
+      ],
+      "starThresholds": [
+        4000,
+        6700,
+        9000
+      ],
+      "grid": [
+        "###########################",
+        "#.........SS...S.S.SSS...S#",
+        "#.#.#.#S#.#.#.#.#.#.#S#.#.#",
+        "#.....SS.........S.S......#",
+        "#S#.#S.S#.#S#.#.#.#.#S#.#S#",
+        "#S.S.S..S...S..SSS..S.SS.S#",
+        "#S#.#S#.#.#.#.#.#S#.#.#.#S#",
+        "#S.SS..SS......S.S.S..S...#",
+        "#.#S#.#.#.#S#.#S#S#.SS#.#S#",
+        "#.....S.....S.S..S.S.SS.S.#",
+        "#S#.#S#S#.#S#.#S#S#.#.#.#.#",
+        "#......S..S.SS..S.........#",
+        "###########################"
+      ]
+    },
+    {
+      "id": 11,
+      "world": 3,
+      "stage": 1,
+      "title": {
+        "en": "Cutlass Cove",
+        "tr": "Pala Koyu"
+      },
+      "theme": "world_3",
+      "music": "world_3",
+      "background": "world_3_bg",
+      "tileset": "world_3",
+      "width": 29,
+      "height": 13,
+      "timeLimit": 200,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 7,
+        "y": 5
+      },
+      "powerups": [
+        {
+          "x": 6,
+          "y": 11,
+          "type": "bomb_up"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "crabby",
+          "x": 14,
+          "y": 8
+        },
+        {
+          "type": "crabby",
+          "x": 25,
+          "y": 3
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 25,
+          "y": 8
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 22,
+          "y": 7
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "type": "sea_ghost",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "type": "sea_ghost",
+          "x": 27,
+          "y": 10
+        },
+        {
+          "type": "pirate_rat",
+          "x": 19,
+          "y": 1
+        }
+      ],
+      "starThresholds": [
+        4400,
+        7280,
+        9740
+      ],
+      "grid": [
+        "#############################",
+        "#.......S.S...S.........SSSS#",
+        "#.#S#.#S#.#.#.#.#S#.#.#S#.#.#",
+        "#....SSS..SS............S...#",
+        "#.#.#.#.#.#S#.S.#.#S#.#S#.#S#",
+        "#.....SS..S.SS...S.SS..SSS.S#",
+        "#.#S#.#.#.#S#.#.#.#.#.#.#.#.#",
+        "#....SSS.....S....SS...S..S.#",
+        "#S#.#.#.#.#.#..S#.#.#.#S#.#.#",
+        "#SSS...S.S.S.S.....S..SS...S#",
+        "#.#.#S#.#S#.#S#S#.#.#S#.#S#.#",
+        "#..SSSS.SS.S...S..S.S...SSS.#",
+        "#############################"
+      ]
+    },
+    {
+      "id": 12,
+      "world": 3,
+      "stage": 2,
+      "title": {
+        "en": "Rum Runner's Dock",
+        "tr": "Kaçakçı Rıhtımı"
+      },
+      "theme": "world_3",
+      "music": "world_3",
+      "background": "world_3_bg",
+      "tileset": "world_3",
+      "width": 29,
+      "height": 13,
+      "timeLimit": 200,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 10,
+        "y": 11
+      },
+      "powerups": [
+        {
+          "x": 16,
+          "y": 3,
+          "type": "fire_up"
+        },
+        {
+          "x": 1,
+          "y": 11,
+          "type": "spinach"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "barrel_bandit",
+          "x": 21,
+          "y": 5
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 27,
+          "y": 9
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 27,
+          "y": 4
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 9,
+          "y": 11
+        },
+        {
+          "type": "sea_ghost",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "type": "sea_ghost",
+          "x": 25,
+          "y": 8
+        },
+        {
+          "type": "pirate_rat",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "type": "pirate_rat",
+          "x": 10,
+          "y": 9
+        }
+      ],
+      "starThresholds": [
+        5200,
+        8440,
+        11220
+      ],
+      "grid": [
+        "#############################",
+        "#.....SS.......S...S.S......#",
+        "#.#.#S#.#S#S#.#.#S#.#.#.#S#S#",
+        "#...SSSS.S.SSS..SS.S.SSS...S#",
+        "#S#.#S#.#.#.#.#S#S#.#S#S#.#.#",
+        "#..S..S....S.....S..S...S...#",
+        "#.#.#.#S#S#.#.#.#S#.#.#.#.#S#",
+        "#S..S..S..S.SS.........SSS..#",
+        "#.#.#.#.#S#.#S#.#.#.#S#.#.#.#",
+        "#..SS.SS.....S...SS..S......#",
+        "#.#.#S#S#S#.#S#S#.#.#.#S#.#.#",
+        "#S........S..SSSS....S...S.S#",
+        "#############################"
+      ]
+    },
+    {
+      "id": 13,
+      "world": 3,
+      "stage": 3,
+      "title": {
+        "en": "Black Flag Berth",
+        "tr": "Kara Bayrak İskelesi"
+      },
+      "theme": "world_3",
+      "music": "world_3",
+      "background": "world_3_bg",
+      "tileset": "world_3",
+      "width": 29,
+      "height": 13,
+      "timeLimit": 200,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 26,
+        "y": 3
+      },
+      "powerups": [
+        {
+          "x": 17,
+          "y": 3,
+          "type": "bomb_pass"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "crabby",
+          "x": 15,
+          "y": 3
+        },
+        {
+          "type": "crabby",
+          "x": 21,
+          "y": 8
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 13,
+          "y": 8
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 19,
+          "y": 7
+        },
+        {
+          "type": "sea_ghost",
+          "x": 17,
+          "y": 10
+        },
+        {
+          "type": "sea_ghost",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "type": "sea_ghost",
+          "x": 10,
+          "y": 11
+        },
+        {
+          "type": "pirate_rat",
+          "x": 21,
+          "y": 2
+        },
+        {
+          "type": "pirate_rat",
+          "x": 5,
+          "y": 11
+        }
+      ],
+      "starThresholds": [
+        5800,
+        9310,
+        12330
+      ],
+      "grid": [
+        "#############################",
+        "#..........S.SSS.S...S....S.#",
+        "#.#.#.#.#S#.#S#S#.#.#.#S#S#.#",
+        "#.S.SS..S.SS.S..SS..S...S.S.#",
+        "#S#.#.#S#.#.#.#S#.#.#.#.#.#.#",
+        "#.S..S.S..S...S..SSS..SSS..S#",
+        "#S#S#.#S#.#S#..S#.#.#S#S#S#.#",
+        "#.SS...S.S.S.S..............#",
+        "#.#S#.#.#.#S#.#.#.#S#.#.#.#S#",
+        "#S..SS.S.........S.........S#",
+        "#.#S#.#S#.#S#.#.#.#.#.#S#.#S#",
+        "#.....SS.S..S.....S.SSSS.S..#",
+        "#############################"
+      ]
+    },
+    {
+      "id": 14,
+      "world": 3,
+      "stage": 4,
+      "title": {
+        "en": "Lantern Jetty",
+        "tr": "Fenerli İskele"
+      },
+      "theme": "world_3",
+      "music": "world_3",
+      "background": "world_3_bg",
+      "tileset": "world_3",
+      "width": 29,
+      "height": 13,
+      "timeLimit": 200,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 17,
+        "y": 7
+      },
+      "powerups": [
+        {
+          "x": 1,
+          "y": 10,
+          "type": "remote"
+        },
+        {
+          "x": 14,
+          "y": 11,
+          "type": "treasure"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "barrel_bandit",
+          "x": 6,
+          "y": 11
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 24,
+          "y": 3
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 13,
+          "y": 9
+        },
+        {
+          "type": "sea_ghost",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "type": "sea_ghost",
+          "x": 27,
+          "y": 2
+        },
+        {
+          "type": "sea_ghost",
+          "x": 22,
+          "y": 1
+        },
+        {
+          "type": "pirate_rat",
+          "x": 12,
+          "y": 1
+        },
+        {
+          "type": "pirate_rat",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "type": "pirate_rat",
+          "x": 13,
+          "y": 5
+        }
+      ],
+      "starThresholds": [
+        6600,
+        10470,
+        13810
+      ],
+      "grid": [
+        "#############################",
+        "#......S.S.S.....SS..S..SSSS#",
+        "#.#.#S#.#S#.#S#S#.#.#.#.#.#.#",
+        "#....S.S..........SSS.....S.#",
+        "#.#.#...#.#S#S#.#S#S#.#S#.#.#",
+        "#.......SS.SS..S..S...S....S#",
+        "#.#S#.#.#.#.#.#S#.#.#.#.#S#.#",
+        "#S...SS...S..S.S.S.S...SSS.S#",
+        "#.#S#.#.#S#S#.#.#S#.#.SS#S#.#",
+        "#.....SS.SS.S..S...S.S..S.S.#",
+        "#S#.#.#.#S#S#S#.#.#.#S#.#S#.#",
+        "#..S..........SSS.S....SS.S.#",
+        "#############################"
+      ]
+    },
+    {
+      "id": 15,
+      "world": 3,
+      "stage": 5,
+      "title": {
+        "en": "Corsair Anchorage",
+        "tr": "Korsan Demirleme Yeri"
+      },
+      "theme": "world_3",
+      "music": "world_3",
+      "background": "world_3_bg",
+      "tileset": "world_3",
+      "width": 29,
+      "height": 13,
+      "timeLimit": 200,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 11,
+        "y": 3
+      },
+      "powerups": [
+        {
+          "x": 25,
+          "y": 11,
+          "type": "fire_up"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "barrel_bandit",
+          "x": 26,
+          "y": 5
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 8,
+          "y": 11
+        },
+        {
+          "type": "sea_ghost",
+          "x": 18,
+          "y": 7
+        },
+        {
+          "type": "sea_ghost",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "type": "sea_ghost",
+          "x": 20,
+          "y": 9
+        },
+        {
+          "type": "pirate_rat",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "type": "pirate_rat",
+          "x": 15,
+          "y": 1
+        },
+        {
+          "type": "pirate_rat",
+          "x": 24,
+          "y": 3
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 11,
+          "y": 9
+        }
+      ],
+      "starThresholds": [
+        6800,
+        10760,
+        14180
+      ],
+      "grid": [
+        "#############################",
+        "#......S.S.S....S...SSS....S#",
+        "#.#.#.#.#S#.#.#S#S#S#.#S#.#S#",
+        "#....SS....S.S.SSSS..S.S....#",
+        "#.#.#.#.#.#.#.#S#S#.#.#.#.#S#",
+        "#S.SS..S.......SS..S...S.S..#",
+        "#.#S#.#...#.#.#.#.#.S.#.#.#.#",
+        "#.S.SSS..S...S.SS....S..S...#",
+        "#S#S#S#.#.#.#.#S#S#S#S#S#.#.#",
+        "#....S....S.....SS...S..S.SS#",
+        "#.#.#.#.#.#.#.#S#S#.#.#.#.#.#",
+        "#SS.SS...SS.S...S.SS.S..SS..#",
+        "#############################"
+      ]
+    },
+    {
+      "id": 16,
+      "world": 4,
+      "stage": 1,
+      "title": {
+        "en": "Upper Deck",
+        "tr": "Üst Güverte"
+      },
+      "theme": "world_4",
+      "music": "world_4",
+      "background": "world_4_bg",
+      "tileset": "world_4",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 200,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 28,
+        "y": 1
+      },
+      "powerups": [
+        {
+          "x": 29,
+          "y": 8,
+          "type": "wall_pass"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "crabby",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "type": "crabby",
+          "x": 25,
+          "y": 6
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 12,
+          "y": 1
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 15,
+          "y": 1
+        },
+        {
+          "type": "pirate_rat",
+          "x": 8,
+          "y": 11
+        },
+        {
+          "type": "pirate_rat",
+          "x": 29,
+          "y": 9
+        },
+        {
+          "type": "pirate_rat",
+          "x": 23,
+          "y": 8
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 21,
+          "y": 7
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 15,
+          "y": 9
+        }
+      ],
+      "starThresholds": [
+        5200,
+        8440,
+        11220
+      ],
+      "grid": [
+        "###############################",
+        "#.......SS...S....S.S.S.SS.SSS#",
+        "#.#.#.#.#.#.#S#.#.#S#.#.#.#S#.#",
+        "#..........S....SSSSSS..SS....#",
+        "#.#S#S#S#.#.#.#S#S#.#.#.#S#.#S#",
+        "#SS...SSS.S..S.......S..S.SS.S#",
+        "#.#S#.#.#.#S#.#.#.#.#S#.#.#.#S#",
+        "#........S.S.S.SSS.....S....S.#",
+        "#.#.#.#.#.#.#.#S#S#S#.#.#.#S#S#",
+        "#.S......SSS.......S....S..S..#",
+        "#.#.#.#.#.#S#.#S#S#.#S#S#S#S#.#",
+        "#S....S..S..S..SSS...S.SS..S.S#",
+        "###############################"
+      ]
+    },
+    {
+      "id": 17,
+      "world": 4,
+      "stage": 2,
+      "title": {
+        "en": "Container Corridor",
+        "tr": "Konteyner Koridoru"
+      },
+      "theme": "world_4",
+      "music": "world_4",
+      "background": "world_4_bg",
+      "tileset": "world_4",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 200,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 14,
+        "y": 9
+      },
+      "powerups": [
+        {
+          "x": 13,
+          "y": 2,
+          "type": "bomb_up"
+        },
+        {
+          "x": 1,
+          "y": 8,
+          "type": "extra_life"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "barrel_bandit",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 16,
+          "y": 9
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 6,
+          "y": 11
+        },
+        {
+          "type": "sea_ghost",
+          "x": 22,
+          "y": 5
+        },
+        {
+          "type": "sea_ghost",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "type": "pirate_rat",
+          "x": 19,
+          "y": 5
+        },
+        {
+          "type": "pirate_rat",
+          "x": 23,
+          "y": 9
+        },
+        {
+          "type": "pirate_rat",
+          "x": 27,
+          "y": 10
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 20,
+          "y": 7
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 12,
+          "y": 7
+        }
+      ],
+      "starThresholds": [
+        6800,
+        10760,
+        14180
+      ],
+      "grid": [
+        "###############################",
+        "#......SS.S..S.....S.....S...S#",
+        "#.#.#S#.#.#.#S#S#.#S#S#S#S#S#.#",
+        "#........S.....S..S.S....SSS.S#",
+        "#S#.#S#.#.#.#.#.#S#.#.#.#.#S#.#",
+        "#S..SSS.....SSS...S.....SS.S..#",
+        "#S#.#.#S#S#.#S#.#.#.#.#S#.#.#.#",
+        "#...SS.S..S....SSS.....S..SS.S#",
+        "#S#.#.#.#S#.#.#.#.#.#S#S#.#.#.#",
+        "#...S.SS..SSS.S..S...S..S.S.SS#",
+        "#.#.#.#S#S#S#.#.#S#S#.#.#.#.#S#",
+        "#SS....S..S....S....SS...S...S#",
+        "###############################"
+      ]
+    },
+    {
+      "id": 18,
+      "world": 4,
+      "stage": 3,
+      "title": {
+        "en": "Midship Hold",
+        "tr": "Orta Ambar"
+      },
+      "theme": "world_4",
+      "music": "world_4",
+      "background": "world_4_bg",
+      "tileset": "world_4",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 200,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 16,
+        "y": 1
+      },
+      "powerups": [
+        {
+          "x": 5,
+          "y": 4,
+          "type": "flame_pass"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "sea_ghost",
+          "x": 17,
+          "y": 6
+        },
+        {
+          "type": "sea_ghost",
+          "x": 20,
+          "y": 9
+        },
+        {
+          "type": "sea_ghost",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "type": "pirate_rat",
+          "x": 19,
+          "y": 5
+        },
+        {
+          "type": "pirate_rat",
+          "x": 23,
+          "y": 2
+        },
+        {
+          "type": "pirate_rat",
+          "x": 7,
+          "y": 11
+        },
+        {
+          "type": "pirate_rat",
+          "x": 29,
+          "y": 3
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 25,
+          "y": 7
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 16,
+          "y": 9
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 18,
+          "y": 1
+        }
+      ],
+      "starThresholds": [
+        8000,
+        12500,
+        16400
+      ],
+      "grid": [
+        "###############################",
+        "#.........S.S.S.S....S....SSSS#",
+        "#.#S#S#.#S#.#.#S#.#.#S#.#S#S#S#",
+        "#...SS..S..S....SS....SS.S..S.#",
+        "#.#S#S.S#.#S#S#S#S#.#.#.#S#.#.#",
+        "#..SSS...S.SS.S...S.....S....S#",
+        "#.#S#S#.#.#.#.#.#.#.#S#.#.#.#.#",
+        "#.SS.SS..S.....SS..SS.......SS#",
+        "#.#.#.#.#.#S#S#.#.#S#.#.S.#.#.#",
+        "#S...SS..S..S.S...S..S......S.#",
+        "#.#.#.#.#.#.#S#.#.#S#S#.#.#.#.#",
+        "#..S..S.SS.S...SSS.S.S.S....S.#",
+        "###############################"
+      ]
+    },
+    {
+      "id": 19,
+      "world": 4,
+      "stage": 4,
+      "title": {
+        "en": "Boiler Deck",
+        "tr": "Kazan Güvertesi"
+      },
+      "theme": "world_4",
+      "music": "world_4",
+      "background": "world_4_bg",
+      "tileset": "world_4",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 200,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 10,
+        "y": 5
+      },
+      "powerups": [
+        {
+          "x": 21,
+          "y": 3,
+          "type": "fire_up"
+        },
+        {
+          "x": 10,
+          "y": 11,
+          "type": "spinach"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "barrel_bandit",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 13,
+          "y": 4
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 27,
+          "y": 2
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "type": "pirate_rat",
+          "x": 29,
+          "y": 1
+        },
+        {
+          "type": "pirate_rat",
+          "x": 23,
+          "y": 4
+        },
+        {
+          "type": "pirate_rat",
+          "x": 13,
+          "y": 11
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 17,
+          "y": 10
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 24,
+          "y": 9
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 11,
+          "y": 2
+        }
+      ],
+      "starThresholds": [
+        5800,
+        9310,
+        12330
+      ],
+      "grid": [
+        "###############################",
+        "#............SSS..S.....S.SS..#",
+        "#.#S#S#.#S#.#.#S#S#S#S#.#S#.#.#",
+        "#.S.SS.SS.......S...SS..S...SS#",
+        "#.#.#S#S#.#.#.#.#S#.#.#.#.#.#S#",
+        "#.S.SS....S.S...S...S.S....SS.#",
+        "#.#S#S#...#.#.#.#S#S#S.S#S#S#S#",
+        "#....S..SS....S...SS..SSS.....#",
+        "#S#.#S#.#.#.#S#.#.#.#.#S#.#.#.#",
+        "#.S....SS.SSS.S.S.S........S.S#",
+        "#.#.#.#.#S#S#S#.#.#S#.#.#.#S#.#",
+        "#S.S......SSS...S.S.......S.SS#",
+        "###############################"
+      ]
+    },
+    {
+      "id": 20,
+      "world": 4,
+      "stage": 5,
+      "title": {
+        "en": "Captain's Bridge",
+        "tr": "Kaptan Köprüsü"
+      },
+      "theme": "world_4",
+      "music": "world_4",
+      "background": "world_4_bg",
+      "tileset": "world_4",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 200,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 2,
+        "y": 9
+      },
+      "powerups": [
+        {
+          "x": 13,
+          "y": 8,
+          "type": "remote"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "sea_ghost",
+          "x": 13,
+          "y": 6
+        },
+        {
+          "type": "sea_ghost",
+          "x": 28,
+          "y": 11
+        },
+        {
+          "type": "sea_ghost",
+          "x": 26,
+          "y": 3
+        },
+        {
+          "type": "pirate_rat",
+          "x": 23,
+          "y": 4
+        },
+        {
+          "type": "pirate_rat",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "type": "pirate_rat",
+          "x": 22,
+          "y": 7
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 14,
+          "y": 1
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 12,
+          "y": 11
+        },
+        {
+          "type": "iron_crab",
+          "x": 11,
+          "y": 3
+        }
+      ],
+      "starThresholds": [
+        9200,
+        14240,
+        18620
+      ],
+      "grid": [
+        "###############################",
+        "#...S.SS...S...S.........S.SS.#",
+        "#.#.#.#.#.#.#.#.#S#.#S#S#.#S#S#",
+        "#...S.S.SSS.........SSS.....S.#",
+        "#.#.#.#S#.#.#S.S#S#.#.#.#.#.#.#",
+        "#S.SSSS..S.....S.S.....SS..S..#",
+        "#.#S#.#.#S#.#.#S#.#.#.#S#.#S#.#",
+        "#.....SS.S.SS.S..SS.S...SS...S#",
+        "#.#.#S#.#.#.#S.S#S#.#S#S#.#S#.#",
+        "#.SSSSSS..SS.SS........SS.S..S#",
+        "#S#.#.#S#.#.#.#.#.#.#S#.#.#.#.#",
+        "#.S...S...S......S.S.SSSSS.S..#",
+        "###############################"
+      ]
+    },
+    {
+      "id": 21,
+      "world": 5,
+      "stage": 1,
+      "title": {
+        "en": "Palm Lagoon",
+        "tr": "Palmiye Lagünü"
+      },
+      "theme": "world_5",
+      "music": "world_5",
+      "background": "world_5_bg",
+      "tileset": "world_5",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 200,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 3,
+        "y": 7
+      },
+      "powerups": [
+        {
+          "x": 29,
+          "y": 7,
+          "type": "bomb_pass"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "jelly_jumper",
+          "x": 13,
+          "y": 11
+        },
+        {
+          "type": "jelly_jumper",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 21,
+          "y": 2
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 25,
+          "y": 3
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 19,
+          "y": 5
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 18,
+          "y": 9
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 27,
+          "y": 1
+        },
+        {
+          "type": "pirate_rat",
+          "x": 21,
+          "y": 9
+        },
+        {
+          "type": "pirate_rat",
+          "x": 7,
+          "y": 6
+        }
+      ],
+      "starThresholds": [
+        5400,
+        8730,
+        11590
+      ],
+      "grid": [
+        "###############################",
+        "#...S.S......S..S.S..S.S.S....#",
+        "#.#.#.#S#S#S#S#S#S#.#.#S#.#S#.#",
+        "#....S.S..S....S...S........S.#",
+        "#.#.#.#S#S#.#S#S#.#S#.#.#.#.#.#",
+        "#.S.SS..SS............SSSSS...#",
+        "#S#.#S#.#S#S#.#.#S#S#S#S#S#.#.#",
+        "#.SS...SS.S.......SSS..S.S.S.S#",
+        "#S#.#S#S#.#S#S#S#.#.#.#.#.#.#.#",
+        "#...S....S....S.....S..SS..SS.#",
+        "#.#.#.#.#.#.#S#S#.#.#.#.#.#.#.#",
+        "#..S.SSS......S.SSSS.SSS.S.S.S#",
+        "###############################"
+      ]
+    },
+    {
+      "id": 22,
+      "world": 5,
+      "stage": 2,
+      "title": {
+        "en": "Bamboo Maze",
+        "tr": "Bambu Labirenti"
+      },
+      "theme": "world_5",
+      "music": "world_5",
+      "background": "world_5_bg",
+      "tileset": "world_5",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 200,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 3,
+        "y": 9
+      },
+      "powerups": [
+        {
+          "x": 7,
+          "y": 10,
+          "type": "remote"
+        },
+        {
+          "x": 19,
+          "y": 3,
+          "type": "treasure"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "crabby",
+          "x": 3,
+          "y": 11
+        },
+        {
+          "type": "crabby",
+          "x": 27,
+          "y": 4
+        },
+        {
+          "type": "sea_ghost",
+          "x": 17,
+          "y": 2
+        },
+        {
+          "type": "sea_ghost",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "type": "sea_ghost",
+          "x": 21,
+          "y": 5
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 11,
+          "y": 11
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "type": "pirate_rat",
+          "x": 29,
+          "y": 7
+        },
+        {
+          "type": "pirate_rat",
+          "x": 19,
+          "y": 9
+        }
+      ],
+      "starThresholds": [
+        7400,
+        11630,
+        15290
+      ],
+      "grid": [
+        "###############################",
+        "#.....S......S....S...S.S..SS.#",
+        "#.#S#.#.#.#.#.#.#.#.#S#.#.#.#S#",
+        "#..SS.SS......SS.S.S.S.S...S..#",
+        "#S#.#...#S#S#.#S#.#.#.#.#.#.#.#",
+        "#...SSS.SSS..SS.S......S......#",
+        "#.#.#.#S#.#.#.#.#.#.#S#S#S#S#.#",
+        "#....SS.S..SS.S...SS.S......S.#",
+        "#S#.#.#.#S#S#.#S#S#S#S#..S#S#.#",
+        "#S.SS..S..S.S..S.S.....S.S..S.#",
+        "#.#.#.#S#.#.#.#S#S#.#S#.#.#S#S#",
+        "#.S.S...S.S.SS..SS..SSSS.SS...#",
+        "###############################"
+      ]
+    },
+    {
+      "id": 23,
+      "world": 5,
+      "stage": 3,
+      "title": {
+        "en": "Coconut Ridge",
+        "tr": "Hindistan Cevizi Sırtı"
+      },
+      "theme": "world_5",
+      "music": "world_5",
+      "background": "world_5_bg",
+      "tileset": "world_5",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 200,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 6,
+        "y": 7
+      },
+      "powerups": [
+        {
+          "x": 27,
+          "y": 10,
+          "type": "bomb_up"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "barrel_bandit",
+          "x": 21,
+          "y": 3
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 13,
+          "y": 3
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 25,
+          "y": 4
+        },
+        {
+          "type": "sea_ghost",
+          "x": 15,
+          "y": 9
+        },
+        {
+          "type": "sea_ghost",
+          "x": 24,
+          "y": 11
+        },
+        {
+          "type": "sea_ghost",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 14,
+          "y": 7
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 27,
+          "y": 9
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 2,
+          "y": 11
+        },
+        {
+          "type": "iron_crab",
+          "x": 28,
+          "y": 5
+        },
+        {
+          "type": "iron_crab",
+          "x": 11,
+          "y": 9
+        }
+      ],
+      "starThresholds": [
+        10000,
+        15400,
+        20100
+      ],
+      "grid": [
+        "###############################",
+        "#.....SSSS..S.S...S....S.SSS.S#",
+        "#.#.#S#.#.#S#.#.#S#.#.#S#.#.#S#",
+        "#...S.SS..SSS.SSSS......S.SSS.#",
+        "#.#.#.#S#.#S#S#S#S#.#S#.#.#S#.#",
+        "#.....S...S..S.SS.S.S...SSS..S#",
+        "#.#.#.#.S.#S#S#.#S#.#..S#.#.#.#",
+        "#.....S.....S.......S....SS...#",
+        "#.#.#.#S#.#S#S#.#S#.#.#S#.#.#.#",
+        "#S........S.SS..S.S.SS.SSS...S#",
+        "#S#.#S#S#.#.#S#.#S#.#.#.#S#S#.#",
+        "#...SS.S.SS....S..S........S..#",
+        "###############################"
+      ]
+    },
+    {
+      "id": 24,
+      "world": 5,
+      "stage": 4,
+      "title": {
+        "en": "Tiki Courtyard",
+        "tr": "Tiki Avlusu"
+      },
+      "theme": "world_5",
+      "music": "world_5",
+      "background": "world_5_bg",
+      "tileset": "world_5",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 200,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 5,
+        "y": 9
+      },
+      "powerups": [
+        {
+          "x": 25,
+          "y": 5,
+          "type": "speed_up"
+        },
+        {
+          "x": 11,
+          "y": 7,
+          "type": "extra_life"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "pirate_rat",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "type": "pirate_rat",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "type": "pirate_rat",
+          "x": 26,
+          "y": 7
+        },
+        {
+          "type": "pirate_rat",
+          "x": 26,
+          "y": 3
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 20,
+          "y": 3
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 23,
+          "y": 8
+        },
+        {
+          "type": "iron_crab",
+          "x": 12,
+          "y": 11
+        },
+        {
+          "type": "iron_crab",
+          "x": 6,
+          "y": 11
+        }
+      ],
+      "starThresholds": [
+        9600,
+        14820,
+        19360
+      ],
+      "grid": [
+        "###############################",
+        "#......S...SS....S...S..S..S.S#",
+        "#.#S#.#S#.#.#.#S#S#.#S#S#S#S#.#",
+        "#.S..SS.......S.S......SSS..S.#",
+        "#.#.#.#S#S#.#.S.#.#S#S#S#.#.#.#",
+        "#S.S.SSS.S..S.S....SSS..SS.SSS#",
+        "#S#.#.#S#S#.#.#.#.#S#S#.#.#.#.#",
+        "#S........SSS.S..S....S....SS.#",
+        "#.#S#.#.#S#S#S..#.#.#.#.#.#.#S#",
+        "#..S.SSSS.S.S...SS....SSS....S#",
+        "#.#.#.#.#.#.#S#S#.#.#.#.#.#.#S#",
+        "#S...S....S...SS.S...S...S.SS.#",
+        "###############################"
+      ]
+    },
+    {
+      "id": 25,
+      "world": 5,
+      "stage": 5,
+      "title": {
+        "en": "Volcano Shore",
+        "tr": "Volkan Kıyısı"
+      },
+      "theme": "world_5",
+      "music": "world_5",
+      "background": "world_5_bg",
+      "tileset": "world_5",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 200,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 22,
+        "y": 1
+      },
+      "powerups": [
+        {
+          "x": 2,
+          "y": 11,
+          "type": "wall_pass"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "sea_ghost",
+          "x": 29,
+          "y": 7
+        },
+        {
+          "type": "sea_ghost",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "type": "sea_ghost",
+          "x": 16,
+          "y": 9
+        },
+        {
+          "type": "pirate_rat",
+          "x": 26,
+          "y": 5
+        },
+        {
+          "type": "pirate_rat",
+          "x": 14,
+          "y": 7
+        },
+        {
+          "type": "pirate_rat",
+          "x": 27,
+          "y": 2
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 19,
+          "y": 7
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 22,
+          "y": 5
+        },
+        {
+          "type": "iron_crab",
+          "x": 29,
+          "y": 10
+        },
+        {
+          "type": "iron_crab",
+          "x": 23,
+          "y": 8
+        }
+      ],
+      "starThresholds": [
+        11200,
+        17140,
+        22320
+      ],
+      "grid": [
+        "###############################",
+        "#...S..SS...S.....S.SSS..SS..S#",
+        "#.#.#S#.#S#S#S#S#S#S#.#S#S#.#.#",
+        "#.....S......S...S...SS.S..S..#",
+        "#.#.#.#.#.#.#.#S#.#.#.#S#S#.#.#",
+        "#..S.S...S.S.SSSSSSS.S...S..S.#",
+        "#.#.#S#.#.#.#.#.#S#.#.#S#.#S#S#",
+        "#S....S..SS.SS....S.SS.....S..#",
+        "#.#.#S#.#.#S#.#.#.#.#S#.#.#S#S#",
+        "#..SSS..SS.SS.S........S......#",
+        "#S#.#S#.#.#.#S#S#.#S#.#S#S#S#.#",
+        "#.SS..S....S..S.SS.S....S.S.S.#",
+        "###############################"
+      ]
+    },
+    {
+      "id": 26,
+      "world": 6,
+      "stage": 1,
+      "title": {
+        "en": "Crystal Grotto",
+        "tr": "Kristal Mağara"
+      },
+      "theme": "world_6",
+      "music": "world_6",
+      "background": "world_6_bg",
+      "tileset": "world_6",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 210,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 5,
+        "y": 9
+      },
+      "powerups": [
+        {
+          "x": 2,
+          "y": 7,
+          "type": "spinach"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "barrel_bandit",
+          "x": 29,
+          "y": 5
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 15,
+          "y": 3
+        },
+        {
+          "type": "sea_ghost",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "type": "sea_ghost",
+          "x": 17,
+          "y": 11
+        },
+        {
+          "type": "sea_ghost",
+          "x": 29,
+          "y": 10
+        },
+        {
+          "type": "pirate_rat",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "type": "pirate_rat",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "type": "pirate_rat",
+          "x": 29,
+          "y": 2
+        },
+        {
+          "type": "iron_crab",
+          "x": 19,
+          "y": 5
+        },
+        {
+          "type": "iron_crab",
+          "x": 21,
+          "y": 9
+        }
+      ],
+      "starThresholds": [
+        10600,
+        16270,
+        21210
+      ],
+      "grid": [
+        "###############################",
+        "#...S.SSSSS....S..S....S.SSSS.#",
+        "#.#S#.#.#S#.#.#.#S#.#.#.#.#.#.#",
+        "#..S.S...SSS......S.....S.SS.S#",
+        "#S#S#...#S#.#.#.#S#S#.#.#.#.#S#",
+        "#S.S...S.SS.S.S.SS.....S.S.S..#",
+        "#.#.#.#.#.#.#S#.#.#S#S#S#S#S#.#",
+        "#.SS......S....S.S.S.S.....S..#",
+        "#.#.#S#.#.#.#S#S#.#.#.#S..#.#.#",
+        "#.SS.S..SSS.S.....S...SSSS....#",
+        "#S#.#.#S#.#.#.#S#S#.#S#.#S#.#.#",
+        "#...SS.SSSSS.S......S..S..S.SS#",
+        "###############################"
+      ]
+    },
+    {
+      "id": 27,
+      "world": 6,
+      "stage": 2,
+      "title": {
+        "en": "Tide Tunnel",
+        "tr": "Gelgit Tüneli"
+      },
+      "theme": "world_6",
+      "music": "world_6",
+      "background": "world_6_bg",
+      "tileset": "world_6",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 210,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 19,
+        "y": 7
+      },
+      "powerups": [
+        {
+          "x": 5,
+          "y": 11,
+          "type": "fire_up"
+        },
+        {
+          "x": 14,
+          "y": 5,
+          "type": "spinach"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "sea_ghost",
+          "x": 28,
+          "y": 1
+        },
+        {
+          "type": "sea_ghost",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "type": "sea_ghost",
+          "x": 19,
+          "y": 11
+        },
+        {
+          "type": "sea_ghost",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "type": "pirate_rat",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "type": "pirate_rat",
+          "x": 17,
+          "y": 9
+        },
+        {
+          "type": "pirate_rat",
+          "x": 27,
+          "y": 7
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 29,
+          "y": 3
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 19,
+          "y": 8
+        },
+        {
+          "type": "iron_crab",
+          "x": 23,
+          "y": 5
+        },
+        {
+          "type": "iron_crab",
+          "x": 13,
+          "y": 4
+        }
+      ],
+      "starThresholds": [
+        11600,
+        17720,
+        23060
+      ],
+      "grid": [
+        "###############################",
+        "#...SSS..S.SSSS....S..S..SSS..#",
+        "#.#S#.#.#.#.#.#.#S#.#.#.#.#S#S#",
+        "#.SS..........SSSS.SSS..SS....#",
+        "#.#.#.#.#S#.#.#.#S#.#S#.#.#S#.#",
+        "#..SSS...S.S..SSS..S.....SSS.S#",
+        "#S#.#.#...#.#.#S#S#.#.S.#.#.#S#",
+        "#....SSSSSS.....S.SS..S.SS....#",
+        "#.#.#.#.#.#.#.#S#.#.#.#.#.#.#S#",
+        "#....S.S.SS.SS.SS....S...SSS.S#",
+        "#.#S#S#.#.#.#.#.#.#S#.#.#.#.#S#",
+        "#...SS.SS.SSS....S....SS.SS.S.#",
+        "###############################"
+      ]
+    },
+    {
+      "id": 28,
+      "world": 6,
+      "stage": 3,
+      "title": {
+        "en": "Smuggler's Vault",
+        "tr": "Kaçakçı Kasası"
+      },
+      "theme": "world_6",
+      "music": "world_6",
+      "background": "world_6_bg",
+      "tileset": "world_6",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 210,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 17,
+        "y": 8
+      },
+      "powerups": [
+        {
+          "x": 28,
+          "y": 11,
+          "type": "bomb_up"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "pirate_rat",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "type": "pirate_rat",
+          "x": 21,
+          "y": 1
+        },
+        {
+          "type": "pirate_rat",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "type": "pirate_rat",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 16,
+          "y": 1
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "type": "iron_crab",
+          "x": 25,
+          "y": 10
+        },
+        {
+          "type": "iron_crab",
+          "x": 15,
+          "y": 9
+        },
+        {
+          "type": "iron_crab",
+          "x": 20,
+          "y": 7
+        },
+        {
+          "type": "sea_ghost",
+          "x": 5,
+          "y": 10
+        }
+      ],
+      "starThresholds": [
+        12000,
+        18300,
+        23800
+      ],
+      "grid": [
+        "###############################",
+        "#.......S.S.S.........S.SSSS..#",
+        "#.#S#S#.#.#.#S#S#S#S#.#.#.#.#S#",
+        "#..S..SS.SS..S.........S......#",
+        "#.#S#.#.#S#.#...#S#.#S#.#S#S#.#",
+        "#.S..S...S...SS.SS.S.S.S...S..#",
+        "#.#S#.#S#.#.#S#S#S#.#S#S#S#.#S#",
+        "#..SSS...S.....SS.....S..S.SS.#",
+        "#S#.#S#S#.#S#..S#S#.#.#.#S#.#.#",
+        "#....S.S.S..S.S...S.S.SS.S.S.S#",
+        "#.#S#.#S#S#.#S#S#S#S#.#S#.#.#.#",
+        "#.S...S.......S...S....SS.SSS.#",
+        "###############################"
+      ]
+    },
+    {
+      "id": 29,
+      "world": 6,
+      "stage": 4,
+      "title": {
+        "en": "Echo Cavern",
+        "tr": "Yankı Mağarası"
+      },
+      "theme": "world_6",
+      "music": "world_6",
+      "background": "world_6_bg",
+      "tileset": "world_6",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 210,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 10,
+        "y": 3
+      },
+      "powerups": [
+        {
+          "x": 24,
+          "y": 1,
+          "type": "flame_pass"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "barrel_bandit",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 21,
+          "y": 10
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "type": "sea_ghost",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "type": "sea_ghost",
+          "x": 15,
+          "y": 6
+        },
+        {
+          "type": "sea_ghost",
+          "x": 27,
+          "y": 1
+        },
+        {
+          "type": "iron_crab",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "type": "iron_crab",
+          "x": 24,
+          "y": 11
+        },
+        {
+          "type": "iron_crab",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 17,
+          "y": 3
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 25,
+          "y": 5
+        }
+      ],
+      "starThresholds": [
+        11400,
+        17430,
+        22690
+      ],
+      "grid": [
+        "###############################",
+        "#......SSS..S.SSS..S....S.....#",
+        "#.#.#.#.#S#.#.#.#S#.#S#S#S#S#.#",
+        "#.S.SS...SSS.......S.......SS.#",
+        "#.#.#S#S#S#S#S#S#.#.#.#S#S#.#S#",
+        "#...S...SS....S...SS.SS.S....S#",
+        "#.#.#S#.#.#S#S#.#S#S#S#.#S#.#.#",
+        "#.......SS..SS....SS..........#",
+        "#.#.#S#.#.#.#S#.#S#S#S#S#.#S#S#",
+        "#..SS.SS...S.SS..SS.S...S.SSS.#",
+        "#.#.#S#.#.#S#.#.#.#.#.#S#.#S#S#",
+        "#S...SSSSS..SSS....S......S...#",
+        "###############################"
+      ]
+    },
+    {
+      "id": 30,
+      "world": 6,
+      "stage": 5,
+      "title": {
+        "en": "Deep Anchor Chamber",
+        "tr": "Derin Çapa Odası"
+      },
+      "theme": "world_6",
+      "music": "world_6",
+      "background": "world_6_bg",
+      "tileset": "world_6",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 210,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 17,
+        "y": 8
+      },
+      "powerups": [
+        {
+          "x": 15,
+          "y": 9,
+          "type": "remote"
+        },
+        {
+          "x": 21,
+          "y": 10,
+          "type": "extra_life"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "sea_ghost",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "type": "sea_ghost",
+          "x": 15,
+          "y": 8
+        },
+        {
+          "type": "sea_ghost",
+          "x": 25,
+          "y": 7
+        },
+        {
+          "type": "pirate_rat",
+          "x": 6,
+          "y": 11
+        },
+        {
+          "type": "pirate_rat",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "type": "pirate_rat",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "type": "iron_crab",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "type": "iron_crab",
+          "x": 22,
+          "y": 1
+        },
+        {
+          "type": "iron_crab",
+          "x": 28,
+          "y": 11
+        },
+        {
+          "type": "iron_crab",
+          "x": 29,
+          "y": 6
+        },
+        {
+          "type": "phantom_captain",
+          "x": 13,
+          "y": 1
+        }
+      ],
+      "starThresholds": [
+        17400,
+        26130,
+        33790
+      ],
+      "grid": [
+        "###############################",
+        "#....SS...S.S.S...SSS.....S...#",
+        "#.#S#S#.#.#.#.#.#.#.#.#S#.#S#.#",
+        "#...S.SS.SS...S.SS.....S....S.#",
+        "#.#.#.#S#S#.#.#S#S#S#.#S#S#S#.#",
+        "#..S.SSS.S....S.SSSS.S.S......#",
+        "#S#.#S#.#.#S#.#.#S#S#.#.#S#.#.#",
+        "#S.SS..SS.S.S......S..........#",
+        "#S#S#.#.#S#.#.#.#S#S#S#S#S#.#.#",
+        "#S.S.SS.S.....SS.....SS.......#",
+        "#S#.#S#.#.#S#.#.#S#S#S#.#S#S#.#",
+        "#SS.S....SSS......SSSSSS.S....#",
+        "###############################"
+      ]
+    },
+    {
+      "id": 31,
+      "world": 7,
+      "stage": 1,
+      "title": {
+        "en": "Sunken Forecastle",
+        "tr": "Batık Baş Güverte"
+      },
+      "theme": "world_7",
+      "music": "world_7",
+      "background": "world_7_bg",
+      "tileset": "world_7",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 210,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 3,
+        "y": 9
+      },
+      "powerups": [
+        {
+          "x": 17,
+          "y": 2,
+          "type": "wall_pass"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "sea_ghost",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "type": "sea_ghost",
+          "x": 27,
+          "y": 9
+        },
+        {
+          "type": "sea_ghost",
+          "x": 17,
+          "y": 7
+        },
+        {
+          "type": "sea_ghost",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "type": "sea_ghost",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "type": "pirate_rat",
+          "x": 14,
+          "y": 1
+        },
+        {
+          "type": "pirate_rat",
+          "x": 22,
+          "y": 11
+        },
+        {
+          "type": "pirate_rat",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 20,
+          "y": 5
+        },
+        {
+          "type": "iron_crab",
+          "x": 27,
+          "y": 3
+        },
+        {
+          "type": "iron_crab",
+          "x": 9,
+          "y": 10
+        }
+      ],
+      "starThresholds": [
+        12600,
+        19170,
+        24910
+      ],
+      "grid": [
+        "###############################",
+        "#...S...S...S.....SS.S..S..SS.#",
+        "#.#S#.#S#S#S#S#.#S#.#.#.#.#.#.#",
+        "#......SS...SSS..S.SSS......S.#",
+        "#.#.#S#.#S#.#S#.#S#S#.#.#S#.#.#",
+        "#SS.SS......SS.S.S............#",
+        "#.#S#.#.S.#.#S#.#.#S#.S.#.#.#S#",
+        "#..SSS..S.S.SSSS......SS..SSS.#",
+        "#.#S#S#S#.#S#.#S#S#S#.#S#S#.#.#",
+        "#..S.....SSSS....S.......SS.S.#",
+        "#.#.#S#.#.#.#S#S#S#S#S#.#.#.#.#",
+        "#..S.S..S.SS..S.SSS.S....SS..S#",
+        "###############################"
+      ]
+    },
+    {
+      "id": 32,
+      "world": 7,
+      "stage": 2,
+      "title": {
+        "en": "Barnacle Passage",
+        "tr": "Midyeli Geçit"
+      },
+      "theme": "world_7",
+      "music": "world_7",
+      "background": "world_7_bg",
+      "tileset": "world_7",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 210,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 19,
+        "y": 2
+      },
+      "powerups": [
+        {
+          "x": 5,
+          "y": 2,
+          "type": "remote"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "sea_ghost",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "type": "sea_ghost",
+          "x": 17,
+          "y": 7
+        },
+        {
+          "type": "sea_ghost",
+          "x": 16,
+          "y": 3
+        },
+        {
+          "type": "sea_ghost",
+          "x": 13,
+          "y": 3
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 27,
+          "y": 9
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 23,
+          "y": 9
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 21,
+          "y": 2
+        },
+        {
+          "type": "iron_crab",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "type": "iron_crab",
+          "x": 25,
+          "y": 3
+        },
+        {
+          "type": "iron_crab",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "type": "phantom_captain",
+          "x": 14,
+          "y": 8
+        }
+      ],
+      "starThresholds": [
+        15800,
+        23810,
+        30830
+      ],
+      "grid": [
+        "###############################",
+        "#........SS....SS..SSSS.....SS#",
+        "#.#S#S#S#S#S#S#.#S#S#.#.#.#S#.#",
+        "#.SSSSS..S..S..S....S..SS..SS.#",
+        "#.#.#.#.#S#S#...#S#S#S#S#.#.#S#",
+        "#S........S.....S..SSS.S...SS.#",
+        "#.#.#.#S#.#S#S#.#.#S#.#S#S#.#S#",
+        "#.S..SSSS..SS......S....S..S..#",
+        "#S#.#S#.#S#.#S.S#.#S#.#.#S#S#S#",
+        "#SSSS......S.SSS..S.SSS..S....#",
+        "#.#S#S#.#.#.#.#.#.#S#S#.#.#.#.#",
+        "#S..S...SS...S..S.............#",
+        "###############################"
+      ]
+    },
+    {
+      "id": 33,
+      "world": 7,
+      "stage": 3,
+      "title": {
+        "en": "Phantom Galley",
+        "tr": "Hayalet Mutfak"
+      },
+      "theme": "world_7",
+      "music": "world_7",
+      "background": "world_7_bg",
+      "tileset": "world_7",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 210,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 5,
+        "y": 9
+      },
+      "powerups": [
+        {
+          "x": 24,
+          "y": 9,
+          "type": "bomb_pass"
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "type": "treasure"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "sea_ghost",
+          "x": 14,
+          "y": 3
+        },
+        {
+          "type": "sea_ghost",
+          "x": 23,
+          "y": 9
+        },
+        {
+          "type": "sea_ghost",
+          "x": 27,
+          "y": 1
+        },
+        {
+          "type": "sea_ghost",
+          "x": 27,
+          "y": 4
+        },
+        {
+          "type": "sea_ghost",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "type": "pirate_rat",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "type": "pirate_rat",
+          "x": 12,
+          "y": 1
+        },
+        {
+          "type": "iron_crab",
+          "x": 17,
+          "y": 5
+        },
+        {
+          "type": "iron_crab",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "type": "iron_crab",
+          "x": 29,
+          "y": 2
+        },
+        {
+          "type": "phantom_captain",
+          "x": 15,
+          "y": 11
+        },
+        {
+          "type": "phantom_captain",
+          "x": 25,
+          "y": 8
+        }
+      ],
+      "starThresholds": [
+        20600,
+        30770,
+        39710
+      ],
+      "grid": [
+        "###############################",
+        "#....S..S...........SSS...S...#",
+        "#.#.#.#.#S#.#S#.#.#S#S#.#.#S#.#",
+        "#.S.SS.S.SS.....S..S.S......SS#",
+        "#.#.#.#S#.#.#S#.#S#.#.#.#.#.#.#",
+        "#SSSSS..SSS.S.S......S...S...S#",
+        "#.#S#.#S#S#.#S#S#S#.#S#S#.#.#S#",
+        "#..SS....S..SSSS...S.....SS...#",
+        "#S#S#S#S#.#.#.#.#S#S#.#.#.#.#.#",
+        "#S...S.SS.SS.SS...S.....S.S.S.#",
+        "#.#S#S#.#.#.#S#S#S#.#.#S#.#.#S#",
+        "#....S..SSS.....SSSS.SSS.SS.SS#",
+        "###############################"
+      ]
+    },
+    {
+      "id": 34,
+      "world": 7,
+      "stage": 4,
+      "title": {
+        "en": "Cursed Quarterdeck",
+        "tr": "Lanetli Kıça Güverte"
+      },
+      "theme": "world_7",
+      "music": "world_7",
+      "background": "world_7_bg",
+      "tileset": "world_7",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 210,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 19,
+        "y": 6
+      },
+      "powerups": [
+        {
+          "x": 21,
+          "y": 8,
+          "type": "spinach"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "sea_ghost",
+          "x": 13,
+          "y": 3
+        },
+        {
+          "type": "sea_ghost",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "type": "sea_ghost",
+          "x": 27,
+          "y": 11
+        },
+        {
+          "type": "sea_ghost",
+          "x": 19,
+          "y": 9
+        },
+        {
+          "type": "pirate_rat",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "type": "pirate_rat",
+          "x": 13,
+          "y": 11
+        },
+        {
+          "type": "pirate_rat",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 18,
+          "y": 1
+        },
+        {
+          "type": "phantom_captain",
+          "x": 16,
+          "y": 3
+        },
+        {
+          "type": "phantom_captain",
+          "x": 13,
+          "y": 8
+        }
+      ],
+      "starThresholds": [
+        15600,
+        23520,
+        30460
+      ],
+      "grid": [
+        "###############################",
+        "#.......SS..SS..SS..S..SSS.S..#",
+        "#.#.#S#.#S#S#S#.#S#S#S#S#S#.#S#",
+        "#.....SSS...S..S..S.S...SS.S..#",
+        "#.#.#.#.#.#.#S#S#.#.#.#S#S#.#.#",
+        "#S.S.S....SS..S....SSS......SS#",
+        "#.#S#.#.#S#.#.#S#.#S#S#.#.#S#.#",
+        "#S....S...S.....SSS.SSS.....S.#",
+        "#.#S#.#.#.#S#.#S#S#S#S#S#.#.#S#",
+        "#.SSSS........S...S.S.SS.S..S.#",
+        "#S#.#S#S#S#S#.#.#.#.#S#S#.#.#S#",
+        "#S.....S..SSS...S...SS.......S#",
+        "###############################"
+      ]
+    },
+    {
+      "id": 35,
+      "world": 7,
+      "stage": 5,
+      "title": {
+        "en": "Captain's Ghost Hold",
+        "tr": "Hayalet Kaptan Ambarı"
+      },
+      "theme": "world_7",
+      "music": "world_7",
+      "background": "world_7_bg",
+      "tileset": "world_7",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 210,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 11,
+        "y": 7
+      },
+      "powerups": [
+        {
+          "x": 15,
+          "y": 3,
+          "type": "flame_pass"
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "type": "spinach"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "sea_ghost",
+          "x": 27,
+          "y": 10
+        },
+        {
+          "type": "sea_ghost",
+          "x": 19,
+          "y": 9
+        },
+        {
+          "type": "sea_ghost",
+          "x": 29,
+          "y": 6
+        },
+        {
+          "type": "sea_ghost",
+          "x": 10,
+          "y": 11
+        },
+        {
+          "type": "iron_crab",
+          "x": 25,
+          "y": 1
+        },
+        {
+          "type": "iron_crab",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "type": "iron_crab",
+          "x": 13,
+          "y": 2
+        },
+        {
+          "type": "iron_crab",
+          "x": 20,
+          "y": 3
+        },
+        {
+          "type": "phantom_captain",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "type": "phantom_captain",
+          "x": 29,
+          "y": 11
+        },
+        {
+          "type": "phantom_captain",
+          "x": 26,
+          "y": 7
+        }
+      ],
+      "starThresholds": [
+        24000,
+        35700,
+        46000
+      ],
+      "grid": [
+        "###############################",
+        "#......S...S..S..SS.SSSSS..S..#",
+        "#.#S#.#S#.#.#.#.#.#.#S#S#.#S#.#",
+        "#.......SS..SS.SSSS.....S.S.SS#",
+        "#.#S#SS.#.#.#S#.#S#S#.#.#.#S#S#",
+        "#S.SS.S..S.SSSS.SSS.S...S.SSS.#",
+        "#.#S#.#S#.#.#.#S#.#.#.#.#.#S#.#",
+        "#.S...S..SSSSSSS.SS.S......S..#",
+        "#.#.#.#.#.#S#.#S#.#.#.#...#.#S#",
+        "#.S.....S.S.S.SS......SSS...SS#",
+        "#.#.#.#.#.#S#.#.#S#.#.#S#.#.#S#",
+        "#..SS.S.S...SSSS.......S.SS...#",
+        "###############################"
+      ]
+    },
+    {
+      "id": 36,
+      "world": 8,
+      "stage": 1,
+      "title": {
+        "en": "Frostbite Quay",
+        "tr": "Buzul Rıhtımı"
+      },
+      "theme": "world_8",
+      "music": "world_8",
+      "background": "world_8_bg",
+      "tileset": "world_8",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 210,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 24,
+        "y": 11
+      },
+      "powerups": [
+        {
+          "x": 29,
+          "y": 2,
+          "type": "bomb_up"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "barrel_bandit",
+          "x": 13,
+          "y": 4
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 14,
+          "y": 7
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 21,
+          "y": 8
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 23,
+          "y": 10
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 17,
+          "y": 11
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 22,
+          "y": 5
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "type": "iron_crab",
+          "x": 13,
+          "y": 1
+        },
+        {
+          "type": "iron_crab",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "type": "iron_crab",
+          "x": 13,
+          "y": 10
+        },
+        {
+          "type": "phantom_captain",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "type": "phantom_captain",
+          "x": 9,
+          "y": 5
+        }
+      ],
+      "starThresholds": [
+        17600,
+        26420,
+        34160
+      ],
+      "grid": [
+        "###############################",
+        "#...S.S...SS....SS.SS..S.SS...#",
+        "#.#S#S#.#S#.#S#.#.#.#.#S#.#.#S#",
+        "#.S...SS.S.S......S..S.SS.SS..#",
+        "#.#S#.#.#.#S#...#S#S#.#.#.#S#.#",
+        "#.S..SS.S.SS..SSSS..S......S..#",
+        "#.#S#.#.#.#.#S#.#S#S#.#.#.#.#.#",
+        "#......S.SSSS...SSSSS....S....#",
+        "#S#.#S#.#.#.#SSS#.#.#.#S#S#S#S#",
+        "#S.SS..S.SSSSSS.SS.S......SSS.#",
+        "#.#.#.#S#.#.#.#S#S#.#.#.#.#.#S#",
+        "#.S....S...S...SS..S.S..SS.SS.#",
+        "###############################"
+      ]
+    },
+    {
+      "id": 37,
+      "world": 8,
+      "stage": 2,
+      "title": {
+        "en": "Glacier Slipway",
+        "tr": "Buzul Kızağı"
+      },
+      "theme": "world_8",
+      "music": "world_8",
+      "background": "world_8_bg",
+      "tileset": "world_8",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 210,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 13,
+        "y": 11
+      },
+      "powerups": [
+        {
+          "x": 26,
+          "y": 1,
+          "type": "remote"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "crabby",
+          "x": 15,
+          "y": 9
+        },
+        {
+          "type": "crabby",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "type": "pirate_rat",
+          "x": 17,
+          "y": 2
+        },
+        {
+          "type": "pirate_rat",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "type": "pirate_rat",
+          "x": 20,
+          "y": 5
+        },
+        {
+          "type": "iron_crab",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "type": "iron_crab",
+          "x": 13,
+          "y": 1
+        },
+        {
+          "type": "iron_crab",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "type": "iron_crab",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "type": "phantom_captain",
+          "x": 16,
+          "y": 7
+        },
+        {
+          "type": "phantom_captain",
+          "x": 22,
+          "y": 9
+        }
+      ],
+      "starThresholds": [
+        18800,
+        28160,
+        36380
+      ],
+      "grid": [
+        "###############################",
+        "#.......S.S...S.SS..S...SSS...#",
+        "#.#.#.#S#.#.#.#S#.#.#.#S#.#S#S#",
+        "#.SS.....S..SS.S....SS..S..S.S#",
+        "#S#.#.#.#S#S#S#S#.#S#S#S#.#.#.#",
+        "#.S.SS.....S......S..SS.S..SS.#",
+        "#.#.#.#.#.#.#S#.#.#.#S#.#.#S#.#",
+        "#SSS..S...S.SSSS..S...S..SSSS.#",
+        "#.#S#.#.#.#.#.#S#.#S#.#.#S#S#S#",
+        "#.....S.S....S..SS.S...S...SS.#",
+        "#S#.#.#.#.#.#S#.#S#.#.#S#S#S#S#",
+        "#.S..SS.SSSS.S.S.SSS....S.SSSS#",
+        "###############################"
+      ]
+    },
+    {
+      "id": 38,
+      "world": 8,
+      "stage": 3,
+      "title": {
+        "en": "Icebreaker Basin",
+        "tr": "Buzkıran Havuzu"
+      },
+      "theme": "world_8",
+      "music": "world_8",
+      "background": "world_8_bg",
+      "tileset": "world_8",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 210,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 9,
+        "y": 5
+      },
+      "powerups": [
+        {
+          "x": 11,
+          "y": 6,
+          "type": "fire_up"
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "type": "extra_life"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "sea_ghost",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "type": "sea_ghost",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "type": "sea_ghost",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 25,
+          "y": 6
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 14,
+          "y": 11
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 11,
+          "y": 10
+        },
+        {
+          "type": "iron_crab",
+          "x": 17,
+          "y": 6
+        },
+        {
+          "type": "iron_crab",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "type": "iron_crab",
+          "x": 27,
+          "y": 7
+        },
+        {
+          "type": "iron_crab",
+          "x": 12,
+          "y": 1
+        },
+        {
+          "type": "phantom_captain",
+          "x": 20,
+          "y": 1
+        },
+        {
+          "type": "phantom_captain",
+          "x": 17,
+          "y": 9
+        }
+      ],
+      "starThresholds": [
+        20800,
+        31060,
+        40080
+      ],
+      "grid": [
+        "###############################",
+        "#....S..SS...SSS.SS..S..SS.S..#",
+        "#.#.#.#S#.#.#S#.#S#.#.#.#S#.#.#",
+        "#.SSS..S.S..SS..S......S.S.S.S#",
+        "#.#.#.#S#.#S#.#.#S#.#S#S#S#.#.#",
+        "#S...S.S.SSS.....SS..S.S....SS#",
+        "#S#.#.#S#S#S#.#S#.#S#S#.#.#S#S#",
+        "#S..S.S....SSS.....S.SSS.SS.SS#",
+        "#.#.#S#S#S#S#.#S#.#S#.#.#.#.#.#",
+        "#........S.....S....SS.S.SSS.S#",
+        "#.#.#.#.#S#.#.#S#.#.#.#S#.#.#S#",
+        "#.S..SSS..S....SSSS..S.S..S...#",
+        "###############################"
+      ]
+    },
+    {
+      "id": 39,
+      "world": 8,
+      "stage": 4,
+      "title": {
+        "en": "Blizzard Pier",
+        "tr": "Tipi İskelesi"
+      },
+      "theme": "world_8",
+      "music": "world_8",
+      "background": "world_8_bg",
+      "tileset": "world_8",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 210,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 23,
+        "y": 6
+      },
+      "powerups": [
+        {
+          "x": 5,
+          "y": 5,
+          "type": "wall_pass"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "barrel_bandit",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 21,
+          "y": 6
+        },
+        {
+          "type": "pirate_rat",
+          "x": 20,
+          "y": 11
+        },
+        {
+          "type": "pirate_rat",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "type": "pirate_rat",
+          "x": 14,
+          "y": 7
+        },
+        {
+          "type": "iron_crab",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "type": "iron_crab",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "type": "iron_crab",
+          "x": 29,
+          "y": 8
+        },
+        {
+          "type": "iron_crab",
+          "x": 13,
+          "y": 5
+        },
+        {
+          "type": "phantom_captain",
+          "x": 26,
+          "y": 3
+        },
+        {
+          "type": "phantom_captain",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "type": "phantom_captain",
+          "x": 24,
+          "y": 7
+        }
+      ],
+      "starThresholds": [
+        23200,
+        34540,
+        44520
+      ],
+      "grid": [
+        "###############################",
+        "#.....SSSSS.SS..S..SSSS..SS...#",
+        "#.#S#.#S#S#.#.#S#.#.#.#.#S#S#.#",
+        "#..SSSSS..SS..S.....S.S......S#",
+        "#S#S#..S#.#.#S#.#.#S#S#.#S#S#.#",
+        "#S...S..SSS.S....S.S....S.SS..#",
+        "#S#.#S#.#.#.#S#S#S#S#.#S#S#S#S#",
+        "#.S.S.S...SS....S....SSS.SSS.S#",
+        "#.#.#S#.#.#.#.#.#S#.#.#...#S#.#",
+        "#......SS....S..S....SSS..S.S.#",
+        "#.#.#S#.#.#.#.#S#S#S#S#.#.#.#.#",
+        "#..S...SS...S..S.SS..S.SSS.S..#",
+        "###############################"
+      ]
+    },
+    {
+      "id": 40,
+      "world": 8,
+      "stage": 5,
+      "title": {
+        "en": "Polar Lighthouse",
+        "tr": "Kutup Feneri"
+      },
+      "theme": "world_8",
+      "music": "world_8",
+      "background": "world_8_bg",
+      "tileset": "world_8",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 210,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 2,
+        "y": 9
+      },
+      "powerups": [
+        {
+          "x": 28,
+          "y": 7,
+          "type": "speed_up"
+        },
+        {
+          "x": 13,
+          "y": 5,
+          "type": "treasure"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "octo_sneaker",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 17,
+          "y": 5
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "type": "sea_ghost",
+          "x": 15,
+          "y": 2
+        },
+        {
+          "type": "sea_ghost",
+          "x": 7,
+          "y": 11
+        },
+        {
+          "type": "iron_crab",
+          "x": 27,
+          "y": 8
+        },
+        {
+          "type": "iron_crab",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "type": "iron_crab",
+          "x": 11,
+          "y": 11
+        },
+        {
+          "type": "iron_crab",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "type": "phantom_captain",
+          "x": 19,
+          "y": 1
+        },
+        {
+          "type": "phantom_captain",
+          "x": 29,
+          "y": 7
+        },
+        {
+          "type": "phantom_captain",
+          "x": 14,
+          "y": 5
+        }
+      ],
+      "starThresholds": [
+        23800,
+        35410,
+        45630
+      ],
+      "grid": [
+        "###############################",
+        "#......SSSSSSS...SS.....S.....#",
+        "#.#.#S#S#.#.#.#.#S#.#.#.#.#S#.#",
+        "#.SSSS....S...SS.SSS.SS....S..#",
+        "#.#S#S#S#.#.#.#.#S#S#S#.#S#.#S#",
+        "#....SS..SSSSS.......S..SS....#",
+        "#S#.#.#SSS#.#.#.#S#S#.S.#.#.#S#",
+        "#SSS..S..S..SSS.S..SSSSSSSS.S.#",
+        "#.#.#.#.#S#.#.#.#S#.#S#.#S#.#.#",
+        "#.SS.SS.S.S.SSS...SSSS..SS....#",
+        "#.#S#.#.#.#S#.#S#S#.#S#S#.#S#.#",
+        "#.S...S..S.....SS...S.........#",
+        "###############################"
+      ]
+    },
+    {
+      "id": 41,
+      "world": 9,
+      "stage": 1,
+      "title": {
+        "en": "Iron Drydock",
+        "tr": "Demir Kuru Havuz"
+      },
+      "theme": "world_9",
+      "music": "world_9",
+      "background": "world_9_bg",
+      "tileset": "world_9",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 220,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 8,
+        "y": 5
+      },
+      "powerups": [
+        {
+          "x": 5,
+          "y": 10,
+          "type": "bomb_pass"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "pirate_rat",
+          "x": 14,
+          "y": 1
+        },
+        {
+          "type": "pirate_rat",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "type": "pirate_rat",
+          "x": 18,
+          "y": 3
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 25,
+          "y": 5
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 25,
+          "y": 2
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 16,
+          "y": 9
+        },
+        {
+          "type": "iron_crab",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "type": "iron_crab",
+          "x": 28,
+          "y": 3
+        },
+        {
+          "type": "iron_crab",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "type": "iron_crab",
+          "x": 4,
+          "y": 11
+        },
+        {
+          "type": "phantom_captain",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "type": "phantom_captain",
+          "x": 22,
+          "y": 7
+        }
+      ],
+      "starThresholds": [
+        20200,
+        30190,
+        38970
+      ],
+      "grid": [
+        "###############################",
+        "#.......SSSSS..SS...S..SS..S.S#",
+        "#.#.#.#S#S#.#.#S#.#.#S#.#.#S#.#",
+        "#......S....S.S......S.SS.S...#",
+        "#.#.#S#.#.#.#.#S#.#S#.#.#.#.#S#",
+        "#S......S..SSSS..S.SS..SS..S..#",
+        "#.#S#S#S#S#.#S#S#S#.#.#S#.#.#.#",
+        "#SS...S...S..S.S.S.SS..SS.S...#",
+        "#S#S#.#S#S#S#S#.#.#.#S#.#.#.#.#",
+        "#..S......SSS.SS..S...SS..S.SS#",
+        "#S#S#S#.#S#.#S#.#.#.#S#S#.#.#S#",
+        "#SS..SS..S.SS..S..SS..S..S.SSS#",
+        "###############################"
+      ]
+    },
+    {
+      "id": 42,
+      "world": 9,
+      "stage": 2,
+      "title": {
+        "en": "Riveted Foundry",
+        "tr": "Perçinli Dökümhane"
+      },
+      "theme": "world_9",
+      "music": "world_9",
+      "background": "world_9_bg",
+      "tileset": "world_9",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 220,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 25,
+        "y": 9
+      },
+      "powerups": [
+        {
+          "x": 11,
+          "y": 9,
+          "type": "remote"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "barrel_bandit",
+          "x": 27,
+          "y": 1
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 27,
+          "y": 8
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 17,
+          "y": 3
+        },
+        {
+          "type": "sea_ghost",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "type": "sea_ghost",
+          "x": 19,
+          "y": 5
+        },
+        {
+          "type": "sea_ghost",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "type": "iron_crab",
+          "x": 13,
+          "y": 10
+        },
+        {
+          "type": "iron_crab",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "type": "iron_crab",
+          "x": 16,
+          "y": 5
+        },
+        {
+          "type": "iron_crab",
+          "x": 28,
+          "y": 11
+        },
+        {
+          "type": "phantom_captain",
+          "x": 27,
+          "y": 4
+        },
+        {
+          "type": "phantom_captain",
+          "x": 19,
+          "y": 8
+        },
+        {
+          "type": "phantom_captain",
+          "x": 13,
+          "y": 4
+        }
+      ],
+      "starThresholds": [
+        24200,
+        35990,
+        46370
+      ],
+      "grid": [
+        "###############################",
+        "#...SS.......S.S.S.S.SSS..S.S.#",
+        "#.#S#.#.#.#S#.#.#S#S#S#S#.#.#.#",
+        "#....S...S.S..S........S..S...#",
+        "#.#.#.#.#S#.#.#S#S#S#S#S#S#.#.#",
+        "#..S....SSS.......S..SS.S.SSSS#",
+        "#.#.#S#.#.#S#S#.#.#.#.#S#.#S#S#",
+        "#SSSS.S..SS.SS.S.S..S..S.SS...#",
+        "#.#.#.#.#.#S#.#S#.#.#S#S#.#.#.#",
+        "#..SSS.S..SS.S...SSS...S.S.SS.#",
+        "#.#.#S#S#.#S#.#S#S#S#S#.#.#.#.#",
+        "#.SSSS...SSSS.SS.S...SSS..S...#",
+        "###############################"
+      ]
+    },
+    {
+      "id": 43,
+      "world": 9,
+      "stage": 3,
+      "title": {
+        "en": "Crane Walkway",
+        "tr": "Vinç Yürüyüş Yolu"
+      },
+      "theme": "world_9",
+      "music": "world_9",
+      "background": "world_9_bg",
+      "tileset": "world_9",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 220,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 15,
+        "y": 3
+      },
+      "powerups": [
+        {
+          "x": 28,
+          "y": 9,
+          "type": "flame_pass"
+        },
+        {
+          "x": 12,
+          "y": 9,
+          "type": "spinach"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "pirate_rat",
+          "x": 23,
+          "y": 7
+        },
+        {
+          "type": "pirate_rat",
+          "x": 29,
+          "y": 4
+        },
+        {
+          "type": "pirate_rat",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "type": "sea_ghost",
+          "x": 17,
+          "y": 4
+        },
+        {
+          "type": "sea_ghost",
+          "x": 18,
+          "y": 7
+        },
+        {
+          "type": "iron_crab",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "type": "iron_crab",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "type": "iron_crab",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "type": "iron_crab",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "type": "iron_crab",
+          "x": 23,
+          "y": 3
+        },
+        {
+          "type": "phantom_captain",
+          "x": 24,
+          "y": 5
+        },
+        {
+          "type": "phantom_captain",
+          "x": 13,
+          "y": 1
+        },
+        {
+          "type": "phantom_captain",
+          "x": 12,
+          "y": 11
+        }
+      ],
+      "starThresholds": [
+        26400,
+        39180,
+        50440
+      ],
+      "grid": [
+        "###############################",
+        "#...S..SSSS...SS....S..S..SS..#",
+        "#.#.#.#.#.#S#.#.#S#.#.#.#S#.#S#",
+        "#.SSS...S.S..S.S.SS.S.S......S#",
+        "#.#.#S.S#.#.#.#S#.#S#S#.#.#S#.#",
+        "#S..S.S.SS..S.SS...S.SS..SS...#",
+        "#.#S#S#.#.#.#S#S#S#.#.#.#S#.#S#",
+        "#.S......S.....S....SS...S...S#",
+        "#S#.#S#.#S#.#.#.#.#S#.#S.S#S#.#",
+        "#.SSS...SSS.S.S...S..S..S.S.SS#",
+        "#S#S#.#.#.#.#.#S#S#S#S#S#.#.#S#",
+        "#...S.SS.....SSSSS.S...SSSSSSS#",
+        "###############################"
+      ]
+    },
+    {
+      "id": 44,
+      "world": 9,
+      "stage": 4,
+      "title": {
+        "en": "Turbine Yard",
+        "tr": "Türbin Sahası"
+      },
+      "theme": "world_9",
+      "music": "world_9",
+      "background": "world_9_bg",
+      "tileset": "world_9",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 220,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 17,
+        "y": 5
+      },
+      "powerups": [
+        {
+          "x": 17,
+          "y": 9,
+          "type": "wall_pass"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "octo_sneaker",
+          "x": 25,
+          "y": 6
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 15,
+          "y": 6
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 20,
+          "y": 5
+        },
+        {
+          "type": "pirate_rat",
+          "x": 15,
+          "y": 2
+        },
+        {
+          "type": "pirate_rat",
+          "x": 12,
+          "y": 9
+        },
+        {
+          "type": "iron_crab",
+          "x": 19,
+          "y": 7
+        },
+        {
+          "type": "iron_crab",
+          "x": 19,
+          "y": 1
+        },
+        {
+          "type": "iron_crab",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "type": "iron_crab",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "type": "iron_crab",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "type": "phantom_captain",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "type": "phantom_captain",
+          "x": 17,
+          "y": 11
+        },
+        {
+          "type": "phantom_captain",
+          "x": 21,
+          "y": 2
+        }
+      ],
+      "starThresholds": [
+        25400,
+        37730,
+        48590
+      ],
+      "grid": [
+        "###############################",
+        "#...SSSS.....S..S.S...S.SSS.SS#",
+        "#.#S#.#.#.#.#.#.#.#.#.#.#S#S#S#",
+        "#....SS...S..SS..S.....S.S....#",
+        "#.#.#S#.#S#.#.#.#.#.#.#.#S#.#S#",
+        "#....SSS..S.S....SSS..S.S...S.#",
+        "#.#S#.#SS.#S#.#.#S#.#S.S#.#S#.#",
+        "#S.S..SS.S.S...S....SS....S..S#",
+        "#S#.#S#.#S#.#.#.#S#.#S#.#.#S#S#",
+        "#SS..SS..S.S...SSSSS.S.SSS....#",
+        "#.#.#S#.#S#.#S#S#.#.#.#S#S#S#S#",
+        "#S.SSSS.S...SSS.S.S..S..S..SSS#",
+        "###############################"
+      ]
+    },
+    {
+      "id": 45,
+      "world": 9,
+      "stage": 5,
+      "title": {
+        "en": "Steel Dreadnought",
+        "tr": "Çelik Zırhlı"
+      },
+      "theme": "world_9",
+      "music": "world_9",
+      "background": "world_9_bg",
+      "tileset": "world_9",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 220,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 16,
+        "y": 11
+      },
+      "powerups": [
+        {
+          "x": 9,
+          "y": 11,
+          "type": "spinach"
+        },
+        {
+          "x": 26,
+          "y": 3,
+          "type": "extra_life"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "sea_ghost",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "type": "sea_ghost",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "type": "sea_ghost",
+          "x": 20,
+          "y": 3
+        },
+        {
+          "type": "iron_crab",
+          "x": 29,
+          "y": 7
+        },
+        {
+          "type": "iron_crab",
+          "x": 11,
+          "y": 10
+        },
+        {
+          "type": "iron_crab",
+          "x": 17,
+          "y": 7
+        },
+        {
+          "type": "iron_crab",
+          "x": 23,
+          "y": 10
+        },
+        {
+          "type": "iron_crab",
+          "x": 23,
+          "y": 5
+        },
+        {
+          "type": "phantom_captain",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "type": "phantom_captain",
+          "x": 13,
+          "y": 1
+        },
+        {
+          "type": "phantom_captain",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "type": "phantom_captain",
+          "x": 13,
+          "y": 8
+        }
+      ],
+      "starThresholds": [
+        29000,
+        42950,
+        55250
+      ],
+      "grid": [
+        "###############################",
+        "#....S.SSS.SS..........SSS.S..#",
+        "#.#.#.#.#.#S#.#S#.#.#S#S#S#.#.#",
+        "#..S......SS.SSS......S..SS...#",
+        "#.#S#.#.#S#.#SSS#S#.#S#.#S#S#.#",
+        "#S.S.SS.SSS..S.SSSS..S....SS..#",
+        "#S#S#.#S#.#S#.#.#S#.#S#.#S#S#.#",
+        "#SS..S.SS.S...S.S..S.SS.SS.S..#",
+        "#S#.#S#.#S#S#...#.#.#.#S#S#S#S#",
+        "#...S...S.S......S...S...S....#",
+        "#.#.#.#S#.#.#.#.#S#.#.#.#S#.#S#",
+        "#.SSS.SSSS.SS.SSSS.S..S...SS.S#",
+        "###############################"
+      ]
+    },
+    {
+      "id": 46,
+      "world": 10,
+      "stage": 1,
+      "title": {
+        "en": "Outer Ramparts",
+        "tr": "Dış Surlar"
+      },
+      "theme": "world_10",
+      "music": "world_10",
+      "background": "world_10_bg",
+      "tileset": "world_10",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 220,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 1,
+        "y": 9
+      },
+      "powerups": [
+        {
+          "x": 14,
+          "y": 7,
+          "type": "fire_up"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "pirate_rat",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "type": "pirate_rat",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "type": "pirate_rat",
+          "x": 27,
+          "y": 11
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 19,
+          "y": 3
+        },
+        {
+          "type": "iron_crab",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "type": "iron_crab",
+          "x": 24,
+          "y": 5
+        },
+        {
+          "type": "iron_crab",
+          "x": 25,
+          "y": 8
+        },
+        {
+          "type": "iron_crab",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "type": "iron_crab",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "type": "phantom_captain",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "type": "phantom_captain",
+          "x": 13,
+          "y": 11
+        },
+        {
+          "type": "phantom_captain",
+          "x": 3,
+          "y": 10
+        }
+      ],
+      "starThresholds": [
+        25600,
+        38020,
+        48960
+      ],
+      "grid": [
+        "###############################",
+        "#...SS.S....SS.S..S..S.S.SSSSS#",
+        "#.#S#.#S#.#.#S#.#.#.#S#S#.#S#.#",
+        "#..S..SS..S.SS....S.SS.S.SS.SS#",
+        "#.#S#.#.#S#.#S#S#S#.#S#.#S#.#S#",
+        "#..SS....S.SSSSS.SS.SSS...S..S#",
+        "#S#S#.#.#.#S#S#.#S#S#.#.#.#.#S#",
+        "#.SS.SS.......S.S...SS.S....S.#",
+        "#.#.#.#.#.#.#S#S#S#S#.#S#.#.#S#",
+        "#SSSS.S....S.S.....S.....SS...#",
+        "#S#.#S#S#.#S#.#.#S#.#S#.#S#.#.#",
+        "#.....S....S....S..SSSSS..S...#",
+        "###############################"
+      ]
+    },
+    {
+      "id": 47,
+      "world": 10,
+      "stage": 2,
+      "title": {
+        "en": "Cannon Bastion",
+        "tr": "Topçu Burcu"
+      },
+      "theme": "world_10",
+      "music": "world_10",
+      "background": "world_10_bg",
+      "tileset": "world_10",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 220,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 15,
+        "y": 11
+      },
+      "powerups": [
+        {
+          "x": 24,
+          "y": 9,
+          "type": "bomb_up"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "sea_ghost",
+          "x": 16,
+          "y": 5
+        },
+        {
+          "type": "sea_ghost",
+          "x": 23,
+          "y": 7
+        },
+        {
+          "type": "sea_ghost",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "type": "pirate_rat",
+          "x": 21,
+          "y": 5
+        },
+        {
+          "type": "pirate_rat",
+          "x": 16,
+          "y": 11
+        },
+        {
+          "type": "iron_crab",
+          "x": 14,
+          "y": 7
+        },
+        {
+          "type": "iron_crab",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "type": "iron_crab",
+          "x": 20,
+          "y": 9
+        },
+        {
+          "type": "iron_crab",
+          "x": 13,
+          "y": 3
+        },
+        {
+          "type": "iron_crab",
+          "x": 25,
+          "y": 2
+        },
+        {
+          "type": "phantom_captain",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "type": "phantom_captain",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "type": "phantom_captain",
+          "x": 24,
+          "y": 5
+        },
+        {
+          "type": "phantom_captain",
+          "x": 10,
+          "y": 7
+        }
+      ],
+      "starThresholds": [
+        30600,
+        45270,
+        58210
+      ],
+      "grid": [
+        "###############################",
+        "#......S...S.SSS.S.S.SSSS.SSS.#",
+        "#.#.#.#.#.#.#.#.#.#S#.#S#.#S#.#",
+        "#.SS.SS..S.S....SS.SSS.S.S...S#",
+        "#S#S#..S#.#S#S#.#.#.#S#.#.#.#.#",
+        "#S.....SS..S..S....S.....S.S.S#",
+        "#.#.#.#S#S#S#.#.#S#.#S#.#.#S#.#",
+        "#SS...S..S...S..S.S..S..S.S.SS#",
+        "#.#.#.#.#S#S#.#.#S#.#.#...#S#.#",
+        "#..S.S.S.SSSSS.SSS.S..SSSSSSS.#",
+        "#S#.#S#.#S#.#S#.#.#S#S#S#.#.#.#",
+        "#S...S..SSSSSSSS..SSS.........#",
+        "###############################"
+      ]
+    },
+    {
+      "id": 48,
+      "world": 10,
+      "stage": 3,
+      "title": {
+        "en": "Powder Magazine",
+        "tr": "Barut Deposu"
+      },
+      "theme": "world_10",
+      "music": "world_10",
+      "background": "world_10_bg",
+      "tileset": "world_10",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 220,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 10,
+        "y": 11
+      },
+      "powerups": [
+        {
+          "x": 8,
+          "y": 5,
+          "type": "remote"
+        },
+        {
+          "x": 9,
+          "y": 7,
+          "type": "treasure"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "octo_sneaker",
+          "x": 15,
+          "y": 5
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 18,
+          "y": 5
+        },
+        {
+          "type": "sea_ghost",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "type": "sea_ghost",
+          "x": 21,
+          "y": 2
+        },
+        {
+          "type": "iron_crab",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "type": "iron_crab",
+          "x": 27,
+          "y": 5
+        },
+        {
+          "type": "iron_crab",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "type": "iron_crab",
+          "x": 21,
+          "y": 9
+        },
+        {
+          "type": "iron_crab",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "type": "phantom_captain",
+          "x": 29,
+          "y": 6
+        },
+        {
+          "type": "phantom_captain",
+          "x": 12,
+          "y": 11
+        },
+        {
+          "type": "phantom_captain",
+          "x": 24,
+          "y": 1
+        },
+        {
+          "type": "phantom_captain",
+          "x": 18,
+          "y": 11
+        },
+        {
+          "type": "phantom_captain",
+          "x": 11,
+          "y": 7
+        }
+      ],
+      "starThresholds": [
+        33200,
+        49040,
+        63020
+      ],
+      "grid": [
+        "###############################",
+        "#......S.SS.SSS...S...S...SSS.#",
+        "#.#.#S#.#.#.#S#.#S#S#.#.#.#.#S#",
+        "#.SS.S....S..SSS.S.S..S.SS.SSS#",
+        "#S#.#S#.#.#S#.#.#S#S#.#S#S#.#.#",
+        "#.SSS...S.S...S.S....S...SS.S.#",
+        "#.#.#.#.S.#S#.#.#.#S#..S#S#.#.#",
+        "#S...SSSSS...SS.SSSSS.SS...S..#",
+        "#.#S#.#.#.#.#.#.#S#.#.#S#.#S#.#",
+        "#S.S..SS..S.SS.S.SSSS.SS.SS.SS#",
+        "#S#.#.#.#S#S#S#S#.#S#.#.#.#S#.#",
+        "#SS...SS..S..SS........S..S...#",
+        "###############################"
+      ]
+    },
+    {
+      "id": 49,
+      "world": 10,
+      "stage": 4,
+      "title": {
+        "en": "Admiral's Keep",
+        "tr": "Amiral Kalesi"
+      },
+      "theme": "world_10",
+      "music": "world_10",
+      "background": "world_10_bg",
+      "tileset": "world_10",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 220,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 22,
+        "y": 7
+      },
+      "powerups": [
+        {
+          "x": 18,
+          "y": 9,
+          "type": "flame_pass"
+        },
+        {
+          "x": 11,
+          "y": 1,
+          "type": "spinach"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "pirate_rat",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "type": "pirate_rat",
+          "x": 29,
+          "y": 5
+        },
+        {
+          "type": "sea_ghost",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "type": "sea_ghost",
+          "x": 27,
+          "y": 3
+        },
+        {
+          "type": "iron_crab",
+          "x": 25,
+          "y": 5
+        },
+        {
+          "type": "iron_crab",
+          "x": 29,
+          "y": 10
+        },
+        {
+          "type": "iron_crab",
+          "x": 23,
+          "y": 4
+        },
+        {
+          "type": "iron_crab",
+          "x": 19,
+          "y": 9
+        },
+        {
+          "type": "iron_crab",
+          "x": 15,
+          "y": 5
+        },
+        {
+          "type": "iron_crab",
+          "x": 12,
+          "y": 11
+        },
+        {
+          "type": "phantom_captain",
+          "x": 3,
+          "y": 11
+        },
+        {
+          "type": "phantom_captain",
+          "x": 18,
+          "y": 7
+        },
+        {
+          "type": "phantom_captain",
+          "x": 15,
+          "y": 9
+        },
+        {
+          "type": "phantom_captain",
+          "x": 24,
+          "y": 1
+        }
+      ],
+      "starThresholds": [
+        31600,
+        46720,
+        60060
+      ],
+      "grid": [
+        "###############################",
+        "#.....SS...S..SSSS.SS.....S..S#",
+        "#.#S#.#.#.#S#S#S#S#.#S#.#.#.#S#",
+        "#.S..S......S..S.S...SSS.SS..S#",
+        "#.#.#S#S#S#S#...#.#.#.#.#.#S#S#",
+        "#S..S.SSS..SS...SSSS.SS.S.....#",
+        "#S#S#S#.#.#S#S#.#.#.#.#S#.#.#.#",
+        "#..SS..S.S..SS.S.S..SSS.......#",
+        "#S#S#.#S#.#S#S..#.#S#S#S#S#S#.#",
+        "#.....S.SS.SS...SSS.SS.SSS.S.S#",
+        "#S#.#S#.#.#S#.#S#S#.#.#S#.#S#.#",
+        "#S..S.....S......SSSSSSSS.....#",
+        "###############################"
+      ]
+    },
+    {
+      "id": 50,
+      "world": 10,
+      "stage": 5,
+      "title": {
+        "en": "Captain's Final Stand",
+        "tr": "Kaptanın Son Direnişi"
+      },
+      "theme": "world_10",
+      "music": "world_10",
+      "background": "world_10_bg",
+      "tileset": "world_10",
+      "width": 31,
+      "height": 13,
+      "timeLimit": 220,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "exit": {
+        "x": 25,
+        "y": 7
+      },
+      "powerups": [
+        {
+          "x": 11,
+          "y": 9,
+          "type": "spinach"
+        },
+        {
+          "x": 17,
+          "y": 8,
+          "type": "extra_life"
+        }
+      ],
+      "enemies": [
+        {
+          "type": "sea_ghost",
+          "x": 17,
+          "y": 10
+        },
+        {
+          "type": "sea_ghost",
+          "x": 23,
+          "y": 4
+        },
+        {
+          "type": "iron_crab",
+          "x": 26,
+          "y": 1
+        },
+        {
+          "type": "iron_crab",
+          "x": 26,
+          "y": 9
+        },
+        {
+          "type": "iron_crab",
+          "x": 21,
+          "y": 6
+        },
+        {
+          "type": "iron_crab",
+          "x": 21,
+          "y": 3
+        },
+        {
+          "type": "iron_crab",
+          "x": 29,
+          "y": 8
+        },
+        {
+          "type": "iron_crab",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "type": "phantom_captain",
+          "x": 16,
+          "y": 7
+        },
+        {
+          "type": "phantom_captain",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "type": "phantom_captain",
+          "x": 29,
+          "y": 2
+        },
+        {
+          "type": "phantom_captain",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "type": "phantom_captain",
+          "x": 2,
+          "y": 11
+        },
+        {
+          "type": "phantom_captain",
+          "x": 25,
+          "y": 3
+        }
+      ],
+      "starThresholds": [
+        38000,
+        56000,
+        71900
+      ],
+      "grid": [
+        "###############################",
+        "#....SS.SSSSSS.....S.SS.S.....#",
+        "#.#S#S#.#.#S#S#.#S#.#.#.#.#.#.#",
+        "#..S..S.....S..S.SS....S..S.SS#",
+        "#S#.#S#.#.#.#S#S#S#S#.#.#S#S#S#",
+        "#.SSS...SSSSS.S.S.....S.SS.S..#",
+        "#S#S#S#S#.#.#.#.#.#.#.#S#S#.#.#",
+        "#S..SSSSSSS...S..SS....S.SS.S.#",
+        "#S#.#S#.#.#S#S#.#S#S#.#.#.#S#.#",
+        "#......S.SSS...SSS.SSSSS...S..#",
+        "#.#.#S#.#.#.#S#.#.#S#.#.#.#S#S#",
+        "#S...SSS..S..SS.S...S..SS..S.S#",
+        "###############################"
+      ]
+    }
+  ],
+  "bonusStages": [
+    {
+      "id": "bonus_1",
+      "afterLevel": 5,
+      "world": 1,
+      "title": {
+        "en": "World 1 Treasure Bonus!",
+        "tr": "Dünya 1 Hazine Bonusu!"
+      },
+      "theme": "bonus_world",
+      "music": "bonus",
+      "background": "bonus_bg",
+      "tileset": "bonus_world",
+      "width": 19,
+      "height": 13,
+      "timeLimit": 35,
+      "isBonus": true,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "enemyTypes": [
+        "jelly_jumper",
+        "crabby"
+      ],
+      "maxSimultaneousEnemies": 10,
+      "enemies": [
+        {
+          "type": "jelly_jumper",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "type": "crabby",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "type": "jelly_jumper",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "type": "crabby",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "type": "jelly_jumper",
+          "x": 7,
+          "y": 11
+        },
+        {
+          "type": "crabby",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "type": "jelly_jumper",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "type": "crabby",
+          "x": 15,
+          "y": 9
+        },
+        {
+          "type": "jelly_jumper",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "type": "crabby",
+          "x": 12,
+          "y": 6
+        }
+      ],
+      "grid": [
+        "###################",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "#.#.#...#.....#.#.#",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "###################"
+      ]
+    },
+    {
+      "id": "bonus_2",
+      "afterLevel": 10,
+      "world": 2,
+      "title": {
+        "en": "World 2 Treasure Bonus!",
+        "tr": "Dünya 2 Hazine Bonusu!"
+      },
+      "theme": "bonus_world",
+      "music": "bonus",
+      "background": "bonus_bg",
+      "tileset": "bonus_world",
+      "width": 19,
+      "height": 13,
+      "timeLimit": 35,
+      "isBonus": true,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "enemyTypes": [
+        "crabby",
+        "barrel_bandit"
+      ],
+      "maxSimultaneousEnemies": 11,
+      "enemies": [
+        {
+          "type": "crabby",
+          "x": 16,
+          "y": 3
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "type": "crabby",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "type": "crabby",
+          "x": 2,
+          "y": 11
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "type": "crabby",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "type": "crabby",
+          "x": 16,
+          "y": 11
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 6,
+          "y": 1
+        }
+      ],
+      "grid": [
+        "###################",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "#.#.#...#.....#.#.#",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "###################"
+      ]
+    },
+    {
+      "id": "bonus_3",
+      "afterLevel": 15,
+      "world": 3,
+      "title": {
+        "en": "World 3 Treasure Bonus!",
+        "tr": "Dünya 3 Hazine Bonusu!"
+      },
+      "theme": "bonus_world",
+      "music": "bonus",
+      "background": "bonus_bg",
+      "tileset": "bonus_world",
+      "width": 19,
+      "height": 13,
+      "timeLimit": 35,
+      "isBonus": true,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "enemyTypes": [
+        "barrel_bandit",
+        "sea_ghost"
+      ],
+      "maxSimultaneousEnemies": 11,
+      "enemies": [
+        {
+          "type": "barrel_bandit",
+          "x": 9,
+          "y": 11
+        },
+        {
+          "type": "sea_ghost",
+          "x": 12,
+          "y": 9
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "type": "sea_ghost",
+          "x": 17,
+          "y": 10
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 11,
+          "y": 10
+        },
+        {
+          "type": "sea_ghost",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 15,
+          "y": 5
+        },
+        {
+          "type": "sea_ghost",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "type": "sea_ghost",
+          "x": 3,
+          "y": 5
+        }
+      ],
+      "grid": [
+        "###################",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "#.#.#...#.....#.#.#",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "###################"
+      ]
+    },
+    {
+      "id": "bonus_4",
+      "afterLevel": 20,
+      "world": 4,
+      "title": {
+        "en": "World 4 Treasure Bonus!",
+        "tr": "Dünya 4 Hazine Bonusu!"
+      },
+      "theme": "bonus_world",
+      "music": "bonus",
+      "background": "bonus_bg",
+      "tileset": "bonus_world",
+      "width": 19,
+      "height": 13,
+      "timeLimit": 35,
+      "isBonus": true,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "enemyTypes": [
+        "barrel_bandit",
+        "pirate_rat"
+      ],
+      "maxSimultaneousEnemies": 12,
+      "enemies": [
+        {
+          "type": "barrel_bandit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "type": "pirate_rat",
+          "x": 17,
+          "y": 1
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "type": "pirate_rat",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 17,
+          "y": 4
+        },
+        {
+          "type": "pirate_rat",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 12,
+          "y": 1
+        },
+        {
+          "type": "pirate_rat",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "type": "barrel_bandit",
+          "x": 15,
+          "y": 9
+        },
+        {
+          "type": "pirate_rat",
+          "x": 8,
+          "y": 5
+        }
+      ],
+      "grid": [
+        "###################",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "#.#.#...#.....#.#.#",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "###################"
+      ]
+    },
+    {
+      "id": "bonus_5",
+      "afterLevel": 25,
+      "world": 5,
+      "title": {
+        "en": "World 5 Treasure Bonus!",
+        "tr": "Dünya 5 Hazine Bonusu!"
+      },
+      "theme": "bonus_world",
+      "music": "bonus",
+      "background": "bonus_bg",
+      "tileset": "bonus_world",
+      "width": 19,
+      "height": 13,
+      "timeLimit": 35,
+      "isBonus": true,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "enemyTypes": [
+        "octo_sneaker",
+        "pirate_rat"
+      ],
+      "maxSimultaneousEnemies": 12,
+      "enemies": [
+        {
+          "type": "octo_sneaker",
+          "x": 7,
+          "y": 11
+        },
+        {
+          "type": "pirate_rat",
+          "x": 8,
+          "y": 11
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "type": "pirate_rat",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 17,
+          "y": 1
+        },
+        {
+          "type": "pirate_rat",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "type": "pirate_rat",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 2,
+          "y": 11
+        },
+        {
+          "type": "pirate_rat",
+          "x": 3,
+          "y": 5
+        }
+      ],
+      "grid": [
+        "###################",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "#.#.#...#.....#.#.#",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "###################"
+      ]
+    },
+    {
+      "id": "bonus_6",
+      "afterLevel": 30,
+      "world": 6,
+      "title": {
+        "en": "World 6 Treasure Bonus!",
+        "tr": "Dünya 6 Hazine Bonusu!"
+      },
+      "theme": "bonus_world",
+      "music": "bonus",
+      "background": "bonus_bg",
+      "tileset": "bonus_world",
+      "width": 19,
+      "height": 13,
+      "timeLimit": 35,
+      "isBonus": true,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "enemyTypes": [
+        "sea_ghost",
+        "pirate_rat"
+      ],
+      "maxSimultaneousEnemies": 13,
+      "enemies": [
+        {
+          "type": "sea_ghost",
+          "x": 15,
+          "y": 8
+        },
+        {
+          "type": "pirate_rat",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "type": "sea_ghost",
+          "x": 8,
+          "y": 11
+        },
+        {
+          "type": "pirate_rat",
+          "x": 15,
+          "y": 7
+        },
+        {
+          "type": "sea_ghost",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "type": "pirate_rat",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "type": "sea_ghost",
+          "x": 14,
+          "y": 11
+        },
+        {
+          "type": "pirate_rat",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "type": "sea_ghost",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "type": "pirate_rat",
+          "x": 7,
+          "y": 4
+        }
+      ],
+      "grid": [
+        "###################",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "#.#.#...#.....#.#.#",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "###################"
+      ]
+    },
+    {
+      "id": "bonus_7",
+      "afterLevel": 35,
+      "world": 7,
+      "title": {
+        "en": "World 7 Treasure Bonus!",
+        "tr": "Dünya 7 Hazine Bonusu!"
+      },
+      "theme": "bonus_world",
+      "music": "bonus",
+      "background": "bonus_bg",
+      "tileset": "bonus_world",
+      "width": 19,
+      "height": 13,
+      "timeLimit": 35,
+      "isBonus": true,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "enemyTypes": [
+        "sea_ghost",
+        "iron_crab"
+      ],
+      "maxSimultaneousEnemies": 13,
+      "enemies": [
+        {
+          "type": "sea_ghost",
+          "x": 13,
+          "y": 5
+        },
+        {
+          "type": "iron_crab",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "type": "sea_ghost",
+          "x": 15,
+          "y": 4
+        },
+        {
+          "type": "iron_crab",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "type": "sea_ghost",
+          "x": 13,
+          "y": 7
+        },
+        {
+          "type": "iron_crab",
+          "x": 3,
+          "y": 11
+        },
+        {
+          "type": "sea_ghost",
+          "x": 14,
+          "y": 1
+        },
+        {
+          "type": "iron_crab",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "type": "sea_ghost",
+          "x": 1,
+          "y": 11
+        },
+        {
+          "type": "iron_crab",
+          "x": 9,
+          "y": 2
+        }
+      ],
+      "grid": [
+        "###################",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "#.#.#...#.....#.#.#",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "###################"
+      ]
+    },
+    {
+      "id": "bonus_8",
+      "afterLevel": 40,
+      "world": 8,
+      "title": {
+        "en": "World 8 Treasure Bonus!",
+        "tr": "Dünya 8 Hazine Bonusu!"
+      },
+      "theme": "bonus_world",
+      "music": "bonus",
+      "background": "bonus_bg",
+      "tileset": "bonus_world",
+      "width": 19,
+      "height": 13,
+      "timeLimit": 35,
+      "isBonus": true,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "enemyTypes": [
+        "octo_sneaker",
+        "iron_crab"
+      ],
+      "maxSimultaneousEnemies": 14,
+      "enemies": [
+        {
+          "type": "octo_sneaker",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "type": "iron_crab",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "type": "iron_crab",
+          "x": 15,
+          "y": 2
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "type": "iron_crab",
+          "x": 11,
+          "y": 10
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 13,
+          "y": 3
+        },
+        {
+          "type": "iron_crab",
+          "x": 15,
+          "y": 8
+        },
+        {
+          "type": "octo_sneaker",
+          "x": 8,
+          "y": 11
+        },
+        {
+          "type": "iron_crab",
+          "x": 17,
+          "y": 7
+        }
+      ],
+      "grid": [
+        "###################",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "#.#.#...#.....#.#.#",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "###################"
+      ]
+    },
+    {
+      "id": "bonus_9",
+      "afterLevel": 45,
+      "world": 9,
+      "title": {
+        "en": "World 9 Treasure Bonus!",
+        "tr": "Dünya 9 Hazine Bonusu!"
+      },
+      "theme": "bonus_world",
+      "music": "bonus",
+      "background": "bonus_bg",
+      "tileset": "bonus_world",
+      "width": 19,
+      "height": 13,
+      "timeLimit": 35,
+      "isBonus": true,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "enemyTypes": [
+        "iron_crab",
+        "phantom_captain"
+      ],
+      "maxSimultaneousEnemies": 14,
+      "enemies": [
+        {
+          "type": "iron_crab",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "type": "phantom_captain",
+          "x": 10,
+          "y": 11
+        },
+        {
+          "type": "iron_crab",
+          "x": 11,
+          "y": 10
+        },
+        {
+          "type": "phantom_captain",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "type": "iron_crab",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "type": "phantom_captain",
+          "x": 17,
+          "y": 4
+        },
+        {
+          "type": "iron_crab",
+          "x": 13,
+          "y": 3
+        },
+        {
+          "type": "phantom_captain",
+          "x": 15,
+          "y": 1
+        },
+        {
+          "type": "iron_crab",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "type": "phantom_captain",
+          "x": 14,
+          "y": 11
+        }
+      ],
+      "grid": [
+        "###################",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "#.#.#...#.....#.#.#",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "###################"
+      ]
+    },
+    {
+      "id": "bonus_10",
+      "afterLevel": 50,
+      "world": 10,
+      "title": {
+        "en": "World 10 Treasure Bonus!",
+        "tr": "Dünya 10 Hazine Bonusu!"
+      },
+      "theme": "bonus_world",
+      "music": "bonus",
+      "background": "bonus_bg",
+      "tileset": "bonus_world",
+      "width": 19,
+      "height": 13,
+      "timeLimit": 35,
+      "isBonus": true,
+      "playerSpawn": {
+        "x": 1,
+        "y": 1
+      },
+      "enemyTypes": [
+        "iron_crab",
+        "phantom_captain"
+      ],
+      "maxSimultaneousEnemies": 14,
+      "enemies": [
+        {
+          "type": "iron_crab",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "type": "phantom_captain",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "type": "iron_crab",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "type": "phantom_captain",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "type": "iron_crab",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "type": "phantom_captain",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "type": "iron_crab",
+          "x": 16,
+          "y": 9
+        },
+        {
+          "type": "phantom_captain",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "type": "iron_crab",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "type": "phantom_captain",
+          "x": 7,
+          "y": 5
+        }
+      ],
+      "grid": [
+        "###################",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "#.#.#...#.....#.#.#",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "#.#.#.#.#.#.#.#.#.#",
+        "#.................#",
+        "###################"
+      ]
+    }
+  ]
+}
