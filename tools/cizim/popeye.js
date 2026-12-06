@@ -19,6 +19,17 @@
 
   // ================= KAFA =================
   /** (0,0) kafa merkezi. o: { gorunum: 'on'|'arka'|'yan', ifade, pipo, duman, sapkaDy } — yan görünüm sola bakar */
+  /** Şeffaf sabun baloncuğu */
+  function baloncuk(ctx, x, y, r) {
+    ctx.save();
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+    const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r);
+    g.addColorStop(0, 'rgba(255,255,255,0.15)'); g.addColorStop(0.75, 'rgba(170,225,255,0.35)'); g.addColorStop(1, 'rgba(200,170,255,0.7)');
+    ctx.fillStyle = g; ctx.fill();
+    ctx.lineWidth = Math.max(0.6, r * 0.28); ctx.strokeStyle = 'rgba(70,120,190,0.85)'; ctx.stroke();
+    ctx.beginPath(); ctx.arc(x - r * 0.35, y - r * 0.35, r * 0.28, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.95)'; ctx.fill();
+    ctx.restore();
+  }
   function kafa(ctx, o) {
     const { gorunum = 'on', ifade = 'normal', pipo = true, sapkaDy = 0 } = o;
     const yan = gorunum === 'yan', arka = gorunum === 'arka';
@@ -74,7 +85,7 @@
       const kx = px + s * 9.6, ky = py - 1.6;
       kutle(ctx, kutu2(kx - 2.9, ky - 3, 5.8, 6.4, 1.6), { dolgu: lin(ctx, kx - 3, 0, kx + 3, 0, [[0, ton(R.pipo, 0.3)], [1, ton(R.pipo, -0.3)]]), kontur: 1.7, golge: 0.35, isik: 0.3, yumusak: 1, kay: 0.6 });
       ctx.fillStyle = '#2A1808'; ctx.beginPath(); ctx.ellipse(kx, ky - 2.9, 2.2, 0.9, 0, 0, TAU); ctx.fill();
-      if (o.duman) [[kx + s * 1.5, ky - 7, 2.4], [kx + s * 3.8, ky - 11.5, 1.8]].forEach(([x, y, r]) => CZ.duman(ctx, x, y, r, '#F4F4F8', 0.85));
+      if (o.duman) [[kx + s * 1.5, ky - 7, 2.4], [kx + s * 3.8, ky - 11.5, 1.8]].forEach(([x, y, r]) => baloncuk(ctx, x, y, r)); // pipodan sabun baloncuğu
     }
     sapka(ctx, o, sapkaDy);
   }
