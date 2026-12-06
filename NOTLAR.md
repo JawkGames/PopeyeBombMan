@@ -49,3 +49,10 @@
   - Not: `uret.py` tam üretim ~2 dk sürer; `CZ.icIsik` çerçevesi (`CZ.CERCEVE`) büyüdükçe yavaşlar, sahnelerde tuval kadar büyütülür.
 - v1.6.1: Kamera yakınlaştırıldı. Görünen yükseklik `config.js VIEW_ROWS = 6.5` karo; tüm bölümlerde aynı. 1. bölüm referans alındı (13 satırın yarısı, geniş ekranda bölümün ~1/4'ü). Kamera artık dikeyde de Popeye'yi takip ediyor (`camera.js _clampY`). Tuval keskinliği üst sınırı `MAX_RENDER_SCALE = 3`.
 - v1.6.2: Reklam güçlendirme ikonları (15 + güçlendirme düğmesi) yeni hacimli tarzda: `assets/ui/boost_icons.webp`, `tools/cizim/efektler.js` (GUCLENDIRME). Sıra/renk `js/config.js BOOST_SPECS`'ten okunuyor (`uret.py` node ile çeker); oyunda `boosts.js setBoostSheet` + `boostIconURL` sayfadan keser. Eski düz kod çizimleri silindi. Kullanılmayan eski görseller silindi: wood_panel, touch_up/down/left/right. Uygulama ikonu, Play ikonu ve 1024x500 görsel kullanıcının isteğiyle aynen kalıyor. Eski üreticiler (`tools/render_assets.py`, `tools/gen_*.html`, `tools/sahne_ciz.py`) artık kullanılmıyor; çalıştırılırsa yeni görsellerin üstüne eskileri yazar.
+- v1.7.0: 16 dil (her oyunda kullanılan set): en, tr, es, fr, de, pt (BR), ru, id, vi, ja, zh, ko, hi, ar, bn, ur.
+  - Liste tek yerde: `js/lang/index.js` (kod, yerel ad, bayrak, rtl). Metinler `js/lang/<kod>.js`; İngilizce hep yüklü, seçilen dil gerektiğinde indirilir; eksik anahtar İngilizceden gelir.
+  - Dünya/bölüm adları: `js/lang/titles.js` (İngilizce liste + `makeTitles`); her dil dosyası `titles` ile verir, `i18n.pick` önce JSON'daki dil, sonra bu tablo.
+  - Açılışta cihaz dili (listede yoksa İngilizce), kayıtlı seçim önce gelir. Dil seçimi: menüdeki bayraklı dil düğmesi ve Ayarlar > Dil, ikisi de bayraklı açılır pencere (`ui.openLanguagePicker`).
+  - Arapça ve Urduca: yazı blokları sağdan sola (`body.rtl`), oyun düzeni aynı.
+  - Kontrol: `node scripts/dil-kontrol.mjs` (eksik/fazla anahtar, dizi uzunluğu, bölüm adı).
+  - Play mağaza metinleri ayrı .md olarak kullanıcıya verildi (repoda değil).

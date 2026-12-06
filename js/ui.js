@@ -3,6 +3,7 @@
 import { GAME_STATES, ENEMY_SPECS, POWERUP_SPECS, BOOST_SPECS } from './config.js';
 import { ads } from './ads.js';
 import { boostIconURL, boostButtonIconURL } from './boosts.js';
+import { LANGUAGES } from './lang/index.js';
 
 const EXPR_INDEX = { normal: 0, grin: 1, spinach: 2, surprised: 3, dizzy: 4, victory: 5 };
 
@@ -182,8 +183,11 @@ export class UIController {
         contBtn.querySelector('.btn-sub')?.remove();
       }
     }
+    const info = this.i18n.info();
     const langBtn = document.getElementById('btn-lang-quick');
-    if (langBtn) langBtn.textContent = this.i18n.getLanguage().toUpperCase();
+    if (langBtn) langBtn.innerHTML = `<span class="lang-flag">${info.flag}</span>${info.code.toUpperCase()}`;
+    const setBtn = document.getElementById('set-lang');
+    if (setBtn) setBtn.innerHTML = `<span class="lang-flag">${info.flag}</span>${info.name}`;
   }
 
   // ==================== IN-GAME HUD ====================
@@ -517,7 +521,6 @@ export class UIController {
     document.getElementById('set-sfx-vol').value = String(Math.round(s.sfxVolume * 100));
     document.getElementById('set-sfx-val').textContent = `${Math.round(s.sfxVolume * 100)}%`;
 
-    document.getElementById('set-lang').value = s.language;
     document.getElementById('set-shake').checked = Boolean(s.screenShake);
     document.getElementById('set-reduced-motion').checked = Boolean(s.reducedMotion);
     document.getElementById('set-accessibility').checked = Boolean(s.accessibilityMode);
@@ -688,6 +691,37 @@ export class UIController {
     }
   }
 
+  /** Dil seçme penceresi: js/lang/index.js listesindeki tüm diller bayraklarıyla */
+  openLanguagePicker() {
+    let el = document.getElementById('lang-picker');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'lang-picker';
+      el.className = 'lang-picker';
+      el.innerHTML = `<div class="lp-panel" role="dialog" aria-modal="true">
+        <div class="lp-head"><h2 class="lp-title"></h2><button class="lp-close btn-brass sm" aria-label="Close">✕</button></div>
+        <div class="lp-grid">${LANGUAGES.map((l) => `<button class="lp-item" data-code="${l.code}" ${l.rtl ? 'dir="rtl"' : ''}><span class="lang-flag">${l.flag}</span><span class="lp-name">${l.name}</span></button>`).join('')}</div>
+      </div>`;
+      document.body.appendChild(el);
+      const close = () => el.classList.remove('active');
+      el.addEventListener('click', (e) => { if (e.target === el) close(); });
+      el.querySelector('.lp-close').addEventListener('click', () => { this.audio.playSfx('button_click'); close(); });
+      el.querySelectorAll('.lp-item').forEach((b) => b.addEventListener('click', async () => {
+        this.audio.playSfx('button_click');
+        const code = b.dataset.code;
+        if (await this.i18n.setLanguage(code)) {
+          this.save.updateSettings({ language: code });
+          this.applyTranslations();
+          if (this.game) this.syncHud(this.game);
+        }
+        close();
+      }));
+    }
+    el.querySelector('.lp-title').textContent = this.i18n.t('language');
+    el.querySelectorAll('.lp-item').forEach((b) => b.classList.toggle('selected', b.dataset.code === this.i18n.getLanguage()));
+    el.classList.add('active');
+  }
+
   applyTranslations() {
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.dataset.i18n;
@@ -721,13 +755,7 @@ export class UIController {
     document.getElementById('btn-credits').addEventListener('click', () => { clickSfx(); this.openCredits(); });
     document.getElementById('btn-fullscreen').addEventListener('click', () => { clickSfx(); this.toggleFullscreen(); });
 
-    document.getElementById('btn-lang-quick').addEventListener('click', () => {
-      clickSfx();
-      const next = this.i18n.getLanguage() === 'en' ? 'tr' : 'en';
-      this.i18n.setLanguage(next);
-      this.save.updateSettings({ language: next });
-      this.applyTranslations();
-    });
+    document.getElementById('btn-lang-quick').addEventListener('click', () => { clickSfx(); this.openLanguagePicker(); });
 
     // Sub-screen back buttons
     document.getElementById('btn-ls-back').addEventListener('click', () => { clickSfx(); this._showScreen('menu'); this._updateMenuState(); });
@@ -835,12 +863,7 @@ export class UIController {
       this.audio.setSfxVolume(v);
       this.save.updateSettings({ sfxVolume: v });
     });
-    document.getElementById('set-lang').addEventListener('change', (e) => {
-      const lang = e.target.value;
-      this.i18n.setLanguage(lang);
-      this.save.updateSettings({ language: lang });
-      this.applyTranslations();
-    });
+    document.getElementById('set-lang').addEventListener('click', (e) => { e.preventDefault(); clickSfx(); this.openLanguagePicker(); });
     document.getElementById('set-shake').addEventListener('change', (e) => {
       this.save.updateSettings({ screenShake: e.target.checked });
     });

@@ -16,6 +16,7 @@ async function bootstrap() {
   const save = new SaveManager();
   const settings = save.getSettings();
   const i18n = new Localization(settings.language);
+  await i18n.init();
   const assets = new AssetLoader();
   const audio = new AudioManager(settings);
 

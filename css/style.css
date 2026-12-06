@@ -1474,3 +1474,22 @@ body.native-app #hud-btn-fullscreen { display: none !important; }
   animation: slSpin 0.8s linear infinite;
 }
 @keyframes slSpin { to { transform: rotate(360deg); } }
+
+/* ==================== DİL SEÇME PENCERESİ ==================== */
+.lang-flag { font-size: 1.15em; margin-inline-end: 6px; line-height: 1; vertical-align: -0.1em; }
+.lang-set-btn { min-width: 150px; }
+.lang-picker { position: fixed; inset: 0; z-index: 9000; display: none; align-items: center; justify-content: center; background: rgba(6, 14, 32, 0.72); padding: 12px; }
+.lang-picker.active { display: flex; }
+.lp-panel { width: min(760px, 96vw); max-height: 92vh; display: flex; flex-direction: column; background: linear-gradient(#C98A45, #8A5522); border: 4px solid var(--ink); border-radius: 18px; box-shadow: 0 8px 0 var(--ink), 0 18px 40px rgba(0,0,0,0.5); padding: 12px 14px 14px; }
+.lp-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.lp-title { margin: 0; font-family: var(--font-display); color: #FFF4C8; text-shadow: 0 3px 0 var(--ink); font-size: clamp(18px, 3.4vw, 26px); text-transform: uppercase; }
+.lp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; overflow-y: auto; padding: 2px; }
+.lp-item { display: flex; align-items: center; gap: 2px; padding: 9px 10px; border-radius: 12px; border: 3px solid var(--ink); background: linear-gradient(#2F4C8A, #1B2C5E); color: #FFF; font: 700 clamp(12px, 2vw, 15px)/1.15 var(--font-body); text-align: start; cursor: pointer; box-shadow: 0 3px 0 var(--ink); min-width: 0; }
+.lp-item .lp-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lp-item:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.lp-item.selected { background: linear-gradient(#FFD93E, #E9920E); color: var(--ink); }
+@media (max-width: 560px) { .lp-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-height: 460px) { .lp-item { padding: 6px 8px; } }
+
+/* Sağdan sola diller: yalnızca yazı blokları sağa dayanır, oyun düzeni aynı kalır */
+body.rtl .modal-body, body.rtl .htp-list, body.rtl .credits-body, body.rtl p, body.rtl li, body.rtl .boost-info { direction: rtl; text-align: right; }

@@ -130,7 +130,7 @@ export class SaveManager {
       base.settings.sfxVolume = Math.max(0, Math.min(1, Number(base.settings.sfxVolume) ?? 0.8));
       base.settings.touchSize = Math.max(0.75, Math.min(1.35, Number(base.settings.touchSize) || 1.0));
       base.settings.touchOpacity = Math.max(0.3, Math.min(1.0, Number(base.settings.touchOpacity) || 0.82));
-      if (!['en', 'tr'].includes(base.settings.language)) base.settings.language = 'en';
+      if (!LANG_CODES.includes(base.settings.language)) base.settings.language = deviceLanguage();
     }
 
     return base;
